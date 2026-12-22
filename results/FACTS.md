@@ -286,3 +286,13 @@ And one demonstration rather than a figure, `exp34/scripts/make_motion_animation
 Both carry no score, no axis label and no term on the image itself: the amplitude is a display
 choice and the two moves are drawn at the same size, because the model is trained to get the
 direction of a movement right and not its size.
+
+**Both panels are real vectors, and the right one hides nothing.** Its three axes are built
+from the matched real move, our prediction and one more measured direction, so both drawn
+paths lie exactly in the space shown — their lengths and the angle between them are the real
+ones, and the script prints the capture (100% of each). The obvious alternative, using the
+protein's three measured directions as axes, was rejected after measuring it: it shows all of
+the real move but only **81%** of our prediction, and the fifth it hides is exactly our error,
+so the two paths would look closer than they are. Reducing the dimension by fitting (PCA over
+the animation's frames) would be worse still: the frames are a linear interpolation, so they
+lie on a line by construction and the fit would only recover what was put in.

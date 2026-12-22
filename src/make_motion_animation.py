@@ -5,9 +5,13 @@ has never seen (the ones SeaMoon bundles with its repository are test proteins),
 motion it predicts, and plays it beside the movement the protein really makes.
 
   LEFT   the protein moving, n residues. Orange is the real movement, blue is ours.
-  RIGHT  the whole protein as a single point, moving along its path. The three axes are the
-         protein's three measured directions of movement, so the right panel is the same two
-         moves seen as two paths of one point.
+  RIGHT  the whole protein as a single point, moving along its path. Both panels are the same
+         two real vectors: the protein's measured displacement and the one the model predicts.
+         The three axes are built from those two plus one more measured direction, so both
+         paths lie EXACTLY in the space shown -- their lengths and the angle between them are
+         the real ones. (The obvious alternative, the protein's three measured directions,
+         would hide about a fifth of our prediction, and the hidden fifth is our error, so the
+         two paths would look closer than they are. The script prints what it shows.)
 
 Nothing is annotated with a score or a formula: the point is to see how close our move is.
 The amplitude is a display choice and both moves are drawn at the same size, because the model
@@ -137,10 +141,21 @@ def main():
     print(f"display amplitude: the largest residue swings "
           f"{amp * np.abs(r3).max():.1f} A, 15% of the {extent:.0f} A box")
 
-    # the right panel's axes: the protein's three measured directions, made orthonormal
-    b, _ = np.linalg.qr(m["g"] * np.sqrt(w)[:, None])
-    coord = lambda vec: (b.T @ (np.sqrt(w) * vec))        # noqa: E731
+    # The right panel's three axes. They are built from the real move, our prediction and one
+    # more measured direction, so that BOTH drawn vectors lie exactly in the space shown: the
+    # lengths and the angle between them are the real ones, with nothing hidden off-screen.
+    # (Using the protein's three measured directions instead would show all of the real move
+    # but only about 80% of ours -- and the fifth that it hides is exactly our error, so the
+    # two paths would look closer than they are. The capture is printed below either way.)
+    other = [k for k in range(3) if k != m["t"]][0]
+    sw = np.sqrt(w)
+    b, _ = np.linalg.qr(np.stack([sw * real, sw * ours, sw * m["g"][:, other]], 1))
+    coord = lambda vec: (b.T @ (sw * vec))                # noqa: E731
     cr, co = coord(real), coord(ours)
+    shown = lambda vec: 100.0 * float(((b.T @ (sw * vec)) ** 2).sum()      # noqa: E731
+                                      / ((sw * vec) @ (sw * vec)))
+    print(f"the three axes show {shown(real):.1f}% of the real move and {shown(ours):.1f}% of "
+          f"ours, so nothing of either is hidden")
     lim = 1.02 * max(np.abs(cr).max(), np.abs(co).max())
 
     fig = plt.figure(figsize=(10.4, 5.2))
@@ -183,8 +198,8 @@ def main():
     axr.set_title("the whole protein, as one point", loc="left", color=C["ink"])
 
     fig.text(0.5, 0.02, "left: the protein moving.     right: the same two moves with the "
-             "whole protein drawn as a single point, seen along its three measured "
-             "directions of movement.", ha="center", fontsize=8.5, color=C["ink2"])
+             "whole protein drawn as a single point.", ha="center", fontsize=8.5,
+             color=C["ink2"])
 
     swing = np.sin(np.linspace(0, 2 * math.pi, FRAMES, endpoint=False))
 
