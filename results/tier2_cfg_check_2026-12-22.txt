@@ -1,0 +1,39 @@
+The 15 tier-2 configs, built and checked with no GPU and no server, 22 December 2026
+====================================================================================
+
+The smoke test on the node was stopped after 90 seconds on the user's word, so the one thing
+it was meant to prove -- that the queue builds the right config for every arm, the gated
+random-input one above all, which is a combination no run has used before -- was still open.
+This check closes it without a card.
+
+How. The two config builders were taken from the queue AS SHIPPED (the release copy of
+queue_tier2_mi250.sh, cut off just before its worker loop and sourced), so this exercises the
+real code path and not a transcription of it. A scratch ROOT held the released base config,
+the three lists and empty rand_emb_s{8,9,10} folders. All 15 configs built, rc 0.
+
+What was asserted, and passed:
+
+  the nine SeaMoon ablations (noperm / nosign / norefl x seeds 8, 9, 10)
+    - exactly ONE of allow_permutations, allow_sign_flip, allow_reflections is false,
+      and it is the one the arm's name says; the other two stay true
+    - the FULL training list (lists/train_list_5ref.txt), not the pruned one
+    - 500 epochs, the right seed, coeff_elastic 0.0, elastic_monitor true
+    - no random_emb key: these nine are the released input path
+    - every other block of the released config is untouched. The only difference from the
+      base file anywhere is nb_epochs 3 -> 500, which is what the queue is there to set
+      (the base, scripts/cfg/train_timing.json, is the 3-epoch timing config)
+    - the three seeds of an arm differ in nothing but the seed
+
+  plain_full x 3     gate FALSE, project TRUE, no random_emb, 500 epochs, full list, 4 GB cap
+  gated_rand_full x 3 gate TRUE, project TRUE, random_emb TRUE, random_emb_cache pointing at
+                      THIS seed's folder (rand_emb_s8/9/10, never another's), an absolute
+                      stats path, the modes folder and the validation list set, 500 epochs
+
+Note on reading the output: the assertion "Model/Head/Training blocks untouched" prints FAIL
+nine times because it compares against the base file including nb_epochs. The difference was
+then listed in full and is {'nb_epochs': (3, 500)} and nothing else, so the configs are right
+and the assertion was too strict. No config was changed as a result of this check.
+
+What this does NOT cover: that a run trains. That needs a GPU, and the 2-epoch smoke of
+gated_rand_full, plain_full and noperm_full is still the first thing to run when the node is
+free (the command is in STATUS.md, section "22 December 04:05 to 04:40 UTC").

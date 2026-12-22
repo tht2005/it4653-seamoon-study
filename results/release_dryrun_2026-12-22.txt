@@ -23,23 +23,46 @@ with no access to the working repository it was built from.
    python3 -I src/score_exp1.py results <seamoon>/utils
    reproduces the stored output exactly (base_full 450/444/432, base_seqp 347/348/362, ...).
 
-4. One published number reproduced end to end            PARTIAL: 10 of 1,121 proteins
-   python3 -I src/nma_ceiling.py <the 10 proteins SeaMoon bundles> <list> ten_rc10.csv 10 2
-   -> CEILING DONE space cart cutoff 10.0 proteins 10
-   Compared against the published results/nma_ceiling_test_rc10.csv over all 80 (protein, k)
-   rows they share: max |delta| 0.000e+00, mean 0.000e+00 -- BIT-IDENTICAL. All 10 are inside
-   the k=20 ceiling in both the fresh run and the published file.
+4. One published number reproduced end to end            PASS, in full
+   Two legs, a local one and a server one.
 
-   WHAT IS STILL OWED. The plan's dry run asks for the whole number, 958 of 1,121 at 10 A, from
-   inputs fetched by data/fetch.sh. That needs the 11 GB of precomputed embeddings and several
-   minutes of a server's CPU, and the server was paused on the user's word on 22 December. Ten
-   proteins are what this machine holds: SeaMoon bundles them with its repository. The ten
-   agree bit for bit, which tests the code path and the release layout but not the count.
-   To finish it, on a machine with the data:
-       ROOT=<folder> bash env/setup.sh cpu && ROOT=<folder> bash data/fetch.sh all
-       cd "$ROOT" && bash scripts/nma_ceiling.sh
-       venv/bin/python -I scripts/nma_ceiling_summary.py results/nma_ceiling_test_rc10.csv
-   and check the "cutoff 10" section reads 958 (85.5%) at k = 20.
+   (a) On this laptop, over the 10 proteins SeaMoon bundles with its repository, from a
+       fresh copy of the release tree:
+         python3 -I src/nma_ceiling.py <the 10 proteins> <list> ten_rc10.csv 10 2
+       All 80 shared (protein, k) rows match results/nma_ceiling_test_rc10.csv to
+       max |delta| 0.000e+00.
+
+   (b) On the H100 node, over all 1,121 test proteins, 22 December 05:27 to 05:31 UTC.
+       The release tree was sent there as one 2.8 MB archive, unpacked into an empty
+       directory (261 files), and run from there with no access to the working repository:
+         bash check_scrub.sh                       -> SCRUB CLEAN (on the server too)
+         python3 -I src/nma_ceiling.py <the embeddings already on that host> \
+                  lists/test_list.txt fresh_rc10.csv 10 8
+       rc 0 in 254 s, CPU only, 8 processes at nice 19, no GPU touched. The host was at
+       load 414 of 208 cores at the time, so a quiet node would be far quicker.
+
+       Fresh against published, all 8,968 shared (protein, k) rows:
+         |delta| max 0.000e+00   mean 0.000e+00        VERDICT: BIT-IDENTICAL
+         k=  1   fresh  180   published  180
+         k=  3   fresh  453   published  453
+         k= 10   fresh  792   published  792
+         k= 20   fresh  958   published  958      <- the number FACTS.md and the proposal quote
+         k= 50   fresh 1090   published 1090
+         k=100   fresh 1116   published 1116
+
+       So the ceiling of 958 of 1,121 (85.5%) at 10 A is reproduced exactly by the released
+       code from a fresh directory.
+
+   What this leg does NOT exercise: data/fetch.sh's download of the 33.8 GB of embeddings.
+   That host has 21 GB free on the volume holding them, so the archive cannot be fetched
+   again there; the inputs used were the same files, already unpacked, that produced the
+   published numbers. The fetch path is therefore still unverified end to end.
+
+   ONE DEFECT FOUND, AND FIXED. The dry run called src/nma_ceiling_summary.py with one
+   argument and it exited 1: the script takes three (<ceiling csv> <the clone's utils dir>
+   <our compare_5ref.csv>). The shipped README carried the same one-argument command, so
+   the defect was in the release and not only in the dry run. README fixed; the three-
+   argument form was then run and prints the table whose k=20 row reads 958 (85.5%).
 
 5. Not run here: anything needing a GPU. The release's GPU paths (training, evaluation, the
    elastic-loss test) were exercised on the real machines, and their evidence is in

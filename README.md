@@ -134,6 +134,9 @@ directions and 303 for published normal mode analysis.
 cd "$ROOT" && bash scripts/nma_ceiling.sh          # test proteins, several cutoffs
 bash scripts/nma_ceiling_val.sh                     # the validation sweep that PICKED 10 A
 venv/bin/python -I scripts/cutoff_sweep_summary.py  # applies the selection rule
+# the tables, including the 958: <ceiling csv> <the clone's utils> <our 449 comparison>
+venv/bin/python -I scripts/nma_ceiling_summary.py results/nma_ceiling_test_rc10.csv \
+    code/seamoon/utils "$REPO/results/compare_5ref.csv"
 ```
 
 The cutoff rule was written into the launcher before the sweep ran and no test protein was read
