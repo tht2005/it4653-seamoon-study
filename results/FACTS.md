@@ -269,3 +269,9 @@ and their tests were written before the runs, as experiment 2's were
 | `fig2_tm_groups.*` | success **rate** by closest-training TM-score, per arm, against NMA — the picture behind experiments 1 and 2 |
 | `fig3_ceiling.*` | the 10 Å ceiling against k modes, with SeaMoon, NMA and the restricted model marked |
 | `fig4_ablations.*` | experiment 3's three drops with their intervals, beside the paper's 6 to 15% band |
+
+`exp34/scripts/make_space_figure.py` writes one more, the explanatory pair rather than a result:
+
+| Figure | What it shows |
+|---|---|
+| `fig5_space.*` | **left**, one protein moving from its original to its goal conformation in ordinary space; **right**, the same motion with the whole protein as a single point in ℝ³ⁿ, the space the loss actually works in. The right panel turns three numbers of this study into geometry: SeaMoon's error is 1 − cos²θ, so **the success line NSSE < 0.6 is exactly a cone of 50.8°** around the true motion (mirrored, because the loss ignores sign); a random direction in 3n = 1,122 dimensions sits at **89.4°**, which is why 20 random directions succeed on 0 of 1,121 proteins; and the best mix of the 20 softest modes sits at **11.9°** for the protein drawn, which is the ceiling of experiment 4's restriction. Built from the 10 proteins SeaMoon bundles, so it needs no downloaded data. The protein is picked by a stated rule (the one whose motion the 20 modes capture best) and the drawing amplitude is a display choice, both printed by the script. |
