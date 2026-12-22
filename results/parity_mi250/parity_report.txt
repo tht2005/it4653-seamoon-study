@@ -1,0 +1,79 @@
+MI250 (an MI250 node) against H100 (an H100 node), 17 December 2026
+Weights: runs/exp34/base_seqp_s8/weights/.../best_model_epoch_124.pt, 1,121 test proteins.
+Thresholds fixed before the MI250 run: success count within 1; max |delta| <= 1e-3; mean |delta| <= 1e-5.
+
+== H100 (TF32 on, 12 December) vs H100 (TF32 on, rerun 17 December): reproducibility
+proteins: h100 1121, mi250 1121, common 1121
+successes: h100 347, mi250 347, difference 0
+|delta| max 0.000e+00  mean 0.000e+00  median 0.000e+00
+proteins whose success flips: 0
+  worst 132LA_1E8LA: h100 0.675491  mi250 0.675491  delta +0.000e+00
+  worst 1A02F_1A02F: h100 0.199051  mi250 0.199051  delta +0.000e+00
+  worst 1A22A_1Z7CA: h100 0.788579  mi250 0.788579  delta +0.000e+00
+  worst 1A2KA_1JB5A: h100 0.294599  mi250 0.294599  delta +0.000e+00
+  worst 1A2NA_4E7BD: h100 0.531531  mi250 0.531531  delta +0.000e+00
+
+success count within 1: PASS
+max |delta| <= 1e-3:     PASS
+mean |delta| <= 1e-5:    PASS
+VERDICT: PARITY OK
+
+== H100 (TF32 on, as all our results were produced) vs MI250
+proteins: h100 1121, mi250 1121, common 1121
+successes: h100 347, mi250 347, difference 0
+|delta| max 3.096e-04  mean 2.214e-05  median 1.390e-05
+proteins whose success flips: 0
+  worst 3B0WA_6FGQA: h100 0.495819  mi250 0.495509  delta +3.096e-04
+  worst 2K28A_3I8ZA: h100 0.626478  mi250 0.626208  delta +2.701e-04
+  worst 2Y7LA_2YLHA: h100 0.791385  mi250 0.791135  delta +2.499e-04
+  worst 2LVWA_2LVWA: h100 0.599407  mi250 0.599188  delta +2.190e-04
+  worst 1L4UA_2IYUA: h100 0.455890  mi250 0.456092  delta -2.020e-04
+
+success count within 1: PASS
+max |delta| <= 1e-3:     PASS
+mean |delta| <= 1e-5:    FAIL
+VERDICT: PARITY FAILED
+
+== H100 (TF32 OFF, exact fp32) vs MI250
+proteins: h100 1121, mi250 1121, common 1121
+successes: h100 347, mi250 347, difference 0
+|delta| max 4.000e-07  mean 7.841e-08  median 1.000e-07
+proteins whose success flips: 0
+  worst 2I80A_7U9KB: h100 0.638881  mi250 0.638881  delta -4.000e-07
+  worst 2OSSA_3UW9A: h100 0.430481  mi250 0.430481  delta +4.000e-07
+  worst 1JGNA_1JGNA: h100 0.883443  mi250 0.883444  delta -3.000e-07
+  worst 2IS1A_3LFUA: h100 0.885279  mi250 0.885279  delta +3.000e-07
+  worst 2MZBA_3RSBC: h100 0.712514  mi250 0.712514  delta +3.000e-07
+
+success count within 1: PASS
+max |delta| <= 1e-3:     PASS
+mean |delta| <= 1e-5:    PASS
+VERDICT: PARITY OK
+
+== Training parity: 5 epochs, seed 8, pruned list, constant learning rate (gamma 1.0)
+H100 is the first 5 epochs of base_seqp_s8 (11 December); MI250 is a fresh 5-epoch run (17 December).
+Threshold fixed before the run: per-epoch loss within 2% relative.
+Dropout is 0.8 and its masks come from the GPU RNG, so the two streams differ: exact equality is not expected.
+
+Training loss (modes)    h100 / mi250 / relative
+  epoch 0   2.529684  2.529275   0.016%
+  epoch 1   2.475346  2.473385   0.079%
+  epoch 2   2.451379  2.455017   0.148%
+  epoch 3   2.436402  2.436662   0.011%
+  epoch 4   2.424001  2.427240   0.134%
+Validation loss (modes)
+  epoch 0   2.489045  2.492381   0.134%
+  epoch 1   2.468824  2.478891   0.408%
+  epoch 2   2.459791  2.464360   0.186%
+  epoch 3   2.453570  2.459853   0.256%
+  epoch 4   2.454254  2.454321   0.003%
+worst relative difference 0.408%  ->  PASS (threshold 2%)
+
+Validation successes are not written to the event files of these runs, so the loss stands for them here;
+the success criterion is covered directly by the test-set count above (347 on both machines).
+
+== Speed
+H100, quiet card, base_seqp_s8: 5,673 s for 500 epochs = 11.3 s per epoch.
+MI250, one GCD, idle card:      117 s for 5 epochs, about 21.4 s per epoch after the first.
+So one MI250 GCD is about 1.9x slower per epoch than a quiet H100 for this model.
+Evaluation of the 1,121 test proteins: 35.3 s on MI250, 42.2 s on the contended H100.

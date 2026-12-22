@@ -1,0 +1,18 @@
+{
+ "config": "$ROOT/runs/exp34/norefl_seqp_s8/cfg.json",
+ "cap_GB": 4.0,
+ "coeff_elastic": 0.0,
+ "elastic_monitor": true,
+ "wall_seconds": 12466.6,
+ "device": "NVIDIA H100 80GB HBM3",
+ "peak_allocated_GB": 0.85,
+ "peak_reserved_GB": 3.11,
+ "elastic_history": [
+  {
+   "phase": "validation",
+   "proteins": 549500,
+   "mean_stiffness": 0.26457227386508453,
+   "mean_loss_modes": 2.468586046286558
+  }
+ ]
+}

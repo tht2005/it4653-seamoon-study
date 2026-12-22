@@ -1,0 +1,28 @@
+test proteins 1121; best single mode of 3 (10 A): 289; published NMA: 303
+seeds present: gated_full [8, 9, 10]; gated_seqp [8, 9, 10]; free_full [8, 9]; base_full [8, 9, 10]; base_seqp [8, 9]
+successes per seed: gated_full 324/319/326; gated_seqp 302/296/293; free_full 55/54; base_full 450/444/432; base_seqp 347/348
+
+PASS: gated_full minus best single mode of the 3 softest
+  difference +34.0 proteins (+3.03 pp), 95% CI [+0.95, +5.14] pp
+  verdict: YES (interval excludes 0, above)
+
+RESTRICTION HELPS: gated_full minus free_full
+  difference +268.5 proteins (+23.95 pp), 95% CI [+21.57, +26.35] pp
+  verdict: PROVISIONAL (not all 3 seeds present)
+
+gated_full/gated_seqp: drop over seeds [8, 9, 10]
+
+base_full/base_seqp: drop over seeds [8, 9]
+
+drop full to pruned: gated 26.0 proteins, SeaMoon 99.5 proteins
+
+DEPENDENCE: SeaMoon's drop minus the gated model's drop (positive = gated depends less)
+  difference +73.5 proteins (+6.56 pp), 95% CI [+4.18, +8.98] pp
+  verdict: PROVISIONAL (not all 3 seeds present)
+
+successes by closest training TM-score (mean over the seeds each pair shares)
+group              n  gated_full  gated_seqp   base_full   base_seqp
+TM below 0.5     193        38.3        44.7        45.0        41.5
+0.5 to 0.7       371        89.7        91.0       130.5       116.5
+0.7 to 0.9       427       128.7       109.7       188.0       141.5
+0.9 and above    130        66.3        51.7        83.5        48.0

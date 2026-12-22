@@ -1,0 +1,27 @@
+{
+ "config": "$ROOT/runs/exp34/rand_full_s8/cfg.json",
+ "cap_GB": 4.0,
+ "coeff_elastic": 0.0,
+ "elastic_monitor": true,
+ "wall_seconds": 17433.5,
+ "device": "AMD Instinct MI250X / MI250",
+ "peak_allocated_GB": 0.83,
+ "peak_reserved_GB": 1.83,
+ "random_emb": {
+  "stats_path": "$ROOT/data/emb_channel_stats.pt",
+  "run_seed": 8,
+  "cache_dir": "$ROOT/data/rand_emb_s8",
+  "source": "disk",
+  "n_channels": 1024,
+  "stats_n_files": 300,
+  "stats_n_residues": 89146
+ },
+ "elastic_history": [
+  {
+   "phase": "validation",
+   "proteins": 549500,
+   "mean_stiffness": 0.430405653036758,
+   "mean_loss_modes": 2.6238034510208976
+  }
+ ]
+}

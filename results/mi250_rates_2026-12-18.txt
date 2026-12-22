@@ -1,0 +1,43 @@
+== Measured MI250 per-epoch rates (an MI250 node, 18 December), steady state: epochs 1-2, warm-up epoch 0 dropped
+Four 3-epoch runs at once on four idle GCDs, scratch names under runs/timing/, since deleted.
+
+  SeaMoon, full list (14,957 rows), no ablation     34 s   exp2 random-input control; exp3 tier-2 noperm/nosign
+  SeaMoon, full list, norefl                        86 s   exp3 tier-2 norefl; 2.5x the others
+  Mode model, plain (ungated), full list          26.3 s   exp4 tier-2, the pilot's loser
+  Mode model, gated, full list                    26.8 s   exp4 tier-2 on random embeddings
+
+From earlier runs, for the pruned list (9,881 rows):
+  SeaMoon, pruned, one GCD alone                      21.4 s   17 December parity
+  SeaMoon, pruned, nine runs on eight GCDs       29.5-30.6 s   the nine controls, measured over 500 epochs
+  nosign, pruned, two runs on the node                27.5 s   18 December smoke
+  norefl, pruned, two runs on the node                65.7 s   18 December smoke
+
+Contention: 1 run -> 9 runs cost 1.38-1.43x per epoch on the pruned list. The rates above
+were taken with four runs sharing the node, so a full 8-GCD fill should be read as about 12% slower.
+Evaluation of the 1,121 test proteins adds about 35 s per run: negligible here.
+
+== Wall time on an MI250 node's 8 GCDs, from the rates above (x1.12 for a full fill)
+Per-run hours for 500 epochs:
+  A nosign_seqp_s10        4.3 h
+  A norefl_seqp_s10       10.2 h
+  B rand-input s8          5.3 h
+  C noperm_full s8         5.3 h
+  C norefl_full s8        13.4 h
+  D plain s8               4.1 h
+  D gated-rand s8          4.2 h
+
+A  exp3 tier-1, the 2 seed-10 ablations (committed)
+   2 runs,  14.5 GCD-hours -> 10.2 h alone on 8 GCDs
+   cumulative:  2 runs,  14.5 GCD-hours -> 10.2 h wall
+
+B  exp2 random-input control, 3 runs (needs a build)
+   3 runs,  15.9 GCD-hours ->  5.3 h alone on 8 GCDs
+   cumulative:  5 runs,  30.4 GCD-hours -> 10.2 h wall
+
+C  exp3 tier-2, the 3 ablations on the full list, 9 runs
+   9 runs,  71.9 GCD-hours -> 13.4 h alone on 8 GCDs
+   cumulative: 14 runs, 102.2 GCD-hours -> 15.5 h wall
+
+D  exp4 tier-2, 6 runs (3 of them need B's build)
+   6 runs,  24.8 GCD-hours ->  4.2 h alone on 8 GCDs
+   cumulative: 20 runs, 127.0 GCD-hours -> 17.5 h wall

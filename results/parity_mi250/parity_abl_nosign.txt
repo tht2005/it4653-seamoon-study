@@ -1,0 +1,29 @@
+== Training parity of the nosign ablation: 3 epochs, seed 10, sequence-pruned list, constant LR (gamma 1.0)
+H100 is the first 3 epochs of nosign_seqp_s10 (running since 17 December 05:04 UTC);
+an MI250 node is a fresh 3-epoch smoke of the same config, 18 December (runs/smoke/smoke_nosign_s10).
+Threshold: the one fixed on 17 December before any MI250 number existed, per-epoch loss within 2% relative,
+applied to the same tags as that check: the modes loss, which is the objective (coeff_modes 1, coeff_torque 0).
+Dropout is 0.8 and its masks come from the GPU RNG, so the two streams differ: exact equality is not expected.
+Config check: all 34 keys identical on the two machines except the four paths; allow_sign_flip False,
+allow_permutations True, allow_reflections True, seed 10, batch 64, lr 0.01 on both.
+
+Training loss (modes)    h100 / an MI250 node / relative
+  epoch 0   2.576534  2.559654   0.655%
+  epoch 1   2.517792  2.515651   0.085%
+  epoch 2   2.498426  2.497610   0.033%
+
+Validation loss (modes)    h100 / an MI250 node / relative
+  epoch 0   2.539323  2.537830   0.059%
+  epoch 1   2.513387  2.512617   0.031%
+  epoch 2   2.508886  2.508521   0.015%
+
+worst relative difference 0.655%  ->  PASS (threshold 2%)
+
+The torque term is monitored with coefficient 0, so it is not part of the objective and not in the rule;
+for the record it differs by up to 3.1% over these 3 epochs (25.47 vs 25.18, 28.52 vs 29.42, 28.56 vs 29.31).
+
+== Speed of the two ablations on one idle MI250 GCD each (3-epoch smoke, 18 December)
+  nosign_seqp_s10   27.5 s per epoch  ->  500 epochs in about 3.8 h
+  norefl_seqp_s10   65.7 s per epoch  ->  500 epochs in about 9.1 h
+Turning reflections off costs 2.4x per epoch. Run side by side on two GCDs, both are in within about 9 h.
+For comparison, the contended an H100 node GPU 0 is running nosign at 465 to 490 s per epoch.

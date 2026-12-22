@@ -1,0 +1,28 @@
+test proteins 1121; published NMA: 303; released weights: 449
+arm rand_full: released configuration, full training list, 500 epochs, embeddings replaced by fixed random matrices
+seeds present: base_full [8, 9, 10]; rand_full [8, 9, 10]
+successes per seed: base_full 450/444/432; rand_full 154/146/154
+
+mean successes over the seeds present: base_full 442.0; rand_full 151.3
+
+THE FLOOR: rand_full on its own
+  151.3 proteins (13.50% of 1121), 95% CI [130.0, 172.7] proteins = [11.60, 15.40]%
+  the authors' remark about their own ablation: over 100 proteins
+  verdict (our reading): REPRODUCED as we read it: the whole interval is above 100, so the floor is over 100 proteins
+  descriptive: 34.2% of base_full's 442.0, 49.9% of the published NMA's 303
+
+THE DROP: rand_full minus base_full (what the pLM embedding is worth)
+  difference -290.7 proteins (-25.93 pp), 95% CI [-28.84, -22.96] pp
+  verdict: DIFFERS, the random input scores lower (interval excludes 0, below)
+
+against the published NMA (descriptive, NMA is one run, not 3 seeds)
+  rand_full minus NMA: -151.7 proteins (-13.53 pp), 95% CI [-16.83, -10.08] pp
+
+successes by closest training TM-score (mean over the seeds present).
+The floor should be roughly flat as a RATE if it comes from length and coverage
+alone; a rise with TM would mean the random arm still exploits relatives.
+group              n  base_full  rand_full     NMA  rand rate
+TM below 0.5     193       43.3       19.0      41       9.8%
+0.5 to 0.7       371      127.7       67.7      94      18.2%
+0.7 to 0.9       427      186.0       50.7     112      11.9%
+0.9 and above    130       85.0       14.0      56      10.8%

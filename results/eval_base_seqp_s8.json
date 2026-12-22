@@ -1,0 +1,14 @@
+{
+ "run": "$ROOT/runs/exp34/base_seqp_s8",
+ "weights": "$ROOT/runs/exp34/base_seqp_s8/weights/cfg_2026-12-11_16-24-54/best_model_epoch_124.pt",
+ "n_test": 1121,
+ "successes": 347,
+ "successes_released": 449,
+ "gained": 57,
+ "lost": 159,
+ "median_best_nsse": 0.7050424814224243,
+ "median_best_nsse_released": 0.6617535,
+ "wall_seconds": 42.2,
+ "cap_GB": 4.0,
+ "peak_gpu_mem_allocated_GB": 0.18
+}

@@ -1,0 +1,2 @@
+# Only src/make_figures.py needs this; no run or scorer does.
+matplotlib>=3.8

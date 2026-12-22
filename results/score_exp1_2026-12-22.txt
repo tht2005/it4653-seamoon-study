@@ -1,0 +1,30 @@
+test proteins 1121; published NMA: 303
+seeds present: base_full [8, 9, 10]; base_seqp [8, 9, 10]; base_seqr [8, 9, 10]; base_strp [8, 9, 10]; base_strr [8, 9, 10]
+successes per seed: base_full 450/444/432; base_seqp 347/348/362; base_seqr 405/414/416; base_strp 361/355/353; base_strr 410/408/396
+
+mean successes over the seeds present: base_full 442.0; base_seqp 352.3; base_seqr 411.7; base_strp 356.3; base_strr 404.7
+
+SEQUENCE RULE: base_seqp minus base_seqr (negative = the match carried more than the same number of random rows)
+  difference -59.3 proteins (-5.29 pp), 95% CI [-7.14, -3.45] pp
+  verdict: DIFFERS, the pruned arm scores lower (interval excludes 0, below)
+
+STRUCTURE RULE: base_strp minus base_strr (negative = the match carried more than the same number of random rows)
+  difference -48.3 proteins (-4.31 pp), 95% CI [-6.18, -2.47] pp
+  verdict: DIFFERS, the pruned arm scores lower (interval excludes 0, below)
+
+RULES DIFFER: the sequence rule's effect minus the structure rule's
+  difference -11.0 proteins (-0.98 pp), 95% CI [-2.94, +0.95] pp
+  verdict: NO DIFFERENCE (interval includes 0)
+
+against the full list (descriptive, the control also loses rows)
+  base_seqp  minus base_full: -89.7 proteins (-8.00 pp), 95% CI [-10.02, -6.01] pp
+  base_seqr  minus base_full: -30.3 proteins (-2.71 pp), 95% CI [-4.22, -1.25] pp
+  base_strp  minus base_full: -85.7 proteins (-7.64 pp), 95% CI [-9.55, -5.68] pp
+  base_strr  minus base_full: -37.3 proteins (-3.33 pp), 95% CI [-4.82, -1.81] pp
+
+successes by closest training TM-score (mean over the seeds present)
+group              n  base_full  base_seqp  base_seqr  base_strp  base_strr     NMA
+TM below 0.5     193       43.3       42.0       43.0       44.3       44.0      41
+0.5 to 0.7       371      127.7      116.3      112.0      123.0      112.0      94
+0.7 to 0.9       427      186.0      145.7      175.0      141.0      170.0     112
+0.9 and above    130       85.0       48.3       81.7       48.0       78.7      56

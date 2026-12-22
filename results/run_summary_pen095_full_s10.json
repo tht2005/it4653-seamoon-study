@@ -1,0 +1,6012 @@
+{
+ "config": "$ROOT/runs/exp34/pen095_full_s10/cfg.json",
+ "cap_GB": 4.0,
+ "coeff_elastic": 0.95,
+ "elastic_monitor": true,
+ "wall_seconds": 12916.6,
+ "device": "NVIDIA H100 80GB HBM3",
+ "peak_allocated_GB": 1.11,
+ "peak_reserved_GB": 3.01,
+ "elastic_history": [
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.20968731933556004,
+   "mean_loss_modes": 2.5819957141706618
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17626640252138506,
+   "mean_loss_modes": 2.4997524750894367
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1751798437967445,
+   "mean_loss_modes": 2.4957534714545955
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16957162986352728,
+   "mean_loss_modes": 2.481568882311334
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17195138132985824,
+   "mean_loss_modes": 2.474998288958948
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16689268993832396,
+   "mean_loss_modes": 2.472024547934424
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17112793969926313,
+   "mean_loss_modes": 2.4576420524807836
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17129529618045436,
+   "mean_loss_modes": 2.460470381815722
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1706293081786134,
+   "mean_loss_modes": 2.443032902511451
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1675147545999348,
+   "mean_loss_modes": 2.4559383079938395
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16942157606362196,
+   "mean_loss_modes": 2.432401731194855
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16781547690001913,
+   "mean_loss_modes": 2.448727806445357
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17073852916910598,
+   "mean_loss_modes": 2.421760295366248
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16805725308089392,
+   "mean_loss_modes": 2.4451017926453025
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1696678368398242,
+   "mean_loss_modes": 2.4136611990505594
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1688769249833639,
+   "mean_loss_modes": 2.440029762136166
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17008030477545355,
+   "mean_loss_modes": 2.405085723381147
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.166420083787899,
+   "mean_loss_modes": 2.4393875844051234
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1705715330620855,
+   "mean_loss_modes": 2.3960939282249414
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16463282641982685,
+   "mean_loss_modes": 2.4386228990077536
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17019879573279542,
+   "mean_loss_modes": 2.3907288591308755
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16666394341957363,
+   "mean_loss_modes": 2.4338099728724
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16956849441558924,
+   "mean_loss_modes": 2.3835409115587733
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1658022160742693,
+   "mean_loss_modes": 2.43189301633965
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.170715741249794,
+   "mean_loss_modes": 2.3793942711048364
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16910688176385047,
+   "mean_loss_modes": 2.4288644278667753
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1699783667018406,
+   "mean_loss_modes": 2.3748429697481415
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16732475017828763,
+   "mean_loss_modes": 2.4261215355745547
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16926338386191334,
+   "mean_loss_modes": 2.371202332040815
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.167043100822178,
+   "mean_loss_modes": 2.426770690140451
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1696947725123483,
+   "mean_loss_modes": 2.365702161911999
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16677027718385204,
+   "mean_loss_modes": 2.428339967736339
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16929904182558034,
+   "mean_loss_modes": 2.362747679007295
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16849572534882232,
+   "mean_loss_modes": 2.42551370226762
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1692274019601328,
+   "mean_loss_modes": 2.358187022116395
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1653610206496401,
+   "mean_loss_modes": 2.428482656157809
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16869710952974046,
+   "mean_loss_modes": 2.3548117834847266
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16756705867907912,
+   "mean_loss_modes": 2.4241352931709046
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16872941031369598,
+   "mean_loss_modes": 2.3521640887511976
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16517473547105035,
+   "mean_loss_modes": 2.4271009061638065
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16876270465451687,
+   "mean_loss_modes": 2.3500970257805447
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16442909817786733,
+   "mean_loss_modes": 2.4244658736557825
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1688074254571989,
+   "mean_loss_modes": 2.3470120678342044
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1659754698009682,
+   "mean_loss_modes": 2.425786359403435
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1687583680410169,
+   "mean_loss_modes": 2.3444409521854905
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16737144106187204,
+   "mean_loss_modes": 2.42506975862956
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16955008031436128,
+   "mean_loss_modes": 2.3419859638075113
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16575330034833913,
+   "mean_loss_modes": 2.4263280030268772
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16906495364327445,
+   "mean_loss_modes": 2.3388998046026215
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16612055710600765,
+   "mean_loss_modes": 2.426571171754485
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1692847334590197,
+   "mean_loss_modes": 2.3367466376635484
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16485840152674527,
+   "mean_loss_modes": 2.4262650952326155
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1689399739131735,
+   "mean_loss_modes": 2.3340846318854935
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16759292042396415,
+   "mean_loss_modes": 2.4229574507209146
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16753636954612908,
+   "mean_loss_modes": 2.332142085101967
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16781530952974272,
+   "mean_loss_modes": 2.419518898572566
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1696965355378003,
+   "mean_loss_modes": 2.328303932434274
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16712384098111988,
+   "mean_loss_modes": 2.420618399150595
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16887082751999008,
+   "mean_loss_modes": 2.327888660159286
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16489851463914892,
+   "mean_loss_modes": 2.4212803584646374
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16837738344055164,
+   "mean_loss_modes": 2.3254888939683735
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16651309632083522,
+   "mean_loss_modes": 2.419356348733668
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16871822595261568,
+   "mean_loss_modes": 2.322790139880483
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16616283057493117,
+   "mean_loss_modes": 2.421071837879073
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16888201666315059,
+   "mean_loss_modes": 2.322234804429273
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16442420962075951,
+   "mean_loss_modes": 2.4238619227318248
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16861511381454963,
+   "mean_loss_modes": 2.3205582989228954
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.168890613767643,
+   "mean_loss_modes": 2.41903298632246
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16863787728149146,
+   "mean_loss_modes": 2.3185253134384
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16704877123602746,
+   "mean_loss_modes": 2.4212956936170666
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1689544139144621,
+   "mean_loss_modes": 2.3158406709504096
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16755603431462157,
+   "mean_loss_modes": 2.417175091647147
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16887672356984718,
+   "mean_loss_modes": 2.315486336914846
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16755970127480588,
+   "mean_loss_modes": 2.4176697960975932
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.168831998527054,
+   "mean_loss_modes": 2.313078407266684
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16715521048805299,
+   "mean_loss_modes": 2.4192071104179846
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16868232387969415,
+   "mean_loss_modes": 2.3118310413027765
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16779686018377135,
+   "mean_loss_modes": 2.416536940348159
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1693059185844473,
+   "mean_loss_modes": 2.3098293431200365
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1662723746920196,
+   "mean_loss_modes": 2.418185309565425
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1685618499212105,
+   "mean_loss_modes": 2.310137144327084
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16821077826676095,
+   "mean_loss_modes": 2.415390653323867
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1686405203372246,
+   "mean_loss_modes": 2.307316448979098
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16659792604177404,
+   "mean_loss_modes": 2.4162617614857167
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16837550150070502,
+   "mean_loss_modes": 2.305381464258413
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16692635143096063,
+   "mean_loss_modes": 2.4172989564987613
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16904575317677645,
+   "mean_loss_modes": 2.3054248523909817
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16735096125303342,
+   "mean_loss_modes": 2.4178264000070864
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1689120302419018,
+   "mean_loss_modes": 2.302899386097405
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16666871640116004,
+   "mean_loss_modes": 2.415447870311789
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16879865579158138,
+   "mean_loss_modes": 2.3018460782237207
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16790660518857975,
+   "mean_loss_modes": 2.417496994476735
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1685790364943286,
+   "mean_loss_modes": 2.3011466631589985
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1677525199685344,
+   "mean_loss_modes": 2.4154113547383274
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16912950560507342,
+   "mean_loss_modes": 2.29897838688681
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.168002806109011,
+   "mean_loss_modes": 2.414715559510777
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1687462993776638,
+   "mean_loss_modes": 2.2982251131017315
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.168768513951115,
+   "mean_loss_modes": 2.4157447467835196
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16840750828236908,
+   "mean_loss_modes": 2.2980850703290514
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16977980480723429,
+   "mean_loss_modes": 2.415097947333269
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16821262955530097,
+   "mean_loss_modes": 2.296617911287096
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16742830931652233,
+   "mean_loss_modes": 2.4162977286313643
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1692175134152678,
+   "mean_loss_modes": 2.294843316261499
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16688750699176041,
+   "mean_loss_modes": 2.414893586815651
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16855747725082573,
+   "mean_loss_modes": 2.2943149384803823
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16744671418951032,
+   "mean_loss_modes": 2.4147997535934658
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1690980945430816,
+   "mean_loss_modes": 2.2937269206352155
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16658328748812343,
+   "mean_loss_modes": 2.417507695761239
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16872334188578753,
+   "mean_loss_modes": 2.2922379843825413
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17001019791107594,
+   "mean_loss_modes": 2.410394324943952
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16863044576943936,
+   "mean_loss_modes": 2.2916102010537305
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16879879506313333,
+   "mean_loss_modes": 2.415267500039987
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16899577900393725,
+   "mean_loss_modes": 2.2897224739973994
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16760198738056492,
+   "mean_loss_modes": 2.4158717564174106
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16820214191142702,
+   "mean_loss_modes": 2.2901362792577
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17047775268988571,
+   "mean_loss_modes": 2.4143204328903183
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16908096656638638,
+   "mean_loss_modes": 2.287773355232918
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16677657553453246,
+   "mean_loss_modes": 2.414959077080127
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16931186691838135,
+   "mean_loss_modes": 2.287798051680442
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16827092624122822,
+   "mean_loss_modes": 2.4147844410029404
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1686740701367704,
+   "mean_loss_modes": 2.2864094034286633
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16861862416046114,
+   "mean_loss_modes": 2.413194588686359
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16949164208271067,
+   "mean_loss_modes": 2.2860089920736644
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1680121471710483,
+   "mean_loss_modes": 2.4160588813760913
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16929023524230358,
+   "mean_loss_modes": 2.284694068451142
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17090630791640693,
+   "mean_loss_modes": 2.4140822989383106
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.168714591954221,
+   "mean_loss_modes": 2.2830403327878135
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17028518846839857,
+   "mean_loss_modes": 2.4139106757430406
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16943513418555842,
+   "mean_loss_modes": 2.2827614933887954
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17071101663327412,
+   "mean_loss_modes": 2.412490860346342
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1691201972859408,
+   "mean_loss_modes": 2.2823390727327846
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1688447711248632,
+   "mean_loss_modes": 2.414441047092261
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1688994311820921,
+   "mean_loss_modes": 2.2809891968222313
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1701101637407256,
+   "mean_loss_modes": 2.4123393675758145
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16939486017550442,
+   "mean_loss_modes": 2.281141400616174
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1707722588600735,
+   "mean_loss_modes": 2.412838723249496
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16875282121053742,
+   "mean_loss_modes": 2.27959433977255
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17147759506114513,
+   "mean_loss_modes": 2.4143521740178393
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16884848739466915,
+   "mean_loss_modes": 2.2795314749286497
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.170636195069123,
+   "mean_loss_modes": 2.4111500359102203
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16883892495579408,
+   "mean_loss_modes": 2.278621968670214
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16937085343448546,
+   "mean_loss_modes": 2.4139098426881325
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16883061749416933,
+   "mean_loss_modes": 2.2781727908089127
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16892057261323798,
+   "mean_loss_modes": 2.4126714597082444
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16816879767756926,
+   "mean_loss_modes": 2.276345046596141
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1727813026707643,
+   "mean_loss_modes": 2.4117633795282645
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16901169182217007,
+   "mean_loss_modes": 2.275571640635936
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17146626920240157,
+   "mean_loss_modes": 2.414007882837603
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16967192032187828,
+   "mean_loss_modes": 2.275604495949913
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16911004390143827,
+   "mean_loss_modes": 2.4112893955831205
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16921992635730118,
+   "mean_loss_modes": 2.274821745167364
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1694318463956366,
+   "mean_loss_modes": 2.4112657402947995
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1689659001523259,
+   "mean_loss_modes": 2.2742026399751554
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16887135105419418,
+   "mean_loss_modes": 2.412038270292551
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16866286202469172,
+   "mean_loss_modes": 2.2744669163459013
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.170930606002044,
+   "mean_loss_modes": 2.4104565628232253
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16913886276518525,
+   "mean_loss_modes": 2.272772127735413
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1705294974399112,
+   "mean_loss_modes": 2.4107848957953832
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16875661572742456,
+   "mean_loss_modes": 2.2732411363095038
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1703631144637298,
+   "mean_loss_modes": 2.4113477024845476
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16939321447042027,
+   "mean_loss_modes": 2.2721998364305147
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17194154470806453,
+   "mean_loss_modes": 2.4101743741508392
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1693225262389349,
+   "mean_loss_modes": 2.2726489056429537
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17054369766349897,
+   "mean_loss_modes": 2.4122163045395495
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16910387075400857,
+   "mean_loss_modes": 2.27032531811734
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17138263265906517,
+   "mean_loss_modes": 2.412493222404112
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16906271534281045,
+   "mean_loss_modes": 2.2696577606333794
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17130919420469665,
+   "mean_loss_modes": 2.4114335175532444
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16915907907304242,
+   "mean_loss_modes": 2.2687677331266296
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16966207153261303,
+   "mean_loss_modes": 2.412028259749408
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16975735903918013,
+   "mean_loss_modes": 2.2693584636227366
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16963314315858377,
+   "mean_loss_modes": 2.412941048425149
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16895077379500476,
+   "mean_loss_modes": 2.2683518028374046
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17190339654223066,
+   "mean_loss_modes": 2.411242478972028
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16920436039928638,
+   "mean_loss_modes": 2.2675905354545662
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.16988861788609985,
+   "mean_loss_modes": 2.411684728731775
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16898419419146002,
+   "mean_loss_modes": 2.2682067086577553
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17030095359864725,
+   "mean_loss_modes": 2.4120440669662853
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16901448882900552,
+   "mean_loss_modes": 2.265420431024993
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1711453148405372,
+   "mean_loss_modes": 2.410497064911527
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16911721145069805,
+   "mean_loss_modes": 2.2655529382594364
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1712294854935567,
+   "mean_loss_modes": 2.4105486327458556
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1693612954239878,
+   "mean_loss_modes": 2.265358380282428
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17071241964742853,
+   "mean_loss_modes": 2.4120502419857894
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16950272809234126,
+   "mean_loss_modes": 2.2645430414723053
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17256938228832797,
+   "mean_loss_modes": 2.412991002215593
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16910861511954794,
+   "mean_loss_modes": 2.264252135418408
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17344404937355382,
+   "mean_loss_modes": 2.410063629914024
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16956565137326163,
+   "mean_loss_modes": 2.2639008455913463
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17015901346224022,
+   "mean_loss_modes": 2.4122282831749122
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16993045790944497,
+   "mean_loss_modes": 2.263032885535704
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1709229317006466,
+   "mean_loss_modes": 2.4096138305941746
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16960004160746442,
+   "mean_loss_modes": 2.2614009939046946
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17121991534141978,
+   "mean_loss_modes": 2.411604200090681
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1692696998421741,
+   "mean_loss_modes": 2.2620702336607126
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17194338925216718,
+   "mean_loss_modes": 2.412044964235842
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16972477410401843,
+   "mean_loss_modes": 2.2613735705237503
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.169410791692135,
+   "mean_loss_modes": 2.4127738959578844
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16957180068208674,
+   "mean_loss_modes": 2.2604406583418366
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1716426859344538,
+   "mean_loss_modes": 2.4105778278493144
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16947139290602217,
+   "mean_loss_modes": 2.260963450653266
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1729408150048989,
+   "mean_loss_modes": 2.4124133671490684
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1699976378793647,
+   "mean_loss_modes": 2.2597730921863706
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17173718451585848,
+   "mean_loss_modes": 2.4110879663774596
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1694841018580351,
+   "mean_loss_modes": 2.259798513469733
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17010417171127695,
+   "mean_loss_modes": 2.4149954624887595
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16987754840013009,
+   "mean_loss_modes": 2.259284145270805
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17279045803097837,
+   "mean_loss_modes": 2.4100680277497255
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16958526625483084,
+   "mean_loss_modes": 2.258619191278834
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17100832991647763,
+   "mean_loss_modes": 2.4088709781775157
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17000457967452254,
+   "mean_loss_modes": 2.2579071581535035
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17330700598379176,
+   "mean_loss_modes": 2.4081587908591215
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16968617053834353,
+   "mean_loss_modes": 2.257868284304655
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17167240581911622,
+   "mean_loss_modes": 2.4106416224999467
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1694699277722868,
+   "mean_loss_modes": 2.25733654657022
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17222866326489158,
+   "mean_loss_modes": 2.4096126400198687
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1700594343109039,
+   "mean_loss_modes": 2.25609848207113
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17095075942257298,
+   "mean_loss_modes": 2.4094829472549617
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16928908939212373,
+   "mean_loss_modes": 2.2566834643793
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17189283540185957,
+   "mean_loss_modes": 2.40944242954688
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16997090142830223,
+   "mean_loss_modes": 2.2556430540947527
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17167653247808953,
+   "mean_loss_modes": 2.4105523328980714
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1701885291485494,
+   "mean_loss_modes": 2.2542875922044234
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1733697561701392,
+   "mean_loss_modes": 2.4101067352989136
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17021494969539308,
+   "mean_loss_modes": 2.2551327543621467
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17092512714743505,
+   "mean_loss_modes": 2.411040565553202
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16921971183318285,
+   "mean_loss_modes": 2.2546804833238423
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17069756626757412,
+   "mean_loss_modes": 2.409350029873349
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16982049716302416,
+   "mean_loss_modes": 2.2528633759877272
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17289594881528067,
+   "mean_loss_modes": 2.4098016567074025
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17058533899141856,
+   "mean_loss_modes": 2.2537169775606087
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1718022547818185,
+   "mean_loss_modes": 2.411142048996291
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.170352875122358,
+   "mean_loss_modes": 2.252977209390226
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1733299601175657,
+   "mean_loss_modes": 2.4117880327469443
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17001360052687334,
+   "mean_loss_modes": 2.2527471553707867
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17306569579300607,
+   "mean_loss_modes": 2.4086059660560113
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16950149023493813,
+   "mean_loss_modes": 2.2523387437868765
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17282114851138503,
+   "mean_loss_modes": 2.407489953635496
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17037095482865702,
+   "mean_loss_modes": 2.251650578725256
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17132666134855984,
+   "mean_loss_modes": 2.409417010959004
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17035377727773027,
+   "mean_loss_modes": 2.2507980182431173
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1711229797489975,
+   "mean_loss_modes": 2.4092686299956636
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.16978897984321004,
+   "mean_loss_modes": 2.2508911099146656
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17170498434037268,
+   "mean_loss_modes": 2.4084879204400353
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17025573054218848,
+   "mean_loss_modes": 2.2502256310415705
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17349809945117786,
+   "mean_loss_modes": 2.4065976685236756
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17112683998021705,
+   "mean_loss_modes": 2.249884980641609
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17056095025233511,
+   "mean_loss_modes": 2.408831623275243
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17023649188280982,
+   "mean_loss_modes": 2.248992987763653
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17206635705116557,
+   "mean_loss_modes": 2.4087590260110843
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1701076819296228,
+   "mean_loss_modes": 2.249365700289887
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17200146771431837,
+   "mean_loss_modes": 2.4085140853062663
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1707278279894103,
+   "mean_loss_modes": 2.2480185579439054
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1740841435995614,
+   "mean_loss_modes": 2.406809920501015
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17019783134661934,
+   "mean_loss_modes": 2.2486358834371423
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17343965392420788,
+   "mean_loss_modes": 2.4080554521333313
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17077037654809632,
+   "mean_loss_modes": 2.2483159742580425
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1725467923991348,
+   "mean_loss_modes": 2.4087931621714653
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17009276155243663,
+   "mean_loss_modes": 2.2489490829113774
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17301216984576154,
+   "mean_loss_modes": 2.4086950161546006
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17111758697381224,
+   "mean_loss_modes": 2.2482839279445153
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17294117621230037,
+   "mean_loss_modes": 2.4069175251621457
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17026791069177158,
+   "mean_loss_modes": 2.247980976659458
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17244843356277423,
+   "mean_loss_modes": 2.4078348939043486
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1705864106874746,
+   "mean_loss_modes": 2.2465418214792234
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17500042069272848,
+   "mean_loss_modes": 2.4080570071691594
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17036358997880308,
+   "mean_loss_modes": 2.2462967779974794
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1738287658448432,
+   "mean_loss_modes": 2.408162353904384
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17070878000750997,
+   "mean_loss_modes": 2.2470988963324094
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17324965384138835,
+   "mean_loss_modes": 2.4090257788702396
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17098399187988192,
+   "mean_loss_modes": 2.244742928895353
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1730381518304077,
+   "mean_loss_modes": 2.406456115139518
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1704667854844675,
+   "mean_loss_modes": 2.2453694854611865
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17302942818354433,
+   "mean_loss_modes": 2.4089969864099867
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17029364485070214,
+   "mean_loss_modes": 2.2452258572760466
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17240117787230114,
+   "mean_loss_modes": 2.40770211536522
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17031191042051871,
+   "mean_loss_modes": 2.244309825454715
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17547484719829196,
+   "mean_loss_modes": 2.407347706038915
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1709341345810831,
+   "mean_loss_modes": 2.244221318969196
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17379378925354727,
+   "mean_loss_modes": 2.409410485362226
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1699943595720962,
+   "mean_loss_modes": 2.244895251539929
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17119336258399692,
+   "mean_loss_modes": 2.410029596149976
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17076836622533628,
+   "mean_loss_modes": 2.244617306326149
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1728111001119709,
+   "mean_loss_modes": 2.4089269559962627
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17104460085714343,
+   "mean_loss_modes": 2.2439329046978944
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17252825833755367,
+   "mean_loss_modes": 2.407807521108501
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17060809729371373,
+   "mean_loss_modes": 2.243841110181544
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1735105944070304,
+   "mean_loss_modes": 2.4061968441547537
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17048254317201825,
+   "mean_loss_modes": 2.2435443034232314
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17255320703039612,
+   "mean_loss_modes": 2.410668620421086
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1707078486495679,
+   "mean_loss_modes": 2.24357766321479
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17181122064373514,
+   "mean_loss_modes": 2.4093460155900117
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1706409026827732,
+   "mean_loss_modes": 2.2423985170044425
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17159394245998116,
+   "mean_loss_modes": 2.410046883774845
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17040830638197133,
+   "mean_loss_modes": 2.2422235158226695
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17216231543113147,
+   "mean_loss_modes": 2.4089635722305256
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17054914677375027,
+   "mean_loss_modes": 2.242248151569656
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17326172088036437,
+   "mean_loss_modes": 2.4085704744458742
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17056666095124343,
+   "mean_loss_modes": 2.2414445106203864
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17226473400004894,
+   "mean_loss_modes": 2.408181462101333
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17047009879656316,
+   "mean_loss_modes": 2.241221655990826
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17366453514411517,
+   "mean_loss_modes": 2.4071497878125845
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17052879341147423,
+   "mean_loss_modes": 2.240606318312692
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1728624819190639,
+   "mean_loss_modes": 2.4084549817960843
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17093948933134073,
+   "mean_loss_modes": 2.2408035807792235
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17122025659021406,
+   "mean_loss_modes": 2.4112059113326345
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1701173321037295,
+   "mean_loss_modes": 2.2398206773683844
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17348505801998343,
+   "mean_loss_modes": 2.4086167870921584
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1705461601733747,
+   "mean_loss_modes": 2.2407128778523826
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1738009075341819,
+   "mean_loss_modes": 2.407063453820101
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17135233524259003,
+   "mean_loss_modes": 2.2382528625516844
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1743183821521096,
+   "mean_loss_modes": 2.4103982420375503
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17080918124806493,
+   "mean_loss_modes": 2.2404012520013428
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.173367394871664,
+   "mean_loss_modes": 2.4076185755777404
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1706388340505151,
+   "mean_loss_modes": 2.2396143118614833
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17291475513829654,
+   "mean_loss_modes": 2.4095285413913885
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17061659673991875,
+   "mean_loss_modes": 2.239863465636811
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17207458596320668,
+   "mean_loss_modes": 2.4102457530721955
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17051485240431546,
+   "mean_loss_modes": 2.2381813603782668
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17397664881924046,
+   "mean_loss_modes": 2.4087345480810414
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1707769857655157,
+   "mean_loss_modes": 2.237807709799178
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17225488562058924,
+   "mean_loss_modes": 2.408989912385394
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17076195256311705,
+   "mean_loss_modes": 2.237714184042269
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17390258882781176,
+   "mean_loss_modes": 2.4095557840224067
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17112007894769124,
+   "mean_loss_modes": 2.2379992817177796
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1715487255846185,
+   "mean_loss_modes": 2.4111183572618176
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17067778329682826,
+   "mean_loss_modes": 2.2368926767312387
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17279079331388464,
+   "mean_loss_modes": 2.4092661985166512
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1707704671844566,
+   "mean_loss_modes": 2.237421450851164
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17396433793815078,
+   "mean_loss_modes": 2.40750003186435
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1710036290459449,
+   "mean_loss_modes": 2.2363045930846486
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1724767298780863,
+   "mean_loss_modes": 2.4094007091157756
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17073106988910813,
+   "mean_loss_modes": 2.236429000622912
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1731507211950717,
+   "mean_loss_modes": 2.4098237309269304
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1713624082801096,
+   "mean_loss_modes": 2.236524361168357
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17346663405615378,
+   "mean_loss_modes": 2.408586463893512
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17084597125764023,
+   "mean_loss_modes": 2.2349552165507918
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17284777356452352,
+   "mean_loss_modes": 2.4087747395092842
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17084213861163355,
+   "mean_loss_modes": 2.2361239288997274
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17446497193892724,
+   "mean_loss_modes": 2.4081311733533948
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17180117641356393,
+   "mean_loss_modes": 2.235438950871404
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1723690846489168,
+   "mean_loss_modes": 2.4100021244288574
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17069615152196674,
+   "mean_loss_modes": 2.234636165340643
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17236846723374288,
+   "mean_loss_modes": 2.4088852668047167
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17065488746190619,
+   "mean_loss_modes": 2.2357480905508225
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17363895883985386,
+   "mean_loss_modes": 2.408298499373765
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1711683007750575,
+   "mean_loss_modes": 2.2353183266599603
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17388312267758177,
+   "mean_loss_modes": 2.407042682984398
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17037018972770362,
+   "mean_loss_modes": 2.2352963117479745
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1744460858899534,
+   "mean_loss_modes": 2.405966101829522
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17095768976922485,
+   "mean_loss_modes": 2.2345995741380826
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17268319461864162,
+   "mean_loss_modes": 2.4072637063357045
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17127273598719608,
+   "mean_loss_modes": 2.2344514061647947
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1727319254020434,
+   "mean_loss_modes": 2.407685070714699
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17126444452959977,
+   "mean_loss_modes": 2.2338987094016844
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1735804874968594,
+   "mean_loss_modes": 2.4068574653743506
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17043121927297952,
+   "mean_loss_modes": 2.2336313811711084
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1731324690488168,
+   "mean_loss_modes": 2.40687918207448
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17119326061956017,
+   "mean_loss_modes": 2.2329567013206413
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17455844059111966,
+   "mean_loss_modes": 2.407654197352707
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17091702691228852,
+   "mean_loss_modes": 2.232648445114602
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17377043855092653,
+   "mean_loss_modes": 2.4100959680642293
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17060177053783224,
+   "mean_loss_modes": 2.233413398397346
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17319391411580856,
+   "mean_loss_modes": 2.408403618754421
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17138023204947567,
+   "mean_loss_modes": 2.2343527631994924
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17381231561370933,
+   "mean_loss_modes": 2.4064957824373807
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17077596756499697,
+   "mean_loss_modes": 2.23339330498895
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17395187725903666,
+   "mean_loss_modes": 2.4071018767421957
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17108983353369137,
+   "mean_loss_modes": 2.231471700401176
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17411226657870904,
+   "mean_loss_modes": 2.406808788934765
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17115035487136285,
+   "mean_loss_modes": 2.2324965264601624
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1729629740485069,
+   "mean_loss_modes": 2.4061244846583496
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17063881552792443,
+   "mean_loss_modes": 2.231399676917254
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17372139504652223,
+   "mean_loss_modes": 2.4074629834828536
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17165450252153708,
+   "mean_loss_modes": 2.2315447828289403
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17356695274096168,
+   "mean_loss_modes": 2.4072059166225332
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17113652264058865,
+   "mean_loss_modes": 2.2306682777698086
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1721556240911371,
+   "mean_loss_modes": 2.4083008197787894
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1716028015714139,
+   "mean_loss_modes": 2.230142991635429
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17270138808225263,
+   "mean_loss_modes": 2.407800768157154
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17175234840970996,
+   "mean_loss_modes": 2.2298396878791795
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1736750637432789,
+   "mean_loss_modes": 2.407761102594822
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17111251044498135,
+   "mean_loss_modes": 2.230470003287582
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1744937193838437,
+   "mean_loss_modes": 2.4073179868050767
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17166650669056838,
+   "mean_loss_modes": 2.2294058070635825
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17414787316777905,
+   "mean_loss_modes": 2.406992283162472
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1716503055447793,
+   "mean_loss_modes": 2.2306511704198195
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17392074161491358,
+   "mean_loss_modes": 2.4081083094672358
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1704265396568062,
+   "mean_loss_modes": 2.229911476212277
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17404870882806614,
+   "mean_loss_modes": 2.4074327366475736
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.171144675130934,
+   "mean_loss_modes": 2.2299556605930815
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17434331609293804,
+   "mean_loss_modes": 2.4075597827276174
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17138412826526864,
+   "mean_loss_modes": 2.230173076658459
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17320166250268798,
+   "mean_loss_modes": 2.407430954257177
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17084617755658058,
+   "mean_loss_modes": 2.2291983994457616
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17481649898202772,
+   "mean_loss_modes": 2.4074278598053005
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1709801416677006,
+   "mean_loss_modes": 2.229424252375854
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1749145791571828,
+   "mean_loss_modes": 2.406782759439956
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17143045087353848,
+   "mean_loss_modes": 2.229182434184049
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17454263185565314,
+   "mean_loss_modes": 2.4070854377920137
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17145360838388976,
+   "mean_loss_modes": 2.2292217711933064
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17451876830360474,
+   "mean_loss_modes": 2.406435969094996
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17159394442560902,
+   "mean_loss_modes": 2.228372541079349
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17245455076740046,
+   "mean_loss_modes": 2.4073932151343196
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17127789872099294,
+   "mean_loss_modes": 2.2279524928452124
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1737446680841281,
+   "mean_loss_modes": 2.4075377050370275
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17119061861588467,
+   "mean_loss_modes": 2.227422472578945
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17192179772721516,
+   "mean_loss_modes": 2.409319755269572
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17125673380782439,
+   "mean_loss_modes": 2.2280375082846544
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17276297746949895,
+   "mean_loss_modes": 2.4075124218205737
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17149734564019437,
+   "mean_loss_modes": 2.227670791849395
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17263467980038588,
+   "mean_loss_modes": 2.40887938335443
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17211036298924878,
+   "mean_loss_modes": 2.2264302733142625
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17284472749057522,
+   "mean_loss_modes": 2.4090382955202307
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17147775211858343,
+   "mean_loss_modes": 2.228205256007162
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1721509665766014,
+   "mean_loss_modes": 2.4079771085258392
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1714282961000755,
+   "mean_loss_modes": 2.2263350953805205
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1730009539762988,
+   "mean_loss_modes": 2.406252334289273
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17062235433261344,
+   "mean_loss_modes": 2.226868831131829
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17375429626808478,
+   "mean_loss_modes": 2.406103574980162
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17130080141023,
+   "mean_loss_modes": 2.2260808141950283
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17312445089532855,
+   "mean_loss_modes": 2.405898461242065
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17122923487001238,
+   "mean_loss_modes": 2.226412939995043
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1725676296189007,
+   "mean_loss_modes": 2.4058264471163415
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1714529778825541,
+   "mean_loss_modes": 2.2272301814354796
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1732418361417373,
+   "mean_loss_modes": 2.4059911802533107
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1716658001222768,
+   "mean_loss_modes": 2.225292795727962
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17350693417202895,
+   "mean_loss_modes": 2.405566636381418
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17206249978601784,
+   "mean_loss_modes": 2.2259395385383085
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17280432958837202,
+   "mean_loss_modes": 2.405588892831707
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17147880210399533,
+   "mean_loss_modes": 2.2253831589358244
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17444461155631957,
+   "mean_loss_modes": 2.407487022323539
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17200075621240524,
+   "mean_loss_modes": 2.2266288166131583
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1757755640748417,
+   "mean_loss_modes": 2.4062212196884643
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1714615320038762,
+   "mean_loss_modes": 2.2250788375529056
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17468330348156277,
+   "mean_loss_modes": 2.4065542021483264
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1717492847540819,
+   "mean_loss_modes": 2.22597623889982
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1731390729614341,
+   "mean_loss_modes": 2.408391522102946
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17157886751499726,
+   "mean_loss_modes": 2.2245250884771046
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17595637408682605,
+   "mean_loss_modes": 2.408143495623907
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1715440117612261,
+   "mean_loss_modes": 2.2248258474015485
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17439569897603946,
+   "mean_loss_modes": 2.4075873759359094
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17155167950804065,
+   "mean_loss_modes": 2.224052082339001
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17430554963546627,
+   "mean_loss_modes": 2.4080239713354694
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17161808363326678,
+   "mean_loss_modes": 2.2247235139455435
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17370702853736494,
+   "mean_loss_modes": 2.408078777670752
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17106642671755834,
+   "mean_loss_modes": 2.2246477137659535
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1752565868124298,
+   "mean_loss_modes": 2.408322418462807
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17171505353998642,
+   "mean_loss_modes": 2.224150432513472
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17592541123651395,
+   "mean_loss_modes": 2.4055797691449348
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17219699266768718,
+   "mean_loss_modes": 2.223491882683321
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17365455909465202,
+   "mean_loss_modes": 2.4062555953521314
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17148891620364365,
+   "mean_loss_modes": 2.223451532128103
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17437474091992367,
+   "mean_loss_modes": 2.4048212535604767
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1718990163081963,
+   "mean_loss_modes": 2.222739851473965
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17415484002332887,
+   "mean_loss_modes": 2.4060474565833996
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17128531725766738,
+   "mean_loss_modes": 2.2230048669630285
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17630106476461813,
+   "mean_loss_modes": 2.406422431952743
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17207684067072393,
+   "mean_loss_modes": 2.2224923172298023
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1752169192976253,
+   "mean_loss_modes": 2.4067186975175408
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17117012612695498,
+   "mean_loss_modes": 2.222873049368313
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17516128424626248,
+   "mean_loss_modes": 2.4062363274863245
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17185699878357755,
+   "mean_loss_modes": 2.2216828791240943
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1754264802255882,
+   "mean_loss_modes": 2.405952587249173
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17222766107262205,
+   "mean_loss_modes": 2.222813750043419
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17464092929760253,
+   "mean_loss_modes": 2.4065136202255957
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17178688723908522,
+   "mean_loss_modes": 2.222712273536188
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17541484110348868,
+   "mean_loss_modes": 2.4070322628559255
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17139437272442354,
+   "mean_loss_modes": 2.220769835911612
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17472883351181073,
+   "mean_loss_modes": 2.4051136002961453
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1712022157023678,
+   "mean_loss_modes": 2.221861059687837
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17368512179658455,
+   "mean_loss_modes": 2.405040831214412
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17106955783239794,
+   "mean_loss_modes": 2.2215057064953387
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1743444475507172,
+   "mean_loss_modes": 2.405225942957065
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17181413556401356,
+   "mean_loss_modes": 2.220641186987006
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17510279641572293,
+   "mean_loss_modes": 2.4066397516807716
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1717607357639548,
+   "mean_loss_modes": 2.221788285863649
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17391998785208093,
+   "mean_loss_modes": 2.40634953270618
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17195666696311654,
+   "mean_loss_modes": 2.2204837165287237
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17368305369438747,
+   "mean_loss_modes": 2.4064469081472546
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1714798718234582,
+   "mean_loss_modes": 2.2211943713947755
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1755172529472233,
+   "mean_loss_modes": 2.4049431416422156
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17200419609022385,
+   "mean_loss_modes": 2.2207928434559276
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17597096664890363,
+   "mean_loss_modes": 2.407814595133093
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17250237669259014,
+   "mean_loss_modes": 2.221624501529221
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1732894990311849,
+   "mean_loss_modes": 2.4097457916981746
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17205672886725965,
+   "mean_loss_modes": 2.219769892482473
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17366356823637444,
+   "mean_loss_modes": 2.4089675500677106
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17197639030226494,
+   "mean_loss_modes": 2.219868059535153
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17389122956009537,
+   "mean_loss_modes": 2.4077769393157267
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17174227661553126,
+   "mean_loss_modes": 2.2197446038221353
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17559889211125326,
+   "mean_loss_modes": 2.4056573092015467
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17226055027560738,
+   "mean_loss_modes": 2.2203232528707946
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17551710933202824,
+   "mean_loss_modes": 2.4071872388372864
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17191727378035704,
+   "mean_loss_modes": 2.219593277380509
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17575309664905886,
+   "mean_loss_modes": 2.405644284040956
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17157523762919155,
+   "mean_loss_modes": 2.220896055284426
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17627655646278168,
+   "mean_loss_modes": 2.406340030673637
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1719044187517339,
+   "mean_loss_modes": 2.219485469144033
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17465877934300542,
+   "mean_loss_modes": 2.4071603172795135
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17212238603155666,
+   "mean_loss_modes": 2.2202393540152014
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17454359637703865,
+   "mean_loss_modes": 2.4073806967487976
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1711118190518243,
+   "mean_loss_modes": 2.219932662760852
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17502413021639546,
+   "mean_loss_modes": 2.407867792631085
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17177555868234626,
+   "mean_loss_modes": 2.2190375001926093
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17581473815647225,
+   "mean_loss_modes": 2.407239736916262
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17242030038340744,
+   "mean_loss_modes": 2.2190348615045097
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1744872916276288,
+   "mean_loss_modes": 2.407199965486535
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17248727303420971,
+   "mean_loss_modes": 2.218726827186992
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17560235796677623,
+   "mean_loss_modes": 2.4062358484797524
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17167266945297915,
+   "mean_loss_modes": 2.2193232696547485
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1756632501586553,
+   "mean_loss_modes": 2.407228895053742
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17184168544692008,
+   "mean_loss_modes": 2.218122379899527
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17526807060449964,
+   "mean_loss_modes": 2.406189586163869
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17166532844976523,
+   "mean_loss_modes": 2.218593648676009
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17476121049452306,
+   "mean_loss_modes": 2.407040345224063
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17151605202216488,
+   "mean_loss_modes": 2.2178231216556146
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17535224169140193,
+   "mean_loss_modes": 2.407779075754459
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17183337058901124,
+   "mean_loss_modes": 2.2174383225810472
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17515536565147172,
+   "mean_loss_modes": 2.407947533341079
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17187114497385791,
+   "mean_loss_modes": 2.2179512513100708
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17547317718353134,
+   "mean_loss_modes": 2.40588521566903
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1720736703428266,
+   "mean_loss_modes": 2.2173541987764014
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17449392786451207,
+   "mean_loss_modes": 2.4068242490454304
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1715832542128173,
+   "mean_loss_modes": 2.217373917779797
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17415245811542238,
+   "mean_loss_modes": 2.4068398722960147
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1720735649138982,
+   "mean_loss_modes": 2.2177937374942607
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1742809802646307,
+   "mean_loss_modes": 2.4065680360663904
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17205412916905374,
+   "mean_loss_modes": 2.2174394335539223
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17484217887579906,
+   "mean_loss_modes": 2.406574870587697
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17146259372132486,
+   "mean_loss_modes": 2.2164370651637886
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17470048838468766,
+   "mean_loss_modes": 2.4070132587908395
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17150964467229152,
+   "mean_loss_modes": 2.216993284598466
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17453115804288688,
+   "mean_loss_modes": 2.408515572656383
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17213530590518747,
+   "mean_loss_modes": 2.2169091597736426
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17526660700946423,
+   "mean_loss_modes": 2.4078646929726153
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1724148190674269,
+   "mean_loss_modes": 2.2162599481346854
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17466291956081512,
+   "mean_loss_modes": 2.4062190381259243
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1721067612858358,
+   "mean_loss_modes": 2.215747725878312
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17583479861761897,
+   "mean_loss_modes": 2.405778241005673
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1726304563583677,
+   "mean_loss_modes": 2.2159101860228487
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1742943528568452,
+   "mean_loss_modes": 2.4080021921562214
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17199935028082292,
+   "mean_loss_modes": 2.217421925274328
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17342428416962835,
+   "mean_loss_modes": 2.4059262436232425
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17176367798662603,
+   "mean_loss_modes": 2.216382753994883
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17432317135006434,
+   "mean_loss_modes": 2.4068847808976734
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17189843123662263,
+   "mean_loss_modes": 2.215396049914214
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17483987322278843,
+   "mean_loss_modes": 2.4053176813932633
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728370257094079,
+   "mean_loss_modes": 2.2151046322414945
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17487133731616422,
+   "mean_loss_modes": 2.4054486688643397
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1722993266337806,
+   "mean_loss_modes": 2.2148875711977527
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.174346208463917,
+   "mean_loss_modes": 2.406310792181902
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17228150158919314,
+   "mean_loss_modes": 2.2157259104109515
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1744300629248719,
+   "mean_loss_modes": 2.405213986883606
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17205247039295035,
+   "mean_loss_modes": 2.2160172235155167
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17482632968076475,
+   "mean_loss_modes": 2.409142618292131
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17208468178388645,
+   "mean_loss_modes": 2.215496820458883
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17603220941805645,
+   "mean_loss_modes": 2.405555593197296
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17200256144768528,
+   "mean_loss_modes": 2.2155507495714604
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17468066731835627,
+   "mean_loss_modes": 2.4068294660517906
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.172069666657751,
+   "mean_loss_modes": 2.215296175595137
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17349781959679475,
+   "mean_loss_modes": 2.407526955157654
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1717619584462234,
+   "mean_loss_modes": 2.214088791392421
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1748824805102639,
+   "mean_loss_modes": 2.4074870865381883
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17180949009189297,
+   "mean_loss_modes": 2.2138378063991775
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1748464079311048,
+   "mean_loss_modes": 2.4057275947383365
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17236616283589412,
+   "mean_loss_modes": 2.213743265055953
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17459602178065098,
+   "mean_loss_modes": 2.4055374707819874
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.172192862321247,
+   "mean_loss_modes": 2.213732038006837
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17561709002216258,
+   "mean_loss_modes": 2.407244237148295
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17175605579709563,
+   "mean_loss_modes": 2.213004823115816
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17431821489030389,
+   "mean_loss_modes": 2.4079783147199247
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1724509888411987,
+   "mean_loss_modes": 2.213715346379021
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17553752568551256,
+   "mean_loss_modes": 2.407759851276929
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17213897181599744,
+   "mean_loss_modes": 2.213180082912487
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17459814368431084,
+   "mean_loss_modes": 2.407149355665351
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17220663413840787,
+   "mean_loss_modes": 2.2124539407376993
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17425931150854665,
+   "mean_loss_modes": 2.406795074768344
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1722861264983688,
+   "mean_loss_modes": 2.2142408926585637
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17477592758095406,
+   "mean_loss_modes": 2.4073658822556863
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17214955382625424,
+   "mean_loss_modes": 2.213426540359708
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17612754409154835,
+   "mean_loss_modes": 2.404884027718847
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17221183831689987,
+   "mean_loss_modes": 2.2134332000758947
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17519273358762427,
+   "mean_loss_modes": 2.406174341259055
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1722648373148758,
+   "mean_loss_modes": 2.2130395259705424
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1748857369088823,
+   "mean_loss_modes": 2.4063812929245425
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17264170601078316,
+   "mean_loss_modes": 2.2133001582686447
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17523876572870145,
+   "mean_loss_modes": 2.4058791447813888
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17228799058511599,
+   "mean_loss_modes": 2.2139196067504514
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1760959291154412,
+   "mean_loss_modes": 2.4066938134732303
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17154171789299003,
+   "mean_loss_modes": 2.2126106282100486
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17653371302836368,
+   "mean_loss_modes": 2.406002983600037
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17283593498067262,
+   "mean_loss_modes": 2.2127335095633525
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17521323010094933,
+   "mean_loss_modes": 2.4059856057275524
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17263603376227998,
+   "mean_loss_modes": 2.213514797411923
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17614762407741946,
+   "mean_loss_modes": 2.4063879243887154
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1726058150322877,
+   "mean_loss_modes": 2.2125072970208284
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17543375676496123,
+   "mean_loss_modes": 2.4065470257274013
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17281284145455458,
+   "mean_loss_modes": 2.2127931501374904
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17560866336805153,
+   "mean_loss_modes": 2.40569144883299
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17179504224799283,
+   "mean_loss_modes": 2.2111694398168305
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17546651317815112,
+   "mean_loss_modes": 2.4068742566373373
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17232641016822484,
+   "mean_loss_modes": 2.212212370448933
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.176180668588765,
+   "mean_loss_modes": 2.40571834956439
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17225066482315426,
+   "mean_loss_modes": 2.2123614111837395
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17508755237867443,
+   "mean_loss_modes": 2.4048414464643373
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17274017207099845,
+   "mean_loss_modes": 2.2121638380732773
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17449094123250253,
+   "mean_loss_modes": 2.40720997950074
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17248865719138678,
+   "mean_loss_modes": 2.2117349892812848
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17480521662003132,
+   "mean_loss_modes": 2.4074775654148035
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17262496235393432,
+   "mean_loss_modes": 2.211743120602955
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1750821018349159,
+   "mean_loss_modes": 2.405148118273359
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17224862258797893,
+   "mean_loss_modes": 2.2112505510384652
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.176271365489387,
+   "mean_loss_modes": 2.4056996197132112
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17249526701453632,
+   "mean_loss_modes": 2.2115960401384687
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17435257081230518,
+   "mean_loss_modes": 2.4071170626389535
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17231286247122327,
+   "mean_loss_modes": 2.210564925197676
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17380900324421433,
+   "mean_loss_modes": 2.4068387060191436
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1720557716860844,
+   "mean_loss_modes": 2.2116707380166893
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1745798123544514,
+   "mean_loss_modes": 2.4069877551619414
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17244014034155195,
+   "mean_loss_modes": 2.2114160854867286
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17702969732449422,
+   "mean_loss_modes": 2.4073357621141733
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17232870556672658,
+   "mean_loss_modes": 2.2111419858305723
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17440873639381832,
+   "mean_loss_modes": 2.4043452164820915
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17237493820812738,
+   "mean_loss_modes": 2.211687192453327
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1746924223956246,
+   "mean_loss_modes": 2.4066444688541875
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1723209677783772,
+   "mean_loss_modes": 2.2115272103189954
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17538324153021967,
+   "mean_loss_modes": 2.403818576524646
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1725499233858721,
+   "mean_loss_modes": 2.211975937262013
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1772753810535462,
+   "mean_loss_modes": 2.404063933756918
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1724073069932635,
+   "mean_loss_modes": 2.2107131727447786
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17620109275213905,
+   "mean_loss_modes": 2.4048153787878452
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17218738403391726,
+   "mean_loss_modes": 2.2107979479325106
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17589816144642992,
+   "mean_loss_modes": 2.403178241927587
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17254847212016938,
+   "mean_loss_modes": 2.2109839272401848
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17500997652673417,
+   "mean_loss_modes": 2.4043036748106856
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17240575090436253,
+   "mean_loss_modes": 2.2115841040662594
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17636101195983608,
+   "mean_loss_modes": 2.4051541336240065
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17234852473876244,
+   "mean_loss_modes": 2.2106418501225322
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1756104063835873,
+   "mean_loss_modes": 2.4032797965274493
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17296190504770495,
+   "mean_loss_modes": 2.2104748022415235
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17592130063120293,
+   "mean_loss_modes": 2.4041697074327826
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728284696752537,
+   "mean_loss_modes": 2.210200059363698
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1763818882290508,
+   "mean_loss_modes": 2.4053140419846346
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17215251412518867,
+   "mean_loss_modes": 2.2091977598355195
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17541951239380216,
+   "mean_loss_modes": 2.4050022295326183
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1724043184481753,
+   "mean_loss_modes": 2.2109978455165225
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17776055472671606,
+   "mean_loss_modes": 2.404784562698378
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1726530201575204,
+   "mean_loss_modes": 2.2089595025719237
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17584101127645338,
+   "mean_loss_modes": 2.405312813228645
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1721532448908061,
+   "mean_loss_modes": 2.209496614599384
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17702915063221092,
+   "mean_loss_modes": 2.4051471342272492
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17284518333251936,
+   "mean_loss_modes": 2.2100215344901804
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17694471661235334,
+   "mean_loss_modes": 2.405704172011177
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17255998733743927,
+   "mean_loss_modes": 2.2095263323586534
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17681411139199255,
+   "mean_loss_modes": 2.404734671387052
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17228203587507496,
+   "mean_loss_modes": 2.2096171429141793
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17531260910415997,
+   "mean_loss_modes": 2.403819301976628
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17317907799212398,
+   "mean_loss_modes": 2.209024647511669
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17662986958428228,
+   "mean_loss_modes": 2.4052424495929583
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1724605238946944,
+   "mean_loss_modes": 2.2093557913912134
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17602960731464695,
+   "mean_loss_modes": 2.4037901624101634
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1726068511815475,
+   "mean_loss_modes": 2.2077329007828626
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17613684892437478,
+   "mean_loss_modes": 2.4035428856805416
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17238527633229336,
+   "mean_loss_modes": 2.2082565337202325
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17524912142558355,
+   "mean_loss_modes": 2.4051264449615064
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1724674960082408,
+   "mean_loss_modes": 2.209289693095957
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17612214431207326,
+   "mean_loss_modes": 2.404851892625776
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17286742402245242,
+   "mean_loss_modes": 2.207712266170509
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17569147726966644,
+   "mean_loss_modes": 2.4056326334209635
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17291681293243472,
+   "mean_loss_modes": 2.208224676139471
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17500212281481367,
+   "mean_loss_modes": 2.4058016012537142
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17263267495666124,
+   "mean_loss_modes": 2.2084341894028507
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17658064178817373,
+   "mean_loss_modes": 2.4054780219011245
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17284057602139888,
+   "mean_loss_modes": 2.2084273766600977
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17691489123994378,
+   "mean_loss_modes": 2.406019547508455
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17232368584900862,
+   "mean_loss_modes": 2.2082606470743475
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17798267265576684,
+   "mean_loss_modes": 2.4046241475626813
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17238200175504742,
+   "mean_loss_modes": 2.2086237684054644
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1748889831112557,
+   "mean_loss_modes": 2.404731170820908
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17316218940636416,
+   "mean_loss_modes": 2.2079608195716065
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17473589169968248,
+   "mean_loss_modes": 2.4072715891177703
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17232221602883466,
+   "mean_loss_modes": 2.2090061445593907
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17616315990062711,
+   "mean_loss_modes": 2.4053577322434903
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17266535974165778,
+   "mean_loss_modes": 2.2074965451294033
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17511416891686368,
+   "mean_loss_modes": 2.405817339049349
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.172922617421396,
+   "mean_loss_modes": 2.208060046588306
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17625390875871014,
+   "mean_loss_modes": 2.406099348962036
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17231878348353905,
+   "mean_loss_modes": 2.206190710264771
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17697765428006812,
+   "mean_loss_modes": 2.405927729237828
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17276370456019943,
+   "mean_loss_modes": 2.2070212349212928
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17607718559695548,
+   "mean_loss_modes": 2.4079896720351686
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17274830731397453,
+   "mean_loss_modes": 2.2070416456047703
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1763937963584643,
+   "mean_loss_modes": 2.4035831204970606
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1727698246345742,
+   "mean_loss_modes": 2.207776021629028
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1752907249252833,
+   "mean_loss_modes": 2.4041129243276247
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17251870708206707,
+   "mean_loss_modes": 2.207095120228444
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17637451764558856,
+   "mean_loss_modes": 2.403334630631229
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17308743768192003,
+   "mean_loss_modes": 2.205909872848879
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.176568809588244,
+   "mean_loss_modes": 2.4044208457190086
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17243827003810053,
+   "mean_loss_modes": 2.206711508640035
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17700910199436956,
+   "mean_loss_modes": 2.4049196494938134
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1725879340692423,
+   "mean_loss_modes": 2.2055122720818234
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17695918269760508,
+   "mean_loss_modes": 2.405957106572048
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17317365555949107,
+   "mean_loss_modes": 2.2062283068518753
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17604003264971274,
+   "mean_loss_modes": 2.4037011591709128
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17252378597005752,
+   "mean_loss_modes": 2.205445185745034
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17538662136848457,
+   "mean_loss_modes": 2.4030114053269753
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17224460615068943,
+   "mean_loss_modes": 2.205886865304563
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17625786457634493,
+   "mean_loss_modes": 2.406831833316154
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17297080175725343,
+   "mean_loss_modes": 2.206605758100794
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1761964627891589,
+   "mean_loss_modes": 2.4044950865310795
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17267626415976245,
+   "mean_loss_modes": 2.2060378229521636
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17602422955472216,
+   "mean_loss_modes": 2.40393807825118
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1731552052738562,
+   "mean_loss_modes": 2.2058800678644666
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17576652629685685,
+   "mean_loss_modes": 2.4047099678379715
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17236799552031457,
+   "mean_loss_modes": 2.205517162300809
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17651046027477704,
+   "mean_loss_modes": 2.403151552930976
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17277569651898594,
+   "mean_loss_modes": 2.204554434932712
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17536514861893937,
+   "mean_loss_modes": 2.406423011620116
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17298088840776135,
+   "mean_loss_modes": 2.2064917487177436
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1760988198593598,
+   "mean_loss_modes": 2.4047818674186447
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17297119564126023,
+   "mean_loss_modes": 2.2068741299725554
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17513845919261095,
+   "mean_loss_modes": 2.40512399092059
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17272610146946596,
+   "mean_loss_modes": 2.2054312827713534
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1751876121439426,
+   "mean_loss_modes": 2.404620548071267
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1725396029554029,
+   "mean_loss_modes": 2.2047869664522675
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17510840435045433,
+   "mean_loss_modes": 2.40410824186483
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728040300891976,
+   "mean_loss_modes": 2.2067781573208434
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17506122524028914,
+   "mean_loss_modes": 2.4051532693295394
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17295711190494742,
+   "mean_loss_modes": 2.20564626520423
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1750652824780201,
+   "mean_loss_modes": 2.402947619353998
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728769006708085,
+   "mean_loss_modes": 2.2054765454793652
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1757620088179834,
+   "mean_loss_modes": 2.4037234902490368
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17249491043075518,
+   "mean_loss_modes": 2.204523288925486
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1766831485437631,
+   "mean_loss_modes": 2.404063492932029
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17326763048125451,
+   "mean_loss_modes": 2.203671958266856
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17573256222522726,
+   "mean_loss_modes": 2.4047583561794013
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1730670498567859,
+   "mean_loss_modes": 2.204716597695621
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17681241924921093,
+   "mean_loss_modes": 2.402220730352011
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17359088469358214,
+   "mean_loss_modes": 2.20534739462762
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1760944104172947,
+   "mean_loss_modes": 2.403802102863843
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17289583232063752,
+   "mean_loss_modes": 2.205533920240138
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17586497505542037,
+   "mean_loss_modes": 2.40463367562819
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1727168045635648,
+   "mean_loss_modes": 2.2039112867164192
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17638602117932417,
+   "mean_loss_modes": 2.4056441347852853
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1727632080527513,
+   "mean_loss_modes": 2.203636446921768
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1749693758385739,
+   "mean_loss_modes": 2.4038745092195852
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728819036512457,
+   "mean_loss_modes": 2.2040951971049103
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17544333168980855,
+   "mean_loss_modes": 2.4056786024320984
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1721147605583312,
+   "mean_loss_modes": 2.2054110327657708
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1775911081043344,
+   "mean_loss_modes": 2.4031467993114077
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17325391968343717,
+   "mean_loss_modes": 2.2042658783467033
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17749619267006372,
+   "mean_loss_modes": 2.4048730990797744
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17270643545151904,
+   "mean_loss_modes": 2.205242226099421
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17718793491106666,
+   "mean_loss_modes": 2.4059904200907076
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17314496782841893,
+   "mean_loss_modes": 2.2043342439855906
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17758481864825068,
+   "mean_loss_modes": 2.4036556639597566
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17316805976051025,
+   "mean_loss_modes": 2.204548712249203
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17556835218816588,
+   "mean_loss_modes": 2.4053787772931003
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728044611459079,
+   "mean_loss_modes": 2.203142037977946
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17686224395953276,
+   "mean_loss_modes": 2.405862228560166
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17304873831523823,
+   "mean_loss_modes": 2.2040495946779206
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17603062715608495,
+   "mean_loss_modes": 2.4052874987726325
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17276327500187427,
+   "mean_loss_modes": 2.2031570845701687
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17596129052090145,
+   "mean_loss_modes": 2.4055340379015546
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17266350317871682,
+   "mean_loss_modes": 2.2040275853769087
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1758620263881527,
+   "mean_loss_modes": 2.4053632703230963
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1726940632217141,
+   "mean_loss_modes": 2.204342151378385
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17570123247280242,
+   "mean_loss_modes": 2.404936305385378
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.172225443398864,
+   "mean_loss_modes": 2.204124183907279
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1759629200760943,
+   "mean_loss_modes": 2.404830408486808
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17347214267702912,
+   "mean_loss_modes": 2.2027191878273706
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17517320235497957,
+   "mean_loss_modes": 2.407130372426638
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17269055470510417,
+   "mean_loss_modes": 2.2035705327684805
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1763831175816287,
+   "mean_loss_modes": 2.404820073399357
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1735278852819448,
+   "mean_loss_modes": 2.2028535660666373
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17757472349796868,
+   "mean_loss_modes": 2.4048668893496483
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.172716194146966,
+   "mean_loss_modes": 2.202994691247233
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17511433921584874,
+   "mean_loss_modes": 2.406236764840151
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17253467763594832,
+   "mean_loss_modes": 2.2027255134355532
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17459991370904868,
+   "mean_loss_modes": 2.4059549041831354
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17288146427371584,
+   "mean_loss_modes": 2.2031987633959864
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17714122895005618,
+   "mean_loss_modes": 2.406151503405862
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17313206051571878,
+   "mean_loss_modes": 2.201955249110765
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17682310100899054,
+   "mean_loss_modes": 2.4048929709103892
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728832493604979,
+   "mean_loss_modes": 2.2030834772612806
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17785256900388183,
+   "mean_loss_modes": 2.4056677952801997
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17286918892885597,
+   "mean_loss_modes": 2.202367204279873
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1764832655878041,
+   "mean_loss_modes": 2.4052118244119076
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17280624253454793,
+   "mean_loss_modes": 2.2032425728617024
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17595143498237617,
+   "mean_loss_modes": 2.4054032239835843
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17243086415799838,
+   "mean_loss_modes": 2.2019293932319526
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17690151273607665,
+   "mean_loss_modes": 2.40398787757936
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17303904373154663,
+   "mean_loss_modes": 2.2021038006706464
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17528565261882473,
+   "mean_loss_modes": 2.4037369597055784
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17304277292521805,
+   "mean_loss_modes": 2.2028002210054565
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17554453343451296,
+   "mean_loss_modes": 2.404350985387328
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17326322704615374,
+   "mean_loss_modes": 2.2020406761916713
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17681475852813583,
+   "mean_loss_modes": 2.4038015266675314
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17292141329359864,
+   "mean_loss_modes": 2.202013793504596
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17655043172445808,
+   "mean_loss_modes": 2.403892291470806
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17270720460130035,
+   "mean_loss_modes": 2.2022580988881995
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17590688639494156,
+   "mean_loss_modes": 2.403236283292762
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17286221467931379,
+   "mean_loss_modes": 2.2017099036565955
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17602970363662068,
+   "mean_loss_modes": 2.403369638028201
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17296430083801062,
+   "mean_loss_modes": 2.201647534618772
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17650636941113182,
+   "mean_loss_modes": 2.4043539271124716
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17303192694413358,
+   "mean_loss_modes": 2.2028221308392
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17486000082729294,
+   "mean_loss_modes": 2.4040125412112263
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17379658810553755,
+   "mean_loss_modes": 2.202462001177464
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1753095493629046,
+   "mean_loss_modes": 2.403312952112783
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17334955615491052,
+   "mean_loss_modes": 2.2011246581427306
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17671283903286825,
+   "mean_loss_modes": 2.403301067196097
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17319901528154105,
+   "mean_loss_modes": 2.2011042561307583
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17692110991890156,
+   "mean_loss_modes": 2.4045963027023856
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17315710187874878,
+   "mean_loss_modes": 2.201441449150488
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17619590134486163,
+   "mean_loss_modes": 2.4040510439677494
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17287307558048853,
+   "mean_loss_modes": 2.2017423049917575
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17764042788358902,
+   "mean_loss_modes": 2.4030688444628727
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1730436978114116,
+   "mean_loss_modes": 2.200676164310183
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17701702295811855,
+   "mean_loss_modes": 2.4015983706501203
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17340229988544473,
+   "mean_loss_modes": 2.200949371311366
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1762451053858888,
+   "mean_loss_modes": 2.4027269274891236
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17374767839187302,
+   "mean_loss_modes": 2.20133075228252
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17636774777281383,
+   "mean_loss_modes": 2.4031378804173005
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17286788944637918,
+   "mean_loss_modes": 2.201067486397203
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17666982606500795,
+   "mean_loss_modes": 2.403654476856513
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17298337241150666,
+   "mean_loss_modes": 2.201735044901341
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17625883603985468,
+   "mean_loss_modes": 2.404094782821475
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728752675904161,
+   "mean_loss_modes": 2.2009190506274234
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17644309585369966,
+   "mean_loss_modes": 2.4030592105299697
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1734444633910321,
+   "mean_loss_modes": 2.2017283632513465
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17602963801185254,
+   "mean_loss_modes": 2.4042765102785646
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17338524507457675,
+   "mean_loss_modes": 2.201092644474871
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.176512214462794,
+   "mean_loss_modes": 2.4040467953877194
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17294390341683555,
+   "mean_loss_modes": 2.2001955058235625
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17681402244602581,
+   "mean_loss_modes": 2.4043749426580536
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17313839664447753,
+   "mean_loss_modes": 2.2010886581328064
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1776713543962196,
+   "mean_loss_modes": 2.403992594752776
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17326109876541512,
+   "mean_loss_modes": 2.2004500139984624
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1767251573984356,
+   "mean_loss_modes": 2.401769898391182
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17345265799556384,
+   "mean_loss_modes": 2.2000200277089896
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1765396727335464,
+   "mean_loss_modes": 2.40608957965771
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1726818666536556,
+   "mean_loss_modes": 2.200739897324805
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17683411946179545,
+   "mean_loss_modes": 2.404652712668366
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728325523602944,
+   "mean_loss_modes": 2.2008479126572347
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17707971663123592,
+   "mean_loss_modes": 2.4018924876274683
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17287465526098522,
+   "mean_loss_modes": 2.200581345478784
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1768847151817898,
+   "mean_loss_modes": 2.404984908932659
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1728381477448283,
+   "mean_loss_modes": 2.20007286421188
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17727749471343354,
+   "mean_loss_modes": 2.403691455816767
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1730214334980023,
+   "mean_loss_modes": 2.199781087946906
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1755406289777504,
+   "mean_loss_modes": 2.403540900233011
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1725531267101229,
+   "mean_loss_modes": 2.201911554414974
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17639923920080378,
+   "mean_loss_modes": 2.4050043781200685
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1734715487426668,
+   "mean_loss_modes": 2.1998505232414955
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17713808362542552,
+   "mean_loss_modes": 2.4042851931404483
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17346942467015877,
+   "mean_loss_modes": 2.201475409316277
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1757711257795728,
+   "mean_loss_modes": 2.4039184216264164
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17327803204768463,
+   "mean_loss_modes": 2.200553629307008
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17656291539935876,
+   "mean_loss_modes": 2.4033707487680784
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1730437221362596,
+   "mean_loss_modes": 2.200661504365085
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17594965758163134,
+   "mean_loss_modes": 2.404518566530764
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1727291644556028,
+   "mean_loss_modes": 2.2002608145017346
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17566895376453626,
+   "mean_loss_modes": 2.404474090076339
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17271128097399516,
+   "mean_loss_modes": 2.200008888395105
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17639490384422074,
+   "mean_loss_modes": 2.4037143596201402
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17339959517275735,
+   "mean_loss_modes": 2.1994608222159058
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1765782761508709,
+   "mean_loss_modes": 2.405846777127156
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17259344554420875,
+   "mean_loss_modes": 2.2000762925170645
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17722323973467397,
+   "mean_loss_modes": 2.402903108188952
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1734637719325429,
+   "mean_loss_modes": 2.197808710674539
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1767347219100966,
+   "mean_loss_modes": 2.403712957311045
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17354911137385953,
+   "mean_loss_modes": 2.200474787469359
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17692717722700985,
+   "mean_loss_modes": 2.4045791192093797
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17347275586723446,
+   "mean_loss_modes": 2.198106523327484
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.176830182843473,
+   "mean_loss_modes": 2.404608354230053
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1733985403415042,
+   "mean_loss_modes": 2.199474409954859
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17541044012213752,
+   "mean_loss_modes": 2.405176327595177
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1726108285333014,
+   "mean_loss_modes": 2.200226485031831
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17629854932929084,
+   "mean_loss_modes": 2.403682637583461
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1734765876524667,
+   "mean_loss_modes": 2.2000400048171946
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17593706554451025,
+   "mean_loss_modes": 2.403826287489137
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17360028750661974,
+   "mean_loss_modes": 2.200123210972529
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17642284242319345,
+   "mean_loss_modes": 2.4043359869279244
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1734868540454295,
+   "mean_loss_modes": 2.1982454903233997
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1768138172194782,
+   "mean_loss_modes": 2.4031217469205846
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17350377607387027,
+   "mean_loss_modes": 2.199650059969275
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1777192630802533,
+   "mean_loss_modes": 2.404540809096804
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17280502590958094,
+   "mean_loss_modes": 2.199565274069683
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17697893607822518,
+   "mean_loss_modes": 2.4039707652431277
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1729077060982817,
+   "mean_loss_modes": 2.1985064516286204
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1782102122753723,
+   "mean_loss_modes": 2.402013219845523
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17337242434940897,
+   "mean_loss_modes": 2.199114531256692
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17588599917018707,
+   "mean_loss_modes": 2.4034809029243336
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17299128232286315,
+   "mean_loss_modes": 2.1994209577750814
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17625759318267573,
+   "mean_loss_modes": 2.4043833356862505
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17332710432019585,
+   "mean_loss_modes": 2.1994301368186457
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1755031020778,
+   "mean_loss_modes": 2.4041013743684334
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17295837584062798,
+   "mean_loss_modes": 2.1994390337832384
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1750015416288506,
+   "mean_loss_modes": 2.4044129299618526
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17275090114616204,
+   "mean_loss_modes": 2.1992978193371453
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17720302394349755,
+   "mean_loss_modes": 2.405420497724205
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17354214193827808,
+   "mean_loss_modes": 2.199190151885111
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17700779123453794,
+   "mean_loss_modes": 2.4030614007701647
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17314607969394874,
+   "mean_loss_modes": 2.1980699775228048
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17676745467667584,
+   "mean_loss_modes": 2.4037740931280966
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1732024565621032,
+   "mean_loss_modes": 2.199137137871403
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17686050766917985,
+   "mean_loss_modes": 2.4046558678638297
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17324007081102383,
+   "mean_loss_modes": 2.198379537005105
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17811768872831168,
+   "mean_loss_modes": 2.4030383442400582
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17328199454310936,
+   "mean_loss_modes": 2.1979627421157777
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17509168250870988,
+   "mean_loss_modes": 2.406035797285752
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17391159059912586,
+   "mean_loss_modes": 2.198316254908766
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1767063772168563,
+   "mean_loss_modes": 2.4041778974038457
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17284377427664463,
+   "mean_loss_modes": 2.1980880724042384
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1766256494235732,
+   "mean_loss_modes": 2.4032608237019226
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17336862862106153,
+   "mean_loss_modes": 2.198110786647635
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17683161096859237,
+   "mean_loss_modes": 2.4049182333004704
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17317061068149797,
+   "mean_loss_modes": 2.1984835297791823
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17722955891172706,
+   "mean_loss_modes": 2.405317165940539
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17317997453652212,
+   "mean_loss_modes": 2.199115308121563
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17800588375660806,
+   "mean_loss_modes": 2.4057209407122597
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17397992375174842,
+   "mean_loss_modes": 2.19808779644633
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17701727938283238,
+   "mean_loss_modes": 2.4042378252912804
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1735758707470265,
+   "mean_loss_modes": 2.1979902261972604
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1762601563451071,
+   "mean_loss_modes": 2.4050132449482438
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17344701013566977,
+   "mean_loss_modes": 2.1985271831578
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17646306487405375,
+   "mean_loss_modes": 2.405613285720728
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17312338923343149,
+   "mean_loss_modes": 2.1982801722644956
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1774316484869557,
+   "mean_loss_modes": 2.404745702422457
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17297556668573771,
+   "mean_loss_modes": 2.198309347289541
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1768617907689852,
+   "mean_loss_modes": 2.4053919603870173
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17306728322230025,
+   "mean_loss_modes": 2.1977941425453813
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17685562518643075,
+   "mean_loss_modes": 2.404573664435264
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17356750405136814,
+   "mean_loss_modes": 2.1980144717265016
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1759178124307176,
+   "mean_loss_modes": 2.405389055108026
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17373306317516546,
+   "mean_loss_modes": 2.1970797701539335
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17743794108868946,
+   "mean_loss_modes": 2.4066799465800766
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17299747855983538,
+   "mean_loss_modes": 2.1966509534975196
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1775537893054049,
+   "mean_loss_modes": 2.404197016013981
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17340159360407795,
+   "mean_loss_modes": 2.197472123640014
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.177018822269943,
+   "mean_loss_modes": 2.4037198317495663
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17341856900053387,
+   "mean_loss_modes": 2.1967515016435786
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1779128498549457,
+   "mean_loss_modes": 2.402875999193825
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17326559277311512,
+   "mean_loss_modes": 2.1970345502933606
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17684396621419474,
+   "mean_loss_modes": 2.4042491773999313
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17321167453180034,
+   "mean_loss_modes": 2.1982008489032494
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17733851880567306,
+   "mean_loss_modes": 2.405893469854742
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1731227140355861,
+   "mean_loss_modes": 2.1971135752528017
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1772399007243607,
+   "mean_loss_modes": 2.404093437784905
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17342297269067894,
+   "mean_loss_modes": 2.19667640028531
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17725196613627633,
+   "mean_loss_modes": 2.405255832272947
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1733538020364086,
+   "mean_loss_modes": 2.1963337370759066
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17792422441702957,
+   "mean_loss_modes": 2.4026618554876324
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1737301927474585,
+   "mean_loss_modes": 2.197207283111325
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17748580139479495,
+   "mean_loss_modes": 2.4029163936792015
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17301797497007085,
+   "mean_loss_modes": 2.1963163955952703
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17830561593622377,
+   "mean_loss_modes": 2.4034108950725135
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17390974197443804,
+   "mean_loss_modes": 2.195899753222421
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17698011298522393,
+   "mean_loss_modes": 2.40339629057866
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17303179444863115,
+   "mean_loss_modes": 2.195772997236446
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17694641656502472,
+   "mean_loss_modes": 2.4038972359987905
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17326215780489887,
+   "mean_loss_modes": 2.197631551818174
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17641176908421885,
+   "mean_loss_modes": 2.4038510864924256
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17339727825489468,
+   "mean_loss_modes": 2.1966928083038892
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17784968878162027,
+   "mean_loss_modes": 2.4025361631218143
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17378912442602593,
+   "mean_loss_modes": 2.1974688315284743
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17769213824840543,
+   "mean_loss_modes": 2.403299789845238
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1731882413504651,
+   "mean_loss_modes": 2.1959080227780903
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17650068706550634,
+   "mean_loss_modes": 2.404238200165989
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17376351543007476,
+   "mean_loss_modes": 2.1962531129888427
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17710950995055624,
+   "mean_loss_modes": 2.40393873428192
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17349380393824315,
+   "mean_loss_modes": 2.195132361206291
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17697684801742095,
+   "mean_loss_modes": 2.4023002992444304
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17288567330131574,
+   "mean_loss_modes": 2.1969535875074953
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17612709317888534,
+   "mean_loss_modes": 2.4026237987625914
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17323476375404617,
+   "mean_loss_modes": 2.196693877959591
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17538479309498559,
+   "mean_loss_modes": 2.4053302032498474
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17335874750436114,
+   "mean_loss_modes": 2.1967220180149565
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1757716818003355,
+   "mean_loss_modes": 2.4051713188525436
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17336932945085687,
+   "mean_loss_modes": 2.196387358094996
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17811709040397944,
+   "mean_loss_modes": 2.4012882937291624
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17345529167841978,
+   "mean_loss_modes": 2.1967730238100196
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17766166362467412,
+   "mean_loss_modes": 2.403607157602215
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17324450663674792,
+   "mean_loss_modes": 2.1962138045445445
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17747375746007613,
+   "mean_loss_modes": 2.402887655020411
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17339983172632517,
+   "mean_loss_modes": 2.1950676824874864
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17783267526218738,
+   "mean_loss_modes": 2.403028705100562
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17319741471929412,
+   "mean_loss_modes": 2.1967602471118703
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1767041738517074,
+   "mean_loss_modes": 2.4042767480463194
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1731222945515099,
+   "mean_loss_modes": 2.196119339204515
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17640384844588192,
+   "mean_loss_modes": 2.4033831769059852
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.1738005378806289,
+   "mean_loss_modes": 2.1946391203652618
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.1762059173115391,
+   "mean_loss_modes": 2.4041860214247284
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17320521489784999,
+   "mean_loss_modes": 2.1954923582450028
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17666463400690635,
+   "mean_loss_modes": 2.4034977844349354
+  },
+  {
+   "phase": "train",
+   "proteins": 14957,
+   "mean_stiffness": 0.17313113390797638,
+   "mean_loss_modes": 2.1948810915836336
+  },
+  {
+   "phase": "validation",
+   "proteins": 1099,
+   "mean_stiffness": 0.17839869485322293,
+   "mean_loss_modes": 2.4042993984621583
+  }
+ ]
+}

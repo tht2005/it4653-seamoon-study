@@ -1,0 +1,20 @@
+{
+ "config": {
+  "data": "$ROOT/data/precomputed_emb",
+  "modes": "$ROOT/data/modes_rc10",
+  "train_list": "$ROOT/lists/train_5ref_seqpruned.txt",
+  "val_list": "$ROOT/lists/val_list.txt",
+  "out_dir": "$ROOT/runs/exp34/gated_seqp_s8",
+  "epochs": 500,
+  "seed": 8,
+  "cap_GB": 4,
+  "gate": true,
+  "project": true
+ },
+ "best_epoch": 1,
+ "best_val_loss": 2.65937066067339,
+ "parameters": 1010892,
+ "wall_seconds": 3888.0,
+ "peak_allocated_GB": 0.88,
+ "peak_reserved_GB": 3.18
+}

@@ -1,0 +1,17 @@
+{
+ "queries_done": 1121,
+ "queries_missing": [],
+ "alignments": 16766797,
+ "cpu_hours": 637.0851355555554,
+ "cpu_s_per_alignment": 0.1367885880648522,
+ "base_best_same_hit_as_published": 1061,
+ "base_best_same_tm_as_published": 930,
+ "x5_best_higher_than_base_best": 669,
+ "train_samples_with_max_tm_ge": {
+  "0.5": 13484,
+  "0.6": 10643,
+  "0.7": 7041,
+  "0.8": 3590,
+  "0.9": 950
+ }
+}

@@ -1,0 +1,44 @@
+NOTICE
+======
+
+This repository is coursework. It studies a published method; it does not
+republish it. Everything under src/ and launchers/ is ours and is MIT-licensed
+(see LICENSE). Nothing of anybody else's code or data is bundled here: the
+scripts in env/ and data/ fetch it.
+
+What this work builds on
+------------------------
+
+1. SeaMoon (the method, the code and the released weights)
+
+   Valentin Lombard, Sergei Grudinin, Elodie Laine.
+   "SeaMoon: from protein language models to continuous structural heterogeneity."
+   Code: https://github.com/PhyloSofS-Team/seamoon  (MIT License,
+   Copyright (c) 2024 Valentin Lombard, Sergei Grudinin, Elodie Laine)
+
+   We use the repository at commit 57ff0b5, unmodified. Our training driver
+   (src/run_train_ext.py), our loss subclass (src/elastic_loss.py) and our
+   random-input module (src/exp2_random_emb.py) wrap or subclass it from the
+   outside; no file of theirs is edited. env/setup.sh clones it; it is not
+   vendored here.
+
+2. The SeaMoon data release
+
+   Data for "SeaMoon: from protein language models to continuous structural
+   heterogeneity", Lombard, V. Zenodo. https://doi.org/10.5281/zenodo.13833309
+   Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+   data/fetch.sh downloads the split lists, the precomputed ProstT5 embeddings
+   and the released weights from that record. We redistribute none of it. The
+   per-protein result files under results/ are our own measurements made with
+   that data, and the test protein identifiers they carry come from the same
+   record; attribution for those identifiers is this notice.
+
+3. PETIMOT (the prior work on structure input, by the same authors) is cited in
+   the report, not used in the code.
+
+Attribution asked of anyone reusing this repository
+---------------------------------------------------
+
+Cite the SeaMoon paper and the Zenodo record above for the method and the data.
+This repository may be cited as the coursework study it is.

@@ -1,0 +1,10 @@
+# The pins every run in this study used. torch is installed separately by setup.sh,
+# because the wheel differs between an NVIDIA and an AMD card:
+#   CUDA 12.1 : pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cu121
+#   ROCm 6.3  : pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/rocm6.3
+# Both were used and were checked against each other protein by protein
+# (results/parity_mi250/).
+numpy==2.1.1
+tqdm==4.66.4
+typer==0.12.5
+tensorboard==2.17.0

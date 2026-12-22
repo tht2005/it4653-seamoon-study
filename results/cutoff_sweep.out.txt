@@ -1,0 +1,9 @@
+validation proteins 1099; success line 0.6
+cutoff       mix k=20   mix k=10   mix k=3  best single of 3  same, rotated  random k=20  zero-mode proteins  median err k=20
+     8    897 (81.6%)        692       300               182            364            0                 725            0.342
+    10    919 (83.6%)        769       421               258            480            0                 245            0.321
+    12    900 (81.9%)        756       426               259            474            0                  55            0.335
+    15    857 (78.0%)        722       427               267            469            0                  38            0.357
+    18    803 (73.1%)        677       410               234            446            0                  30            0.391
+
+highest score 919; cutoffs within 11 proteins of it: [10]; picked cutoff: 10

@@ -1,0 +1,18 @@
+{
+ "config": "$ROOT/runs/exp34/base_strp_s10/cfg.json",
+ "cap_GB": 4.0,
+ "coeff_elastic": 0.0,
+ "elastic_monitor": true,
+ "wall_seconds": 14679.7,
+ "device": "AMD Instinct MI250X / MI250",
+ "peak_allocated_GB": 0.83,
+ "peak_reserved_GB": 2.18,
+ "elastic_history": [
+  {
+   "phase": "validation",
+   "proteins": 549500,
+   "mean_stiffness": 0.2622203961130269,
+   "mean_loss_modes": 2.451381651440135
+  }
+ ]
+}

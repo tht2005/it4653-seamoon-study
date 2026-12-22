@@ -1,0 +1,20 @@
+{
+ "config": {
+  "data": "$ROOT/data/precomputed_emb",
+  "modes": "$ROOT/data/modes_rc10",
+  "train_list": "$ROOT/lists/train_list_5ref.txt",
+  "val_list": "$ROOT/lists/val_list.txt",
+  "out_dir": "$ROOT/runs/exp34/free_full_s8",
+  "epochs": 500,
+  "seed": 8,
+  "cap_GB": 4,
+  "gate": false,
+  "project": false
+ },
+ "best_epoch": 349,
+ "best_val_loss": 2.6953920501269897,
+ "parameters": 1008649,
+ "wall_seconds": 4845.1,
+ "peak_allocated_GB": 0.88,
+ "peak_reserved_GB": 3.41
+}

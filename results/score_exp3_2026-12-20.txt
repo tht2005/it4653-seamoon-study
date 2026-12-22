@@ -1,0 +1,35 @@
+test proteins 1121; published NMA: 303
+training list: sequence-pruned (experiment 1's rule); 500 epochs, seeds 8/9/10
+seeds present: base_seqp [8, 9, 10]; noperm_seqp [8, 9, 10]; nosign_seqp [8, 9, 10]; norefl_seqp [8, 9, 10]
+successes per seed: base_seqp 347/348/362; noperm_seqp 288/278/302; nosign_seqp 304/266/285; norefl_seqp 336/347/309
+
+mean successes over the seeds present: base_seqp 352.3; noperm_seqp 289.3; nosign_seqp 285.0; norefl_seqp 330.7
+
+ABLATIONS against the pruned-list baseline (negative = turning the freedom off costs successes)
+
+noperm_seqp (allow_permutations = False) minus base_seqp
+  difference -63.0 proteins (-5.62 pp), 95% CI [-7.05, -4.25] pp
+  as a share of the baseline's 352.3: -17.9%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+nosign_seqp (allow_sign_flip = False) minus base_seqp
+  difference -67.3 proteins (-6.01 pp), 95% CI [-7.49, -4.55] pp
+  as a share of the baseline's 352.3: -19.1%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+norefl_seqp (allow_reflections = False) minus base_seqp
+  difference -21.7 proteins (-1.93 pp), 95% CI [-3.06, -0.80] pp
+  as a share of the baseline's 352.3: -6.1%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+pairwise, which freedom matters most (descriptive)
+  noperm_seqp  minus nosign_seqp : +4.3 proteins (+0.39 pp), 95% CI [-1.19, +1.96] pp
+  noperm_seqp  minus norefl_seqp : -41.3 proteins (-3.69 pp), 95% CI [-5.17, -2.23] pp
+  nosign_seqp  minus norefl_seqp : -45.7 proteins (-4.07 pp), 95% CI [-5.38, -2.80] pp
+
+successes by closest training TM-score (mean over the seeds present)
+group              n    base_seqp  noperm_seqp  nosign_seqp  norefl_seqp     NMA
+TM below 0.5     193         42.0         36.0         34.3         43.7      41
+0.5 to 0.7       371        116.3         92.7         89.7        106.0      94
+0.7 to 0.9       427        145.7        118.3        117.7        135.0     112
+0.9 and above    130         48.3         42.3         43.3         46.0      56

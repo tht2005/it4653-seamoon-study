@@ -1,0 +1,90 @@
+######## torsion space, cutoff 15
+proteins 1121; residues median 230; with fewer than 3 true motions 0; with extra zero-energy modes 37; largest rigid share of a true motion 1.9e-18
+modes in the space: median 456; share of the largest true motion inside the space: median 0.963, 10th percentile 0.861, lowest 0.536; lowest of the 3 motions: median 0.900; proteins with a chain break 424
+
+-- successes out of 1121 by number of softest modes k
+   k         comb_min         comb_gt1       single_min       single_rot         rand_min        stiff_min
+   1   169 ( 15.1%)     106 (  9.5%)     169 ( 15.1%)     366 ( 32.6%)       0 (  0.0%)       0 (  0.0%)
+   2   341 ( 30.4%)     235 ( 21.0%)     245 ( 21.9%)     456 ( 40.7%)       0 (  0.0%)       0 (  0.0%)
+   3   457 ( 40.8%)     344 ( 30.7%)     286 ( 25.5%)     501 ( 44.7%)       0 (  0.0%)       0 (  0.0%)
+   5   564 ( 50.3%)     425 ( 37.9%)     299 ( 26.7%)     526 ( 46.9%)       0 (  0.0%)       0 (  0.0%)
+  10   758 ( 67.6%)     594 ( 53.0%)     303 ( 27.0%)     546 ( 48.7%)       1 (  0.1%)       0 (  0.0%)
+  20   931 ( 83.1%)     761 ( 67.9%)     303 ( 27.0%)     549 ( 49.0%)       7 (  0.6%)       2 (  0.2%)
+  50  1070 ( 95.5%)     954 ( 85.1%)     303 ( 27.0%)     551 ( 49.2%)      78 (  7.0%)      43 (  3.8%)
+ 100  1116 ( 99.6%)    1055 ( 94.1%)     303 ( 27.0%)     551 ( 49.2%)     272 ( 24.3%)     117 ( 10.4%)
+
+-- median error by k
+   1            0.886            0.964            0.886            0.722            0.997            0.999
+   2            0.761            0.877            0.803            0.664            0.994            0.998
+   3            0.688            0.806            0.769            0.637            0.991            0.997
+   5            0.595            0.716            0.757            0.619            0.986            0.996
+  10            0.454            0.575            0.741            0.608            0.973            0.991
+  20            0.350            0.439            0.737            0.607            0.950            0.983
+  50            0.232            0.290            0.737            0.605            0.882            0.962
+ 100            0.150            0.192            0.737            0.605            0.779            0.926
+
+published NMA successes 303; SeaMoon (our evaluation, five-reference) 449; TM values for 1121 proteins
+our best single mode of 3 (no rotation) 286, published NMA 303, both 205
+
+-- by closest training TM-score: successes (%)
+bin               n  SeaMoon  NMA pub   comb k=3   comb k=5  comb k=10  comb k=20  rand k=20
+below 0.5       193    26.9%    21.2%      38.9%      51.3%      68.4%      79.3%       1.6%
+0.5 to 0.7      371    32.9%    25.3%      41.2%      48.8%      67.7%      85.7%       0.8%
+0.7 to 0.9      427    44.7%    26.2%      37.5%      47.3%      64.4%      82.4%       0.2%
+0.9 and above   130    64.6%    43.1%      53.1%      63.1%      76.9%      83.1%       0.0%
+all            1121    40.1%    27.0%      40.8%      50.3%      67.6%      83.1%       0.6%
+
+-- SeaMoon outcome against the k=10 combination ceiling
+SeaMoon succeeds     449 proteins; inside the ceiling 379 (84.4%)
+SeaMoon fails        672 proteins; inside the ceiling 379 (56.4%)
+
+-- by protein length: k=10 combination ceiling and the random control
+   0 to  100 residues:  176 proteins; ceiling  55.7%; random k=10   0.6%; random k=100 100.0%
+ 100 to  200 residues:  292 proteins; ceiling  56.5%; random k=10   0.0%; random k=100  32.9%
+ 200 to  400 residues:  399 proteins; ceiling  71.7%; random k=10   0.0%; random k=100   0.0%
+ 400 to 2000 residues:  254 proteins; ceiling  82.3%; random k=10   0.0%; random k=100   0.0%
+######## torsion space, cutoff 10
+proteins 1121; residues median 230; with fewer than 3 true motions 0; with extra zero-energy modes 222; largest rigid share of a true motion 1.9e-18
+modes in the space: median 456; share of the largest true motion inside the space: median 0.963, 10th percentile 0.861, lowest 0.536; lowest of the 3 motions: median 0.900; proteins with a chain break 424
+
+-- successes out of 1121 by number of softest modes k
+   k         comb_min         comb_gt1       single_min       single_rot         rand_min        stiff_min
+   1   174 ( 15.5%)     113 ( 10.1%)     174 ( 15.5%)     344 ( 30.7%)       0 (  0.0%)       0 (  0.0%)
+   2   338 ( 30.2%)     235 ( 21.0%)     255 ( 22.7%)     455 ( 40.6%)       0 (  0.0%)       0 (  0.0%)
+   3   448 ( 40.0%)     323 ( 28.8%)     293 ( 26.1%)     508 ( 45.3%)       0 (  0.0%)       0 (  0.0%)
+   5   605 ( 54.0%)     463 ( 41.3%)     318 ( 28.4%)     556 ( 49.6%)       0 (  0.0%)       0 (  0.0%)
+  10   799 ( 71.3%)     642 ( 57.3%)     330 ( 29.4%)     582 ( 51.9%)       1 (  0.1%)       0 (  0.0%)
+  20   965 ( 86.1%)     818 ( 73.0%)     332 ( 29.6%)     587 ( 52.4%)       7 (  0.6%)       5 (  0.4%)
+  50  1095 ( 97.7%)    1003 ( 89.5%)     332 ( 29.6%)     587 ( 52.4%)      78 (  7.0%)      24 (  2.1%)
+ 100  1118 ( 99.7%)    1087 ( 97.0%)     332 ( 29.6%)     587 ( 52.4%)     272 ( 24.3%)      91 (  8.1%)
+
+-- median error by k
+   1            0.894            0.969            0.894            0.739            0.997            1.000
+   2            0.774            0.891            0.816            0.659            0.994            1.000
+   3            0.694            0.799            0.779            0.628            0.991            0.999
+   5            0.565            0.681            0.749            0.602            0.986            0.999
+  10            0.428            0.529            0.736            0.587            0.973            0.996
+  20            0.324            0.403            0.729            0.586            0.950            0.992
+  50            0.197            0.253            0.729            0.586            0.882            0.976
+ 100            0.124            0.164            0.729            0.586            0.779            0.945
+
+published NMA successes 303; SeaMoon (our evaluation, five-reference) 449; TM values for 1121 proteins
+our best single mode of 3 (no rotation) 293, published NMA 303, both 231
+
+-- by closest training TM-score: successes (%)
+bin               n  SeaMoon  NMA pub   comb k=3   comb k=5  comb k=10  comb k=20  rand k=20
+below 0.5       193    26.9%    21.2%      35.8%      51.8%      69.4%      84.5%       1.6%
+0.5 to 0.7      371    32.9%    25.3%      39.4%      54.4%      71.7%      88.7%       0.8%
+0.7 to 0.9      427    44.7%    26.2%      37.7%      51.5%      70.0%      85.0%       0.2%
+0.9 and above   130    64.6%    43.1%      55.4%      63.8%      76.9%      84.6%       0.0%
+all            1121    40.1%    27.0%      40.0%      54.0%      71.3%      86.1%       0.6%
+
+-- SeaMoon outcome against the k=10 combination ceiling
+SeaMoon succeeds     449 proteins; inside the ceiling 389 (86.6%)
+SeaMoon fails        672 proteins; inside the ceiling 410 (61.0%)
+
+-- by protein length: k=10 combination ceiling and the random control
+   0 to  100 residues:  176 proteins; ceiling  64.8%; random k=10   0.6%; random k=100 100.0%
+ 100 to  200 residues:  292 proteins; ceiling  62.3%; random k=10   0.0%; random k=100  32.9%
+ 200 to  400 residues:  399 proteins; ceiling  73.7%; random k=10   0.0%; random k=100   0.0%
+ 400 to 2000 residues:  254 proteins; ceiling  82.3%; random k=10   0.0%; random k=100   0.0%

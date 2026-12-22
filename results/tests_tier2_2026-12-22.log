@@ -1,0 +1,18 @@
+== tests start 2026-12-22T11:21:20+07:00 host an MI250 node tag hust
+---- test_enm.py
+  T9 nsse(scaled copy)                          worst 0.000e+00
+  T9 |nsse(orthogonal) - 1|                     worst 0.000e+00
+ALL ENM TESTS PASS
+test_enm rc 0
+---- test_modes_model.py
+  M7 plain: loss not halved                            worst 0.000e+00
+  M7 gated: loss not halved                            worst 0.000e+00
+ALL MODES MODEL TESTS PASS
+test_modes_model rc 0
+---- test_elastic_loss.py (GPU 0)
+  E5 monitor ran in training                              worst 0.000e+00
+  E5 history length is not 1                              worst 0.000e+00
+  E5 |monitored stiffness - penalty|, rel                 worst 2.217e-07
+ALL ELASTIC LOSS TESTS PASS
+test_elastic_loss rc 0
+== tests end 2026-12-22T11:25:00+07:00 overall rc 0

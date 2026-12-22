@@ -1,0 +1,18 @@
+{
+ "config": "$ROOT/runs/exp34/noperm_seqp_s10/cfg.json",
+ "cap_GB": 4.0,
+ "coeff_elastic": 0.0,
+ "elastic_monitor": true,
+ "wall_seconds": 6356.2,
+ "device": "NVIDIA H100 80GB HBM3",
+ "peak_allocated_GB": 0.85,
+ "peak_reserved_GB": 3.94,
+ "elastic_history": [
+  {
+   "phase": "validation",
+   "proteins": 549500,
+   "mean_stiffness": 0.2513306801301767,
+   "mean_loss_modes": 2.511780445671602
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "config": {
+  "data": "$ROOT/data/precomputed_emb",
+  "modes": "$ROOT/data/modes_rc10",
+  "train_list": "$ROOT/lists/train_list_5ref.txt",
+  "val_list": "$ROOT/lists/val_list.txt",
+  "out_dir": "$ROOT/runs/exp34/pilot_gated",
+  "epochs": 100,
+  "seed": 8,
+  "cap_GB": 4,
+  "gate": true
+ },
+ "best_epoch": 98,
+ "best_val_loss": 2.4959293344109788,
+ "parameters": 1010892,
+ "wall_seconds": 1553.1,
+ "peak_allocated_GB": 0.88,
+ "peak_reserved_GB": 3.64
+}
