@@ -22,14 +22,13 @@
 # 500 epochs and everything else fits around it; with 8 workers the whole set is about 12 h,
 # against about 16 h if the two experiments ran one batch after the other.
 W=${ROOT:?set ROOT to the working folder, see README.md}
-cd "$W" || exit 1
 export PIP_CACHE_DIR=$W/cache/pip XDG_CACHE_HOME=$W/cache TMPDIR=$W/tmp
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MIOPEN_ENABLE_LOGGING=0
 PY=$W/venv/bin/python
 CODE=$W/code/seamoon
 STATS=$W/data/emb_channel_stats.pt
 FULL=lists/train_list_5ref.txt
-CL=$W/runs/exp34/_claims; mkdir -p "$CL" "$W/logs"
+CL=$W/runs/exp34/_claims
 GCDS=${GCDS:-"0 1 2 3 4 5 6 7"}
 # Three knobs, so that a smoke test runs THIS code and not a copy of it (a copy of the ablation
 # queue had a `local a=$1` bug on 18 December that sent two runs to one folder). The production
@@ -50,11 +49,23 @@ if [[ -n $ONLY ]]; then
   JOBS=("${KEEP[@]}")
 fi
 
-claim() { mkdir "$CL/$1" 2>/dev/null; }
+. "${CLAIM_LIB:-$W/scripts/claim_lib.sh}"   # claim_take, claim_heartbeat, claim_live
 
 miopen_db() {  # name -> a private MIOpen db on local disk, one per run
   local d=/tmp/miopen_${USER}/$1
   mkdir -p "$d"; echo "$d"
+}
+
+clean_restart() {  # out_dir name -> clear what a killed attempt left behind
+  # Called only when there is no run_summary.json, so any weights/ here are from an attempt that
+  # was killed. SeaMoon names its weights folder weights/<config>_<start timestamp> and makes a
+  # NEW one every time it starts, so a restart would leave two and eval_run.py's
+  # `assert len(w) == 1` would fire on every attempt until MAXATT ran out. Nothing in there is
+  # reusable: there is no resume code, so the attempt starts from epoch 0 either way.
+  local O=$1 n=$2
+  [[ -d $O/weights || -d $O/logs ]] || return 0
+  echo "$n restart: clearing a killed attempt's weights/ and logs/ $(date -Is)"
+  rm -rf "$O/weights" "$O/logs"
 }
 
 done_p() {  # name kind
@@ -114,6 +125,7 @@ train_one() {  # name kind seed list arg gcd
   mkdir -p "$O"
   if [[ $k == seamoon ]]; then
     [[ -e $O/run_summary.json ]] && { echo "$n already trained, evaluation only"; return 0; }
+    clean_restart "$O" "$n"
     cfg_seamoon "$O" "$s" "$l" "$a" || return 1
   else
     [[ -e $O/summary.json ]] && { echo "$n already trained, evaluation only"; return 0; }
@@ -160,16 +172,29 @@ eval_one() {  # name kind gcd
 }
 
 worker() {  # gcd
-  local g=$1 j n k s l a
+  local g=$1 j n k s l a hb
   for j in "${JOBS[@]}"; do
     read -r n k s l a <<<"$j"
     done_p "$n" "$k" && continue
-    claim "$n" || continue
-    echo "worker $$ claims $n on gcd $g $(date -Is)"
+    claim_take "$CL" "$n" || continue
+    # The heartbeat is what lets a supervisor on ANOTHER node tell this live claim from a stale
+    # one. It dies with this worker's process group, so a kill needs no cleanup.
+    hb=$(claim_heartbeat "$CL" "$n")
+    echo "worker $$ claims $n on gcd $g $(date -Is) heartbeat pid $hb"
     train_one "$n" "$k" "$s" "$l" "$a" "$g" && eval_one "$n" "$k" "$g"
+    kill "$hb" 2>/dev/null; wait "$hb" 2>/dev/null
   done
   echo "worker gcd $g has nothing left $(date -Is)"
 }
+
+# A test sources this file to call the functions above against temporary directories, so that it
+# checks THIS code and not a copy of it (a copy of the ablation queue had a `local a=$1` bug on
+# 18 December that sent two runs to one folder). Nothing below here runs then.
+[[ ${QUEUE_LIB_ONLY:-0} == 1 ]] && return 0
+
+# Everything below touches the workspace, so it is here and not at the top of the file.
+cd "$W" || exit 1
+mkdir -p "$CL" "$W/logs" || exit 1
 
 echo "== queue_tier2_mi250 start $(date -Is) host $(hostname) tag ${JOB_TAG:-none}"
 echo "== ${#JOBS[@]} runs, $EP epochs each, workers on GCDs: $GCDS${SUF:+, name suffix $SUF}${ONLY:+, filter $ONLY}"
