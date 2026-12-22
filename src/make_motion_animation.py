@@ -4,7 +4,14 @@ This is a demonstration, not a diagram. It runs the trained experiment 4 model o
 has never seen (the ones SeaMoon bundles with its repository are test proteins), takes the
 motion it predicts, and plays it beside the movement the protein really makes.
 
-  LEFT   the protein moving, n residues. Orange is the real movement, blue is ours.
+  LEFT   the protein moving, n residues. Orange is the real movement, blue is what our model
+         predicts from the sequence alone, and grey-green is what the physics alone gives --
+         the best of the three softest modes of a spring network built on the START structure.
+         The third one is there to answer the question the picture otherwise invites: a viewer
+         who sees two straight moves will ask what a trained model adds over interpolating
+         between two known structures. It adds everything, because NEITHER our model NOR the
+         physics is given the goal: the goal structure is used only to grade them. Linear
+         interpolation needs both ends, so it is not a competing method, it is the answer.
   RIGHT  the whole protein as a single point, moving along its path. Both panels are the same
          two real vectors: the protein's measured displacement and the one the model predicts.
          The three axes are built from those two plus one more measured direction, so both
@@ -47,8 +54,8 @@ OUT = sys.argv[5] if len(sys.argv) > 5 else "exp34/results/figures"
 FRAMES = int(sys.argv[6]) if len(sys.argv) > 6 else 48
 CUT = float(sys.argv[7]) if len(sys.argv) > 7 else 10.0
 K = 20
-C = {"real": "#f47230", "ours": "#257de0", "ink": "#191919", "ink2": "#666666",
-     "ghost": "#d6d6d6"}
+C = {"real": "#f47230", "ours": "#257de0", "phys": "#00b894", "ink": "#191919",
+     "ink2": "#666666", "ghost": "#d6d6d6"}
 
 plt.rcParams.update({
     "font.size": 9, "axes.titlesize": 11, "text.color": C["ink"],
@@ -76,6 +83,15 @@ def predict(model, xyz, emb, cov):
     with torch.no_grad():
         x, _c = model(emb[None], lengths, ref, modes, vals)
     return x[0].double().numpy().reshape(3, 3 * n)                    # (3 moves, 3n)
+
+
+def physics(xyz, truth_t, cov, n):
+    """What the start structure alone gives: the best of the three softest spring-network
+    modes against the same real move. No learning, no sequence, and no sight of the goal."""
+    _vals, v, _z = enm.soft_modes(xyz, CUT, 3)
+    e, k = min((enm.nsse(v[:, k].reshape(n, 3), truth_t.reshape(n, 3), cov), k)
+               for k in range(3))
+    return v[:, k].copy(), e, k
 
 
 def match(pred, truth, cov):
@@ -130,9 +146,17 @@ def main():
     if (w * ours) @ real < 0:          # the model is trained without a sign; align it to look at
         ours = -ours
     ours *= math.sqrt(((w * real) @ real) / max(((w * ours) @ ours), 1e-30))   # same size
+    phys, e_phys, k_phys = physics(m["xyz"], m["g"][:, m["t"]], cov, n)
+    phys -= q @ (q.T @ phys)
+    if (w * phys) @ real < 0:
+        phys = -phys
+    phys *= math.sqrt(((w * real) @ real) / max(((w * phys) @ phys), 1e-30))
     print(f"showing {pick}: n = {n} residues, our error {m['e']:.3f} "
           f"(a success is below 0.6), prediction {m['j'] + 1} of 3 against real move "
           f"{m['t'] + 1} of 3")
+    print(f"physics alone on the same real move: error {e_phys:.3f} "
+          f"(softest mode {k_phys + 1} of 3) -- "
+          f"{'our model is closer' if m['e'] < e_phys else 'physics is closer'}")
 
     xyz = m["xyz"]
     r3, o3 = real.reshape(n, 3), ours.reshape(n, 3)
@@ -147,19 +171,18 @@ def main():
     # (Using the protein's three measured directions instead would show all of the real move
     # but only about 80% of ours -- and the fifth that it hides is exactly our error, so the
     # two paths would look closer than they are. The capture is printed below either way.)
-    other = [k for k in range(3) if k != m["t"]][0]
     sw = np.sqrt(w)
-    b, _ = np.linalg.qr(np.stack([sw * real, sw * ours, sw * m["g"][:, other]], 1))
+    b, _ = np.linalg.qr(np.stack([sw * real, sw * ours, sw * phys], 1))
     coord = lambda vec: (b.T @ (sw * vec))                # noqa: E731
-    cr, co = coord(real), coord(ours)
+    cr, co, cp = coord(real), coord(ours), coord(phys)
     shown = lambda vec: 100.0 * float(((b.T @ (sw * vec)) ** 2).sum()      # noqa: E731
                                       / ((sw * vec) @ (sw * vec)))
-    print(f"the three axes show {shown(real):.1f}% of the real move and {shown(ours):.1f}% of "
-          f"ours, so nothing of either is hidden")
-    lim = 1.02 * max(np.abs(cr).max(), np.abs(co).max())
+    print(f"the three axes show {shown(real):.1f}% of the real move, {shown(ours):.1f}% of "
+          f"ours and {shown(phys):.1f}% of the physics one: nothing is hidden")
+    lim = 1.02 * max(np.abs(cr).max(), np.abs(co).max(), np.abs(cp).max())
 
     fig = plt.figure(figsize=(10.4, 5.2))
-    fig.subplots_adjust(left=0.0, right=1.0, bottom=0.07, top=0.93, wspace=0.0)
+    fig.subplots_adjust(left=0.0, right=1.0, bottom=0.10, top=0.93, wspace=0.0)
     axl = fig.add_subplot(1, 2, 1, projection="3d")
     axr = fig.add_subplot(1, 2, 2, projection="3d")
 
@@ -179,9 +202,11 @@ def main():
     axl.set_zlim(mid[2] - half, mid[2] + half)
     axr.set_xlim(-lim, lim), axr.set_ylim(-lim, lim), axr.set_zlim(-lim, lim)
 
+    line_p, = axl.plot(*xyz.T, color=C["phys"], lw=1.7, zorder=2, alpha=0.9,
+                       label="physics alone, from the shape")
     line_r, = axl.plot(*xyz.T, color=C["real"], lw=2.0, zorder=3, label="how it really moves")
     line_o, = axl.plot(*xyz.T, color=C["ours"], lw=2.0, zorder=4, alpha=0.9,
-                       label="how we predict it moves")
+                       label="our model, from the sequence")
     axl.legend(loc="upper left", fontsize=9)
     axl.set_title(f"{pick}   {n} residues", loc="left", color=C["ink"])
 
@@ -189,35 +214,46 @@ def main():
         e = np.zeros(3)
         e[a] = lim
         axr.plot(*np.stack([-e, e]).T, color="#e2e2e2", lw=1.0, zorder=1)
+    trail_p, = axr.plot([], [], [], color=C["phys"], lw=1.7, zorder=2)
     trail_r, = axr.plot([], [], [], color=C["real"], lw=2.0, zorder=3)
     trail_o, = axr.plot([], [], [], color=C["ours"], lw=2.0, zorder=4)
     dot_r, = axr.plot([], [], [], "o", color=C["real"], ms=9, zorder=5,
                       markeredgecolor="white", markeredgewidth=1.5)
     dot_o, = axr.plot([], [], [], "o", color=C["ours"], ms=9, zorder=6,
                       markeredgecolor="white", markeredgewidth=1.5)
+    dot_p, = axr.plot([], [], [], "o", color=C["phys"], ms=8, zorder=4,
+                      markeredgecolor="white", markeredgewidth=1.5)
     axr.set_title("the whole protein, as one point", loc="left", color=C["ink"])
 
-    fig.text(0.5, 0.02, "left: the protein moving.     right: the same two moves with the "
-             "whole protein drawn as a single point.", ha="center", fontsize=8.5,
-             color=C["ink2"])
+    fig.text(0.5, 0.025, "Neither prediction is shown the goal: our model reads the sequence, "
+             "the physics reads only the shape it starts from. The goal is used to grade them.",
+             ha="center", fontsize=8.5, color=C["ink2"])
+    fig.text(0.5, 0.002, "Right: the same three moves with the whole protein drawn as a single "
+             "point. Over all 1,121 test proteins the physics reaches 289 and our model 323.",
+             ha="center", fontsize=8, color=C["ink2"])
 
     swing = np.sin(np.linspace(0, 2 * math.pi, FRAMES, endpoint=False))
 
     def frame(i):
         s = swing[i]
-        pr, po = xyz + amp * s * r3, xyz + amp * s * o3
+        p3 = phys.reshape(n, 3)
+        pr, po, pp = xyz + amp * s * r3, xyz + amp * s * o3, xyz + amp * s * p3
         line_r.set_data(pr[:, 0], pr[:, 1]), line_r.set_3d_properties(pr[:, 2])
         line_o.set_data(po[:, 0], po[:, 1]), line_o.set_3d_properties(po[:, 2])
+        line_p.set_data(pp[:, 0], pp[:, 1]), line_p.set_3d_properties(pp[:, 2])
         ss = swing[:i + 1]
-        tr, to = np.outer(ss, cr), np.outer(ss, co)
+        tr, to, tp = np.outer(ss, cr), np.outer(ss, co), np.outer(ss, cp)
         trail_r.set_data(tr[:, 0], tr[:, 1]), trail_r.set_3d_properties(tr[:, 2])
         trail_o.set_data(to[:, 0], to[:, 1]), trail_o.set_3d_properties(to[:, 2])
+        trail_p.set_data(tp[:, 0], tp[:, 1]), trail_p.set_3d_properties(tp[:, 2])
         dot_r.set_data([s * cr[0]], [s * cr[1]]), dot_r.set_3d_properties([s * cr[2]])
         dot_o.set_data([s * co[0]], [s * co[1]]), dot_o.set_3d_properties([s * co[2]])
+        dot_p.set_data([s * cp[0]], [s * cp[1]]), dot_p.set_3d_properties([s * cp[2]])
         sway = 14.0 * math.sin(2 * math.pi * i / FRAMES)   # a gentle sway, so the eye reads
         axl.view_init(elev=16, azim=-62 + sway)            # depth without chasing the camera
         axr.view_init(elev=20, azim=-58 + sway)
-        return line_r, line_o, trail_r, trail_o, dot_r, dot_o
+        return (line_r, line_o, line_p, trail_r, trail_o, trail_p,
+                dot_r, dot_o, dot_p)
 
     anim = animation.FuncAnimation(fig, frame, frames=FRAMES, interval=70, blit=False)
     gif = os.path.join(OUT, f"anim_{pick}.gif")

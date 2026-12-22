@@ -287,9 +287,30 @@ Both carry no score, no axis label and no term on the image itself: the amplitud
 choice and the two moves are drawn at the same size, because the model is trained to get the
 direction of a movement right and not its size.
 
-**Both panels are real vectors, and the right one hides nothing.** Its three axes are built
-from the matched real move, our prediction and one more measured direction, so both drawn
-paths lie exactly in the space shown — their lengths and the angle between them are the real
+**Three moves, not two, and why.** A viewer who sees one straight move beside another asks the
+obvious question: what does a trained model add over interpolating between two known
+structures? The figure now answers it rather than inviting it. **Neither prediction is shown
+the goal**: our model reads the sequence embedding, the physics baseline (the best of the three
+softest modes of a spring network on the START structure) reads only the shape it begins from,
+and the goal is used to grade them. Linear interpolation is not a competing method at all — it
+needs both ends, so it *is* the answer.
+
+Two scorings of the same thing, which do not always agree, and both are reported here:
+
+- **Head to head on one real move** (what the figure draws, since it animates one movement):
+  5SUPA_7LUVM ours **0.337** against physics 0.587; 4C8VA_4C8WI ours **0.395** against 0.619.
+- **The project's own rule**, where each method takes its best of its 3 predictions × the 3
+  real moves and so may be matched to a different one: over the 10 bundled proteins our model
+  wins **6 of 10**, and on 4C8VA_4C8WI physics edges it, 0.391 against 0.395. Over all 1,121
+  test proteins: physics 289, our restricted model 323, SeaMoon's free field 449, random input
+  151, and the ceiling of the 20-mode basis 958.
+
+The gain over physics is real and **modest** — +34 proteins, 95% interval [+0.95, +5.14]
+percentage points — and a slide that implies more than that is overselling the result.
+
+**All three panels are real vectors, and the right one hides nothing.** Its three axes are built
+from the matched real move, our prediction and the physics one, so all three drawn paths lie
+exactly in the space shown — their lengths and the angle between them are the real
 ones, and the script prints the capture (100% of each). The obvious alternative, using the
 protein's three measured directions as axes, was rejected after measuring it: it shows all of
 the real move but only **81%** of our prediction, and the fifth it hides is exactly our error,
