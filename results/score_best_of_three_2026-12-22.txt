@@ -1,0 +1,27 @@
+What the 3 x 3 best-match buys, on the 1,121 test proteins
+success = best of the 9 pairings below 0.6; nothing is re-run
+
+== gated_full
+seed  one motion  best of 3    gain         each alone  all three                Jaccard   lands on truth 1/2/3
+   8         160        324    +164    [160, 158, 177]         32         0.28/0.28/0.22              235/61/28
+   9         195        319    +124    [195, 143, 151]         33         0.25/0.31/0.23              234/57/28
+  10         154        326    +172    [154, 147, 176]         29         0.21/0.25/0.23              237/56/33
+     (of 1121 test proteins; 'each alone' is how many each single predicted motion reaches,
+      'all three' how many all three reach, and the Jaccard figures how much those sets overlap)
+
+== gated_seqp
+seed  one motion  best of 3    gain         each alone  all three                Jaccard   lands on truth 1/2/3
+   8         176        302    +126    [176, 155, 150]         32         0.27/0.27/0.30              204/76/22
+   9         151        296    +145    [151, 137, 156]         35         0.25/0.26/0.26              195/72/29
+  10         132        293    +161    [132, 149, 174]         39         0.23/0.30/0.31              193/63/37
+     (of 1121 test proteins; 'each alone' is how many each single predicted motion reaches,
+      'all three' how many all three reach, and the Jaccard figures how much those sets overlap)
+
+== free_full
+seed  one motion  best of 3    gain         each alone  all three                Jaccard   lands on truth 1/2/3
+   8          12         55     +43       [12, 14, 36]          0         0.04/0.07/0.06                 48/7/0
+   9          36         54     +18       [36, 14, 11]          0         0.04/0.09/0.04                 48/5/1
+  10          32         51     +19        [32, 15, 9]          0         0.04/0.00/0.14                 47/4/0
+     (of 1121 test proteins; 'each alone' is how many each single predicted motion reaches,
+      'all three' how many all three reach, and the Jaccard figures how much those sets overlap)
+

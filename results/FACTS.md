@@ -228,6 +228,45 @@ gated runs were retrained under it**. The old seed-8 runs are kept as `*_oldgate
 change to the planned model made after one test number (287) had been seen, and the report must
 say so.
 
+## 7b. What the 3 × 3 best-match buys (22 December)
+
+Every count in this study, ours and the paper's, comes from SeaMoon's rule: the network emits
+three motions, the data gives up to three true ones, and a protein succeeds when the best of
+the nine pairings is below 0.6. We kept that rule. This measures what rests on it, read
+straight from the stored 3 × 3 error matrices with nothing re-run
+(`python3 -I exp34/scripts/score_best_of_three.py exp34/results`
+→ [score_best_of_three_2026-12-22.txt](score_best_of_three_2026-12-22.txt)).
+
+| `gated_full` seed | one predicted motion | best of 3 | gain | each alone | all three | pairwise Jaccard | lands on truth 1/2/3 |
+|---|---|---|---|---|---|---|---|
+| 8 | 160 | **324** | +164 | 160 / 158 / 177 | 32 | 0.28 / 0.28 / 0.22 | 235 / 61 / 28 |
+| 9 | 195 | **319** | +124 | 195 / 143 / 151 | 33 | 0.25 / 0.31 / 0.23 | 234 / 57 / 28 |
+| 10 | 154 | **326** | +172 | 154 / 147 / 176 | 29 | 0.21 / 0.25 / 0.23 | 237 / 56 / 33 |
+
+**The three predictions are complementary, not redundant.** Each single predicted motion reaches
+only 143 to 195 of the 1,121 test proteins; together they reach 319 to 326. The sets barely
+overlap — pairwise Jaccard 0.21 to 0.31, and only about 30 of the roughly 320 successes are
+caught by all three. So the best-of-three is genuine, and **roughly doubles** the count a single
+predicted motion would give. The same holds on the pruned list (`gated_seqp`) and far more
+sharply for the free-field control (`free_full`, Jaccard 0.04 to 0.14, no protein caught by all
+three).
+
+**The freedom on the TRUTH side is used unevenly:** about 73% of the successes land on the first
+true motion (235 of 324 at seed 8), which is the largest principal component of the protein's
+measured variability; the third true motion takes under 10%.
+
+**What this means for the report.** The honest sentence is not "the model predicts the motion"
+but "the model proposes three motions, and one of them matches one of the protein's three
+measured motions for 324 of 1,121 test proteins; a single proposal would reach about 160". The
+*comparisons* in this study are unaffected, because the physics baseline (289) and every other
+arm are scored by the identical 3 × 3 rule — it is the absolute number that needs the caveat.
+
+**A hypothesis this killed.** On two bundled proteins the cosines between the model's three
+predicted directions were high (up to 0.89), which suggested the three were near-duplicates and
+the rule was flattering us. Measured over all 1,121 proteins, that is wrong: whatever their
+directions, they succeed on different proteins. The direction-cosine check over the test set was
+therefore dropped as answered — it would explain the mechanism, not change the conclusion.
+
 ## 8. Cost and provenance
 
 | Fact | Value | Source |
