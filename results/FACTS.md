@@ -275,3 +275,14 @@ and their tests were written before the runs, as experiment 2's were
 | Figure | What it shows |
 |---|---|
 | `fig5_space.*` | **left**, one protein moving from its original to its goal conformation in ordinary space; **right**, the same motion with the whole protein as a single point in ℝ³ⁿ, the space the loss actually works in. The right panel turns three numbers of this study into geometry: SeaMoon's error is 1 − cos²θ, so **the success line NSSE < 0.6 is exactly a cone of 50.8°** around the true motion (mirrored, because the loss ignores sign); a random direction in 3n = 1,122 dimensions sits at **89.4°**, which is why 20 random directions succeed on 0 of 1,121 proteins; and the best mix of the 20 softest modes sits at **11.9°** for the protein drawn, which is the ceiling of experiment 4's restriction. Built from the 10 proteins SeaMoon bundles, so it needs no downloaded data. The protein is picked by a stated rule (the one whose motion the 20 modes capture best) and the drawing amplitude is a display choice, both printed by the script. |
+
+And one demonstration rather than a figure, `exp34/scripts/make_motion_animation.py`:
+
+| File | What it is |
+|---|---|
+| `anim_5SUPA_7LUVM.{gif,mp4}` | the trained experiment 4 model run on the CPU over the 10 proteins SeaMoon bundles — all of them test proteins it never saw — animating its predicted movement (blue) beside the real one (orange), with the whole protein drawn as a single moving point beside it. The protein shown is the one the model predicts best (error 0.337; a success is below 0.6), by a rule the script prints along with its error on all ten. It succeeds on 4 of the 10, which is in line with `gated_full`'s 324 of 1,121 over the whole test set. |
+| `anim_4C8VA_4C8WI.{gif,mp4}` | the same, for a 104-residue protein (error 0.395) — harder to beat for legibility on a slide, since the chain can be followed by eye. |
+
+Both carry no score, no axis label and no term on the image itself: the amplitude is a display
+choice and the two moves are drawn at the same size, because the model is trained to get the
+direction of a movement right and not its size.

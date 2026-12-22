@@ -66,7 +66,9 @@ results/               every per-protein CSV we publish, the scorer outputs, FAC
 | `nma_ceiling.py` | the physics ceiling: the best mix of the k softest modes, fitted to the true motion |
 | `build_lists.py` | the pruned training lists and their size-matched random controls |
 | `score_exp1.py` … `score_exp4.py` | the four scorers; each prints its own rule, the per-seed counts, the intervals and the verdicts |
-| `make_figures.py` | the four figures, read out of the scorer outputs so they cannot drift |
+| `make_figures.py` | the four result figures, read out of the scorer outputs so they cannot drift |
+| `make_space_figure.py` | the explanatory pair: a protein moving, and the same move with the whole protein as one point |
+| `make_motion_animation.py` | the demonstration: runs the trained model on proteins it never saw and animates its prediction beside the real movement |
 | `tests/` | the tests that gate all of it |
 
 ## Getting it running
@@ -100,6 +102,18 @@ python3 -I src/score_exp4.py results <seamoon>/utils results/nma_ceiling_test_rc
 pip install -r env/requirements-figures.txt && python3 -I src/make_figures.py \
     results <seamoon>/utils results/nma_ceiling_test_rc10.csv results/figures
 ```
+
+The two illustrations need nothing downloaded — they run on the 10 proteins SeaMoon bundles:
+
+```bash
+python3 -I src/make_space_figure.py  $ROOT/code/seamoon/data_test/training_data auto results/figures
+python3 -I src/make_motion_animation.py <weights .pt> $ROOT/code/seamoon \
+    $ROOT/code/seamoon/data_test/training_data auto results/figures
+```
+
+The animation runs the trained experiment 4 model on the CPU, so it needs a checkpoint; any of
+the gated runs will do. It prints the error on each of the 10 proteins, the rule by which it
+picks the one it draws, and the display amplitude, before it writes anything.
 
 `<seamoon>` is `$ROOT/code/seamoon`, cloned by `setup.sh`; the scorers read two of its published
 files, the authors' per-protein normal-mode results and the test-to-train similarity table. Each
