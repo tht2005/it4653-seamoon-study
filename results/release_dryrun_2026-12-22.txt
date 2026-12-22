@@ -1,0 +1,46 @@
+Release dry run, 22 December 2026
+=================================
+
+The release tree was copied into an empty directory (as a clone would be) and exercised there,
+with no access to the working repository it was built from.
+
+1. The scrub scan                                        PASS
+   bash check_scrub.sh
+   -> SCRUB CLEAN: no absolute server path, host name, job tag or credential
+   The build script's own scan, which additionally looks for the explicit user and host names,
+   also passes: 260 files, no hit.
+
+2. The three scorer tests, run from the fresh copy       PASS
+   UTILS=<the seamoon clone>/utils python3 -I src/tests/test_score_exp2.py   -> ALL TESTS PASS
+   UTILS=... python3 -I src/tests/test_score_exp3.py                         -> ALL TESTS PASS
+   UTILS=... python3 -I src/tests/test_score_exp4.py                         -> ALL TESTS PASS
+   They needed a fix to be runnable from the release at all: each test used to hard-code the
+   working repository's layout (exp34/scripts, external/seamoon). They now resolve the scorer,
+   the results folder and the utils folder from either layout, or from $SCORER / $RESULTS /
+   $UTILS. The same three still pass in the working repository.
+
+3. The four scorers, run from the fresh copy             PASS
+   python3 -I src/score_exp1.py results <seamoon>/utils
+   reproduces the stored output exactly (base_full 450/444/432, base_seqp 347/348/362, ...).
+
+4. One published number reproduced end to end            PARTIAL: 10 of 1,121 proteins
+   python3 -I src/nma_ceiling.py <the 10 proteins SeaMoon bundles> <list> ten_rc10.csv 10 2
+   -> CEILING DONE space cart cutoff 10.0 proteins 10
+   Compared against the published results/nma_ceiling_test_rc10.csv over all 80 (protein, k)
+   rows they share: max |delta| 0.000e+00, mean 0.000e+00 -- BIT-IDENTICAL. All 10 are inside
+   the k=20 ceiling in both the fresh run and the published file.
+
+   WHAT IS STILL OWED. The plan's dry run asks for the whole number, 958 of 1,121 at 10 A, from
+   inputs fetched by data/fetch.sh. That needs the 11 GB of precomputed embeddings and several
+   minutes of a server's CPU, and the server was paused on the user's word on 22 December. Ten
+   proteins are what this machine holds: SeaMoon bundles them with its repository. The ten
+   agree bit for bit, which tests the code path and the release layout but not the count.
+   To finish it, on a machine with the data:
+       ROOT=<folder> bash env/setup.sh cpu && ROOT=<folder> bash data/fetch.sh all
+       cd "$ROOT" && bash scripts/nma_ceiling.sh
+       venv/bin/python -I scripts/nma_ceiling_summary.py results/nma_ceiling_test_rc10.csv
+   and check the "cutoff 10" section reads 958 (85.5%) at k = 20.
+
+5. Not run here: anything needing a GPU. The release's GPU paths (training, evaluation, the
+   elastic-loss test) were exercised on the real machines, and their evidence is in
+   results/parity_mi250/ and results/tests_tier2_2026-12-22.log.
