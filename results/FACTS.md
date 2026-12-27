@@ -6,10 +6,10 @@ read off a result file in `exp34/results/`, `exp1/results/`, `explore/results/` 
 `weekone/results/`, and every row names that file and the command that rebuilds it. Where
 `STATUS.md` and this file ever disagree, the result file wins.*
 
-**Not yet in this file:** the 15 second-tier runs (experiment 3's nine full-list ablations and
-experiment 4's six extra runs) were prepared, parity-checked and paused before launch on 22
-December. Their rows are listed as *pending* at the end, with the scorer line that will fill
-them. The file is to be rewritten after they land and the four scorers are rerun.
+**Updated 27 December 2026 with the 15 second-tier runs.** Experiment 3's nine full-list
+ablations and experiment 4's six extra runs were trained on an MI250 node on 26 and 27 December and both
+scorers were rerun. Their numbers are in sections 6 and 7; section 9 records what they settled.
+**Every run of this project is now in and every verdict is closed.**
 
 ## How to read every number here
 
@@ -157,7 +157,8 @@ preserved exactly. The matrices are precomputed per seed to disk and the run sum
 ## 6. Experiment 3: do the loss's freedoms still matter without relatives?
 
 Scorer: `python3 -I exp34/scripts/score_exp3.py exp34/results external/seamoon/utils`
-→ [score_exp3_2026-12-22.txt](score_exp3_2026-12-22.txt) (same numbers as the 20 December run).
+→ [score_exp3_2026-12-27.txt](score_exp3_2026-12-27.txt). The 22 December file holds the tier-1
+rows alone and they are unchanged by the tier-2 runs.
 The rule is PLAN lines 118–124, fixed before any of these runs.
 
 **Tier 1, the sequence-pruned list, closed on 3 seeds:**
@@ -175,11 +176,42 @@ The rule is PLAN lines 118–124, fixed before any of these runs.
 | permutation against reflection | −41.3 proteins (−3.69 pp) | [−5.17, −2.23] pp |
 | sign flip against reflection | −45.7 proteins (−4.07 pp) | [−5.38, −2.80] pp |
 
+**Tier 2, the full list — the paper's own setting — closed on 3 seeds (27 December):**
+
+| Arm | Per-seed (8/9/10) | Mean | Kept epoch of 500 | Drop against `base_full` | 95% interval | As a share of 442.0 |
+|---|---|---|---|---|---|---|
+| `base_full` | 450 / 444 / 432 | 442.0 | — | — | — | — |
+| `noperm_full` (`allow_permutations` off) | 388 / 375 / 387 | 383.3 | 97 / 81 / 113 | **−58.7 (−5.23 pp)** | [−6.69, −3.81] pp | −13.3% |
+| `nosign_full` (`allow_sign_flip` off) | 411 / 414 / 413 | 412.7 | 121 / 109 / 116 | **−29.3 (−2.62 pp)** | [−3.90, −1.34] pp | −6.6% |
+| `norefl_full` (`allow_reflections` off) | 402 / 420 / 413 | 411.7 | 101 / 99 / 128 | **−30.3 (−2.71 pp)** | [−3.98, −1.40] pp | −6.9% |
+
+On this list permutation is the one freedom that stands apart: it costs 29.3 proteins more than
+sign flip ([−4.01, −1.22] pp) and 28.3 more than reflection ([−3.93, −1.10] pp), while sign flip
+and reflection cannot be told apart (+1.0 proteins, [−1.01, +1.22] pp).
+
+**The interaction — does a freedom cost more once the relatives are gone?** The drop on the
+pruned list minus the drop on the full list, paired per protein:
+
+| Freedom | Pruned drop | Full drop | Interaction | 95% interval | Verdict |
+|---|---|---|---|---|---|
+| permutation | −63.0 | −58.7 | −4.3 proteins (−0.39 pp) | [−2.20, +1.49] pp | **no difference between the lists** |
+| sign flip | −67.3 | −29.3 | **−38.0 proteins (−3.39 pp)** | [−5.26, −1.52] pp | **matters more without relatives** |
+| reflection | −21.7 | −30.3 | +8.7 proteins (+0.77 pp) | [−0.95, +2.47] pp | **no difference between the lists** |
+
+*What to see:* only the sign-flip freedom behaves differently on the two lists. It costs 29
+proteins when the relatives are in training and 67 when they are gone, so more than half of
+what that freedom buys on the pruned list is buying back what the relatives would otherwise
+have given. Permutation costs about the same either way, and reflection's difference does not
+clear 0.
+
 **The paper's figure to compare with:** "degraded the performance by 6 to 15%", which in the
 paper goes with "from 40 to 25%" (saved text line 157), so we read it as **percentage points**.
-On that reading the two big freedoms sit at or above the top of the range (5.62 and 6.01 pp)
-and the reflection at its bottom (1.93 pp). Read instead as a share of the baseline's own count
-they are 17.9%, 19.1% and 6.1%. Both readings are printed by the scorer.
+The comparison now exists in the paper's own setting, the full list. Read as points our three
+drops there are 5.23, 2.62 and 2.71 pp, **below** the paper's band. Read as a share of the
+baseline's own count they are **13.3%, 6.6% and 6.9% — inside the paper's 6 to 15% range on all
+three freedoms.** So which reading is taken decides whether this reproduces, and the report must
+state the reading it uses. On the pruned list the same two readings give 5.62, 6.01 and 1.93 pp,
+or 17.9%, 19.1% and 6.1%. Both readings are printed by the scorer for both lists.
 
 **The elastic-energy penalty, a 3-seed control on the full list** (the gate of step 0.2 was not
 passed, so it is a description and not a test): 425 / 436 / 440 successes, mean **433.7**,
@@ -190,20 +222,25 @@ not raise the success count.**
 ## 7. Experiment 4: does a physics-restricted model beat normal mode analysis?
 
 Scorer: `python3 -I exp34/scripts/score_exp4.py exp34/results external/seamoon/utils explore/results/nma_ceiling_test_rc10.csv`
-→ [score_exp4_2026-12-22.txt](score_exp4_2026-12-22.txt) (identical to the 17 December run).
-All three verdicts were fixed in PLAN before the runs.
+→ [score_exp4_2026-12-27.txt](score_exp4_2026-12-27.txt). The three tier-1 verdicts are
+unchanged from the 17 and 22 December runs; the two tier-2 verdicts are new.
+All five verdicts were fixed in PLAN before the runs they judge.
 
 | Arm | Per-seed (8/9/10) | Mean | Kept epoch of 500 | Result file |
 |---|---|---|---|---|
 | `gated_full` (the main model) | 324 / 319 / 326 | **323.0** | 155 / 223 / 371 | `gated_full_s*_test_eval.csv` |
 | `gated_seqp` (same, pruned list) | 302 / 296 / 293 | **297.0** | 11 / 124 / 281 | `gated_seqp_s*_test_eval.csv` |
 | `free_full` (same network, no projection) | 55 / 54 / 51 | **53.3** | 349 / 302 / 409 | `free_full_s*_test_eval.csv` |
+| `plain_full` (gate off, projection on) | 197 / 193 / 200 | **196.7** | 417 / 487 / 463 | `plain_full_s*_test_eval.csv` |
+| `gated_rand_full` (gate on, random matrices in) | 281 / 286 / 292 | **286.3** | 143 / 191 / 401 | `gated_rand_full_s*_test_eval.csv` |
 
 | Verdict | Comparison | Difference | 95% interval | Verdict |
 |---|---|---|---|---|
 | **Pass** | `gated_full` − best single mode of the 3 softest (289) | **+34.0 proteins (+3.03 pp)** | [+0.95, +5.14] pp | **YES** |
 | **Restriction helps** | `gated_full` − `free_full` | **+269.7 proteins (+24.06 pp)** | [+21.68, +26.43] pp | **YES** |
-| **Dependence** | SeaMoon's drop (89.7) − the gated model's drop (26.0) | **+63.7 proteins (+5.68 pp)** | [+3.51, +7.88] pp | **YES** |
+| **Dependence** | SeaMoon's drop (89.7) − the gated model's drop (26.0) | **+63.7 proteins (+5.68 pp)** | [+3.48, +7.88] pp | **YES** |
+| **Gate is worth it** (tier 2) | `gated_full` − `plain_full` | **+126.3 proteins (+11.27 pp)** | [+9.43, +13.14] pp | **YES** |
+| **Embedding inside the restriction** (tier 2) | `gated_full` − `gated_rand_full` | **+36.7 proteins (+3.27 pp)** | [+1.55, +5.06] pp | **YES** |
 
 **Successes by closest training TM-score** (mean over the seeds each pair shares):
 
@@ -217,8 +254,22 @@ All three verdicts were fixed in PLAN before the runs.
 **What it settles.** Predicting 20 mode coefficients instead of a free field beats the best
 single soft mode (the physics baseline in the same frame), the restriction is worth 270
 proteins against the same network without it, and the restricted model loses far less than
-SeaMoon when the training relatives are removed — 26 proteins against 90. It stays below the
-published NMA's 303 and far below the 958-protein ceiling of its own 20 modes.
+SeaMoon when the training relatives are removed — 26 proteins against 90. At 323.0 it sits
+20 proteins above the published NMA's 303, a comparison that no scorer tests and no verdict
+covers, and far below the 958-protein ceiling of its own 20 modes.
+
+**What the two tier-2 runs add.** The gate carries 126.3 proteins of the result: with the
+projection kept but the gate removed, `plain_full` reaches only 196.7, so most of what the
+restricted model achieves over the physics baseline comes from learning *which* modes to weight
+and not from the projection alone. And **the embedding is worth far less inside the restriction
+than outside it**: feeding the same gated model experiment 2's random matrices still reaches
+286.3 of 323.0, a loss of 36.7 proteins (3.27 pp), where the same swap costs SeaMoon itself
+290.7 proteins (25.93 pp, section 5). Both differences are real, their intervals excluding 0.
+Read together: once the output may only be a mix of a protein's own 20 softest elastic modes,
+the structure in the basis does most of the work and the sequence embedding adds a tenth of
+what it adds to a free field. The 286.3 that random input reaches inside the restriction is
+itself just under the 289 of the best single soft mode, which is this experiment's physics
+baseline.
 
 **One caveat that belongs with every experiment 4 number.** The gated model collapsed on one
 seed under the planned gate (all predicted motions exactly 0 from epoch 3). The gate's input is
@@ -275,6 +326,8 @@ therefore dropped as answered — it would explain the mechanism, not change the
 | GPU memory per run under a cap | 0.83 to 0.88 GB allocated, 1.8 to 3.7 GB reserved (4 GB cap) | the `run_summary*.json` files |
 | One MI250 GCD against a quiet H100 | about 1.9× slower per epoch | [parity_mi250/parity_report.txt](parity_mi250/parity_report.txt) |
 | Nine runs side by side on 8 MI250 GCDs | 4 h 24 min for the set, 29.5 to 30.6 s per epoch | STATUS, 17 December |
+| The 13 tier-2 runs on 8 MI250 GCDs of an MI250 node | 17 h 5 min for the set, 81 GPU-hours; the clock was one `norefl` seed's 500 epochs, which no number of cards shortens | STATUS, 27 December |
+| What a busy node costs | the same runs took 1.9 to 2.3× longer per epoch on an MI250 node at CPU load 63 of 96 cores than on an MI250 node when that node was quiet; the GPUs were idle in both cases | STATUS, 26 and 27 December |
 | Structural search | 637 CPU-hours, 16.8 M alignments | search_summary.json |
 | Data on disk | 11 GB embeddings, 1.1 GB modes, 9.4 GB per random-input seed | the server workspace |
 | **MI250 against H100, SeaMoon's own path** | 347 successes on both, max \|Δ\| 4e-7, mean 7.4e-8 against exact fp32; training within 0.41% over 5 epochs | [parity_mi250/parity_report.txt](parity_mi250/parity_report.txt) |
@@ -283,76 +336,69 @@ therefore dropped as answered — it would explain the mechanism, not change the
 | SeaMoon commit the work builds on | `57ff0b5` | PLAN.md Record |
 | Paper statements used | quote-checked against `weekone/sources/seamoon_PMC7618322.txt`, lines 97, 104, 114, 157, 161, 165, 308, 321, 355 | PLAN.md Record |
 
-## 9. Pending: the 15 second-tier runs
+## 9. The 15 second-tier runs, and what they settled (27 December)
 
-Prepared, parity-gated and paused before launch on 22 December (STATUS, section of that date).
-When they land, rerunning the two scorers fills these rows:
+Prepared and parity-gated on 22 December, paused before launch, started on an MI250 node on 26 December
+at 19:50 +0700 and finished 27 December at 12:55, all 15 trained for 500 epochs and evaluated,
+first attempt, no restart. Two had already been scored on 22 December (`noperm_full_s8` and
+`s9`); the other 13 restarted from epoch 0, so **no checkpoint of an interrupted run is quoted
+anywhere in this file**.
 
-| Arm | What it answers | Rows it will fill |
+| Arm | What it answers | What it gave |
 |---|---|---|
-| `noperm_full`, `nosign_full`, `norefl_full` × 3 seeds | the paper's own ablation setting, the full list | three drops against `base_full`'s 442.0, and the **interaction** — the pruned drop minus the full drop, per switch, which is "does the freedom matter more once the relatives are gone" |
-| `plain_full` × 3 seeds (gate off, projection on) | how much of experiment 4 is the gate | `gated_full` − `plain_full` |
-| `gated_rand_full` × 3 seeds (random matrices, restriction on) | what the embedding is worth **inside** the restricted model | `gated_full` − `gated_rand_full`, to set beside experiment 2's −290.7 for SeaMoon itself |
+| `noperm_full`, `nosign_full`, `norefl_full` × 3 seeds | the paper's own ablation setting, the full list | all three freedoms matter on this list too (−5.23, −2.62, −2.71 pp); read as a share of the baseline the three drops are 13.3%, 6.6% and 6.9%, **inside the paper's 6 to 15%**; of the three, only **sign flip** costs more once the relatives are gone (interaction −3.39 pp, [−5.26, −1.52]) |
+| `plain_full` × 3 seeds (gate off, projection on) | how much of experiment 4 is the gate | the gate is worth **+126.3 proteins** (+11.27 pp, [+9.43, +13.14]); the projection alone reaches 196.7 |
+| `gated_rand_full` × 3 seeds (random matrices, restriction on) | what the embedding is worth **inside** the restricted model | only **+36.7 proteins** (+3.27 pp, [+1.55, +5.06]), against **+290.7** for SeaMoon itself — the restriction makes the sequence embedding nearly dispensable |
 
-Both scorers already print these lines and say "not available" until the runs exist; their rules
-and their tests were written before the runs, as experiment 2's were
-(`test_score_exp3.py`, `test_score_exp4.py`).
+Both scorers printed these lines as "not available" until the runs existed; their rules and their
+tests were written before the runs, as experiment 2's were (`test_score_exp3.py`,
+`test_score_exp4.py`). **With these in, every run of the project is complete and every verdict is
+closed.**
 
 ## Figures built from these files
 
-`exp34/scripts/make_figures.py` (run from the project root) writes to `exp34/results/figures/`:
+Since 27 December 2026 the study's figures are drawn in R (ggplot2). The R scripts compute
+nothing: every drawn value is a row of `exp34/results/figure_values/*.csv`, written by
+`exp34/scripts/figure_values.py` and `exp34/scripts/figure_values_slides.py` (both read the scorer
+outputs and the per-protein files, and assert their counts against the scorers' tables) and by
+`exp34/scripts/export_motion_data.py` (the coordinates and the model's prediction for the drawing
+and the animations, exported with the trained weights of `gated_full_s8`).
+
+**Paper size**, `exp34/figures_r/` (`figures.md` there gives each figure's sentence):
 
 | Figure | What it shows |
 |---|---|
-| `fig1_effects.*` | the four experiments' headline effects in percentage points with their 95% intervals, on one axis |
-| `fig2_tm_groups.*` | success **rate** by closest-training TM-score, per arm, against NMA — the picture behind experiments 1 and 2 |
-| `fig3_ceiling.*` | the 10 Å ceiling against k modes, with SeaMoon, NMA and the restricted model marked |
-| `fig4_ablations.*` | experiment 3's three drops with their intervals, beside the paper's 6 to 15% band |
+| `fig1_effects` | every headline effect of the four experiments in percentage points on one axis, with the three seeds under each mean and its 95% interval |
+| `fig2_tm_groups_b` | success **rate** by closest-training TM-score in two panels, one for each way of scoring, with the same physics calculation in both. This is the version in use; `fig2_tm_groups` is the earlier single panel, which puts SeaMoon (scored after a fitted rotation) beside physics (scored without one) |
+| `fig3_ceiling` | the 10 Å ceiling against k modes, with the restricted model, the published physics and the best single mode marked |
+| `fig4_ablations` | experiment 3's three drops on both training lists, with the three seeds, beside the paper's 6 to 15 band read as percentage points; `fig4_ablations_b` shows the same drops under both readings of that band |
+| `fig5_space` | a drawing, not a result: a protein and its true motion in ordinary space, and the same motion with the whole protein as one point in ℝ³ⁿ. SeaMoon's error is 1 − cos²θ, so **the success line NSSE < 0.6 is exactly a cone of 50.8°** around the true motion (mirrored, because the loss ignores sign); a random direction in 3n = 1,122 dimensions sits at **89.4°**, which is why 20 random directions succeed on 0 of 1,121 proteins; the best mix of the 20 softest modes sits at **11.9°** for the protein drawn. The protein is picked by a stated rule (of the 10 proteins SeaMoon bundles, the one whose motion the 20 modes capture best) and the drawing amplitude is a display choice |
+| `anim_5SUPA_7LUVM`, `anim_4C8VA_4C8WI` | the trained experiment 4 model on two of the 10 bundled proteins, all of them test proteins: the real move against the model's move, and against the move of physics |
 
-`exp34/scripts/make_space_figure.py` writes one more, the explanatory pair rather than a result:
+**Slide size**, `exp34/figures_slides/`: one comparison a picture, for a 16:9 slide, with the two
+animations in landscape. `figures.md` there lists them with what each must not hide.
 
-| Figure | What it shows |
-|---|---|
-| `fig5_space.*` | **left**, one protein moving from its original to its goal conformation in ordinary space; **right**, the same motion with the whole protein as a single point in ℝ³ⁿ, the space the loss actually works in. The right panel turns three numbers of this study into geometry: SeaMoon's error is 1 − cos²θ, so **the success line NSSE < 0.6 is exactly a cone of 50.8°** around the true motion (mirrored, because the loss ignores sign); a random direction in 3n = 1,122 dimensions sits at **89.4°**, which is why 20 random directions succeed on 0 of 1,121 proteins; and the best mix of the 20 softest modes sits at **11.9°** for the protein drawn, which is the ceiling of experiment 4's restriction. Built from the 10 proteins SeaMoon bundles, so it needs no downloaded data. The protein is picked by a stated rule (the one whose motion the 20 modes capture best) and the drawing amplitude is a display choice, both printed by the script. |
-
-And one demonstration rather than a figure, `exp34/scripts/make_motion_animation.py`:
-
-| File | What it is |
-|---|---|
-| `anim_5SUPA_7LUVM.{gif,mp4}` | the trained experiment 4 model run on the CPU over the 10 proteins SeaMoon bundles — all of them test proteins it never saw — animating its predicted movement (blue) beside the real one (orange), with the whole protein drawn as a single moving point beside it. The protein shown is the one the model predicts best (error 0.337; a success is below 0.6), by a rule the script prints along with its error on all ten. It succeeds on 4 of the 10, which is in line with `gated_full`'s 324 of 1,121 over the whole test set. |
-| `anim_4C8VA_4C8WI.{gif,mp4}` | the same, for a 104-residue protein (error 0.395) — harder to beat for legibility on a slide, since the chain can be followed by eye. |
-
-Both carry no score, no axis label and no term on the image itself: the amplitude is a display
-choice and the two moves are drawn at the same size, because the model is trained to get the
-direction of a movement right and not its size.
-
-**Three moves, not two, and why.** A viewer who sees one straight move beside another asks the
-obvious question: what does a trained model add over interpolating between two known
-structures? The figure now answers it rather than inviting it. **Neither prediction is shown
-the goal**: our model reads the sequence embedding, the physics baseline (the best of the three
-softest modes of a spring network on the START structure) reads only the shape it begins from,
-and the goal is used to grade them. Linear interpolation is not a competing method at all — it
-needs both ends, so it *is* the answer.
+**What the animations show, and what they do not.** **Neither prediction is shown the answer**:
+our model reads the sequence embedding **and the measured structure** (its local frames and its
+20 softest modes), the physics baseline (the best of the three softest modes of a spring network
+on that structure) reads only the structure, and the true motion is used to grade them. The true
+motion is a principal direction of the protein's measured structures with a free sign; the swing
+drawn is not a route between two states, and its size is a display choice, the same for every
+move, because only the direction of a move is scored.
 
 Two scorings of the same thing, which do not always agree, and both are reported here:
 
-- **Head to head on one real move** (what the figure draws, since it animates one movement):
+- **Head to head on one real move** (what an animation draws, since it animates one movement):
   5SUPA_7LUVM ours **0.337** against physics 0.587; 4C8VA_4C8WI ours **0.395** against 0.619.
 - **The project's own rule**, where each method takes its best of its 3 predictions × the 3
   real moves and so may be matched to a different one: over the 10 bundled proteins our model
-  wins **6 of 10**, and on 4C8VA_4C8WI physics edges it, 0.391 against 0.395. Over all 1,121
-  test proteins: physics 289, our restricted model 323, SeaMoon's free field 449, random input
-  151, and the ceiling of the 20-mode basis 958.
+  wins **5 of 10** ([figure_values/motion_table.csv](figure_values/motion_table.csv), written by
+  `export_motion_data.py`), and on 4C8VA_4C8WI physics edges it, 0.391 against 0.395. The
+  bundled copies of these 10 proteins are not identical to the test set's files: on the stored
+  test evaluation (`gated_full_s8_test_eval.csv` against the 10 Å ceiling table) the same count
+  is 4 of 10. Over all 1,121 test proteins: physics 289, our restricted model 323, SeaMoon's
+  free field 449, random input 151, and the ceiling of the 20-mode basis 958.
 
-The gain over physics is real and **modest** — +34 proteins, 95% interval [+0.95, +5.14]
-percentage points — and a slide that implies more than that is overselling the result.
-
-**All three panels are real vectors, and the right one hides nothing.** Its three axes are built
-from the matched real move, our prediction and the physics one, so all three drawn paths lie
-exactly in the space shown — their lengths and the angle between them are the real
-ones, and the script prints the capture (100% of each). The obvious alternative, using the
-protein's three measured directions as axes, was rejected after measuring it: it shows all of
-the real move but only **81%** of our prediction, and the fifth it hides is exactly our error,
-so the two paths would look closer than they are. Reducing the dimension by fitting (PCA over
-the animation's frames) would be worse still: the frames are a linear interpolation, so they
-lie on a line by construction and the fit would only recover what was put in.
+The two animated proteins are picked cases, not typical ones. The gain over physics is real and
+**modest** — +34 proteins, 95% interval [+0.95, +5.14] percentage points — and a slide that
+implies more than that is overselling the result.

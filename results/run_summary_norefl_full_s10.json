@@ -1,0 +1,18 @@
+{
+ "config": "$ROOT/runs/exp34/norefl_full_s10/cfg.json",
+ "cap_GB": 4.0,
+ "coeff_elastic": 0.0,
+ "elastic_monitor": true,
+ "wall_seconds": 61212.7,
+ "device": "AMD Instinct MI250X / MI250",
+ "peak_allocated_GB": 0.82,
+ "peak_reserved_GB": 2.46,
+ "elastic_history": [
+  {
+   "phase": "validation",
+   "proteins": 549500,
+   "mean_stiffness": 0.2526459220740012,
+   "mean_loss_modes": 2.427129478242855
+  }
+ ]
+}

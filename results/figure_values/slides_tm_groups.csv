@@ -1,0 +1,21 @@
+arm,label,scored,tm_group,n_proteins,successes_mean,rate_pct,ci_low_pct,ci_high_pct,seed8,seed9,seed10
+seamoon_published,SeaMoon as published,after a fitted rotation,below 0.5,193,53.0,27.46,21.24,33.68,,,
+seamoon_published,SeaMoon as published,after a fitted rotation,0.5 to 0.7,371,121.0,32.61,28.03,37.47,,,
+seamoon_published,SeaMoon as published,after a fitted rotation,0.7 to 0.9,427,193.0,45.20,40.52,49.88,,,
+seamoon_published,SeaMoon as published,after a fitted rotation,0.9 and above,130,85.0,65.38,56.92,73.85,,,
+seamoon_published,SeaMoon as published,after a fitted rotation,all,1121,452.0,40.32,37.56,43.26,,,
+base_seqr,"SeaMoon, random cut the size of the sequence rule",after a fitted rotation,below 0.5,193,43.0,22.28,17.10,27.81,43,41,45
+base_seqr,"SeaMoon, random cut the size of the sequence rule",after a fitted rotation,0.5 to 0.7,371,112.0,30.19,26.06,34.41,106,111,119
+base_seqr,"SeaMoon, random cut the size of the sequence rule",after a fitted rotation,0.7 to 0.9,427,175.0,40.98,36.61,45.36,175,178,172
+base_seqr,"SeaMoon, random cut the size of the sequence rule",after a fitted rotation,0.9 and above,130,81.7,62.82,54.87,70.51,81,84,80
+base_seqr,"SeaMoon, random cut the size of the sequence rule",after a fitted rotation,all,1121,411.7,36.72,34.11,39.31,405,414,416
+base_strp,"SeaMoon, relatives by structure removed",after a fitted rotation,below 0.5,193,44.3,22.97,17.79,28.50,50,41,42
+base_strp,"SeaMoon, relatives by structure removed",after a fitted rotation,0.5 to 0.7,371,123.0,33.15,28.93,37.47,117,128,124
+base_strp,"SeaMoon, relatives by structure removed",after a fitted rotation,0.7 to 0.9,427,141.0,33.02,28.88,37.24,146,138,139
+base_strp,"SeaMoon, relatives by structure removed",after a fitted rotation,0.9 and above,130,48.0,36.92,29.23,44.62,48,48,48
+base_strp,"SeaMoon, relatives by structure removed",after a fitted rotation,all,1121,356.3,31.79,29.23,34.28,361,355,353
+base_strr,"SeaMoon, random cut the size of the structure rule",after a fitted rotation,below 0.5,193,44.0,22.80,17.79,28.15,49,40,43
+base_strr,"SeaMoon, random cut the size of the structure rule",after a fitted rotation,0.5 to 0.7,371,112.0,30.19,26.06,34.32,108,119,109
+base_strr,"SeaMoon, random cut the size of the structure rule",after a fitted rotation,0.7 to 0.9,427,170.0,39.81,35.52,44.11,175,172,163
+base_strr,"SeaMoon, random cut the size of the structure rule",after a fitted rotation,0.9 and above,130,78.7,60.51,52.56,68.46,78,77,81
+base_strr,"SeaMoon, random cut the size of the structure rule",after a fitted rotation,all,1121,404.7,36.10,33.57,38.69,410,408,396

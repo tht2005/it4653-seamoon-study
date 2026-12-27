@@ -1,0 +1,5 @@
+# fig4_ablations_b
+
+**Caption.** The same three losses under the two readings of the SeaMoon paper's "6 to 15%" (grey region). Each row is one freedom of the loss turned off, on the full training list, which is the paper's own setting. Left: the loss in percentage points of the 1,121 test proteins, with its 95% interval. Right: the same loss as a share of the baseline's own 442.0 successes. Read as points, all three means fall short of the paper's range. Read as a share, all three lie inside it, two of them close to its lower end. We do not know which reading the authors meant. Each tick is the mean of three training runs. The interval resamples the proteins and keeps the trained models fixed. No interval is stored for the share, so none is drawn; its absence does not mean that the share is exact.
+
+**Alternative text.** Two panels with the same three rows and the same grey region from 6 to 15. Read as percentage points, the losses for permutation, sign flip and reflection lie outside the region; read as a share of the baseline's successes, all three lie inside it.

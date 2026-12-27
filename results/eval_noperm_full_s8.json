@@ -1,0 +1,14 @@
+{
+ "run": "$ROOT/runs/exp34/noperm_full_s8",
+ "weights": "$ROOT/runs/exp34/noperm_full_s8/weights/cfg_2026-12-22_21-01-14/best_model_epoch_97.pt",
+ "n_test": 1121,
+ "successes": 388,
+ "successes_released": 449,
+ "gained": 47,
+ "lost": 108,
+ "median_best_nsse": 0.6980699896812439,
+ "median_best_nsse_released": 0.6617535,
+ "wall_seconds": 106.8,
+ "cap_GB": 4.0,
+ "peak_gpu_mem_allocated_GB": 0.09
+}

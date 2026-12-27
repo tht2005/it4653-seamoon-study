@@ -1,0 +1,32 @@
+{
+ "config": {
+  "data": "$ROOT/data/precomputed_emb",
+  "modes": "$ROOT/data/modes_rc10",
+  "train_list": "$ROOT/lists/train_list_5ref.txt",
+  "val_list": "$ROOT/lists/val_list.txt",
+  "out_dir": "$ROOT/runs/exp34/gated_rand_full_s9",
+  "epochs": 500,
+  "seed": 9,
+  "cap_GB": 4,
+  "gate": true,
+  "project": true,
+  "random_emb": true,
+  "random_emb_stats": "$ROOT/data/emb_channel_stats.pt",
+  "random_emb_cache": "$ROOT/data/rand_emb_s9"
+ },
+ "best_epoch": 191,
+ "best_val_loss": 2.4839282706176506,
+ "parameters": 1010892,
+ "wall_seconds": 21935.7,
+ "peak_allocated_GB": 0.68,
+ "peak_reserved_GB": 3.77,
+ "random_emb": {
+  "stats_path": "$ROOT/data/emb_channel_stats.pt",
+  "run_seed": 9,
+  "cache_dir": "$ROOT/data/rand_emb_s9",
+  "source": "disk",
+  "n_channels": 1024,
+  "stats_n_files": 300,
+  "stats_n_residues": 89146
+ }
+}

@@ -1,0 +1,75 @@
+test proteins 1121; published NMA: 303
+500 epochs, seeds 8/9/10, the released configuration but one loss switch each
+seeds present: base_seqp [8, 9, 10]; noperm_seqp [8, 9, 10]; nosign_seqp [8, 9, 10]; norefl_seqp [8, 9, 10]; base_full [8, 9, 10]; noperm_full [8, 9, 10]; nosign_full [8, 9, 10]; norefl_full [8, 9, 10]
+successes per seed: base_seqp 347/348/362; noperm_seqp 288/278/302; nosign_seqp 304/266/285; norefl_seqp 336/347/309; base_full 450/444/432; noperm_full 388/375/387; nosign_full 411/414/413; norefl_full 402/420/413
+
+mean successes over the seeds present: base_seqp 352.3; noperm_seqp 289.3; nosign_seqp 285.0; norefl_seqp 330.7; base_full 442.0; noperm_full 383.3; nosign_full 412.7; norefl_full 411.7
+
+== SEQP LIST, sequence-pruned (experiment 1's rule, 9,881 of 14,957 rows)
+ABLATIONS against that list's baseline (negative = turning the freedom off costs successes)
+
+noperm_seqp (allow_permutations = False) minus base_seqp, seeds [8, 9, 10]
+  difference -63.0 proteins (-5.62 pp), 95% CI [-7.05, -4.25] pp
+  as a share of the baseline's 352.3: -17.9%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+nosign_seqp (allow_sign_flip = False) minus base_seqp, seeds [8, 9, 10]
+  difference -67.3 proteins (-6.01 pp), 95% CI [-7.49, -4.55] pp
+  as a share of the baseline's 352.3: -19.1%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+norefl_seqp (allow_reflections = False) minus base_seqp, seeds [8, 9, 10]
+  difference -21.7 proteins (-1.93 pp), 95% CI [-3.06, -0.80] pp
+  as a share of the baseline's 352.3: -6.1%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+pairwise, which freedom matters most on this list (descriptive)
+  noperm_seqp    minus nosign_seqp   : +4.3 proteins (+0.39 pp), 95% CI [-1.19, +1.96] pp
+  noperm_seqp    minus norefl_seqp   : -41.3 proteins (-3.69 pp), 95% CI [-5.17, -2.23] pp
+  nosign_seqp    minus norefl_seqp   : -45.7 proteins (-4.07 pp), 95% CI [-5.38, -2.80] pp
+
+== FULL LIST, full (all 14,957 rows, the paper's own setting)
+ABLATIONS against that list's baseline (negative = turning the freedom off costs successes)
+
+noperm_full (allow_permutations = False) minus base_full, seeds [8, 9, 10]
+  difference -58.7 proteins (-5.23 pp), 95% CI [-6.69, -3.81] pp
+  as a share of the baseline's 442.0: -13.3%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+nosign_full (allow_sign_flip = False) minus base_full, seeds [8, 9, 10]
+  difference -29.3 proteins (-2.62 pp), 95% CI [-3.90, -1.34] pp
+  as a share of the baseline's 442.0: -6.6%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+norefl_full (allow_reflections = False) minus base_full, seeds [8, 9, 10]
+  difference -30.3 proteins (-2.71 pp), 95% CI [-3.98, -1.40] pp
+  as a share of the baseline's 442.0: -6.9%
+  verdict: DIFFERS, the ablation scores lower (interval excludes 0, below)
+
+pairwise, which freedom matters most on this list (descriptive)
+  noperm_full    minus nosign_full   : -29.3 proteins (-2.62 pp), 95% CI [-4.01, -1.22] pp
+  noperm_full    minus norefl_full   : -28.3 proteins (-2.53 pp), 95% CI [-3.93, -1.10] pp
+  nosign_full    minus norefl_full   : +1.0 proteins (+0.09 pp), 95% CI [-1.01, +1.22] pp
+
+== INTERACTION: does the freedom cost more once the relatives are gone?
+(drop on the pruned list) minus (drop on the full list), paired per protein;
+negative = the ablation costs MORE on the pruned list, which is the plan's question
+
+noperm (allow_permutations = False): pruned drop -63.0 proteins, full drop -58.7 proteins
+  interaction -4.3 proteins (-0.39 pp), 95% CI [-2.20, +1.49] pp
+  verdict: NO DIFFERENCE between the lists (interval includes 0)
+
+nosign (allow_sign_flip = False): pruned drop -67.3 proteins, full drop -29.3 proteins
+  interaction -38.0 proteins (-3.39 pp), 95% CI [-5.26, -1.52] pp
+  verdict: MATTERS MORE without relatives (interval excludes 0, below)
+
+norefl (allow_reflections = False): pruned drop -21.7 proteins, full drop -30.3 proteins
+  interaction +8.7 proteins (+0.77 pp), 95% CI [-0.95, +2.47] pp
+  verdict: NO DIFFERENCE between the lists (interval includes 0)
+
+successes by closest training TM-score (mean over the seeds present)
+group              n       base_seqp     noperm_seqp     nosign_seqp     norefl_seqp       base_full     noperm_full     nosign_full     norefl_full     NMA
+TM below 0.5     193            42.0            36.0            34.3            43.7            43.3            41.7            40.3            43.0      41
+0.5 to 0.7       371           116.3            92.7            89.7           106.0           127.7            94.3           115.0           114.7      94
+0.7 to 0.9       427           145.7           118.3           117.7           135.0           186.0           168.3           176.0           173.7     112
+0.9 and above    130            48.3            42.3            43.3            46.0            85.0            79.0            81.3            80.3      56

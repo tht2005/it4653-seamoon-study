@@ -1,0 +1,14 @@
+{
+ "run": "$ROOT/runs/exp34/nosign_full_s9",
+ "weights": "$ROOT/runs/exp34/nosign_full_s9/weights/cfg_2026-12-26_19-52-18/best_model_epoch_109.pt",
+ "n_test": 1121,
+ "successes": 414,
+ "successes_released": 449,
+ "gained": 52,
+ "lost": 87,
+ "median_best_nsse": 0.685800313949585,
+ "median_best_nsse_released": 0.6617535,
+ "wall_seconds": 108.4,
+ "cap_GB": 4.0,
+ "peak_gpu_mem_allocated_GB": 0.09
+}

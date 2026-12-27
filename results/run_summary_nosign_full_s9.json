@@ -1,0 +1,18 @@
+{
+ "config": "$ROOT/runs/exp34/nosign_full_s9/cfg.json",
+ "cap_GB": 4.0,
+ "coeff_elastic": 0.0,
+ "elastic_monitor": true,
+ "wall_seconds": 33117.5,
+ "device": "AMD Instinct MI250X / MI250",
+ "peak_allocated_GB": 0.83,
+ "peak_reserved_GB": 3.77,
+ "elastic_history": [
+  {
+   "phase": "validation",
+   "proteins": 549500,
+   "mean_stiffness": 0.25412479340672167,
+   "mean_loss_modes": 2.4468518252767577
+  }
+ ]
+}

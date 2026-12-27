@@ -1,0 +1,22 @@
+arm,label,scored,n_seeds,seed8,seed9,seed10,mean
+base_full,"SeaMoon, full training list",after a fitted rotation,3,450,444,432,442.0
+base_seqr,"SeaMoon, random cut the size of the sequence rule",after a fitted rotation,3,405,414,416,411.7
+base_seqp,"SeaMoon, relatives by sequence removed",after a fitted rotation,3,347,348,362,352.3
+base_strr,"SeaMoon, random cut the size of the structure rule",after a fitted rotation,3,410,408,396,404.7
+base_strp,"SeaMoon, relatives by structure removed",after a fitted rotation,3,361,355,353,356.3
+rand_full,SeaMoon on random input,after a fitted rotation,3,154,146,154,151.3
+noperm_full,"SeaMoon, permutation off, full list",after a fitted rotation,3,388,375,387,383.3
+nosign_full,"SeaMoon, sign flip off, full list",after a fitted rotation,3,411,414,413,412.7
+norefl_full,"SeaMoon, reflection off, full list",after a fitted rotation,3,402,420,413,411.7
+noperm_seqp,"SeaMoon, permutation off, pruned list",after a fitted rotation,3,288,278,302,289.3
+nosign_seqp,"SeaMoon, sign flip off, pruned list",after a fitted rotation,3,304,266,285,285.0
+norefl_seqp,"SeaMoon, reflection off, pruned list",after a fitted rotation,3,336,347,309,330.7
+gated_full,"restricted model, full list",in the structure's frame,3,324,319,326,323.0
+gated_seqp,"restricted model, relatives by sequence removed",in the structure's frame,3,302,296,293,297.0
+free_full,"same network, output not restricted",in the structure's frame,3,55,54,51,53.3
+plain_full,restricted model without its gate,in the structure's frame,3,197,193,200,196.7
+gated_rand_full,restricted model on random input,in the structure's frame,3,281,286,292,286.3
+nma_published,published normal mode analysis,in the structure's frame,1,303,,,303.0
+phys_single3,best of the 3 softest modes,in the structure's frame,1,289,,,289.0
+phys_single3_rot,"best of the 3 softest modes, fitted rotation",after a fitted rotation,1,510,,,510.0
+seamoon_published,SeaMoon as published (released results file),after a fitted rotation,1,452,,,452.0

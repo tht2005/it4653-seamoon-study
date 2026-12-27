@@ -1,0 +1,40 @@
+test proteins 1121; best single mode of 3 (10 A): 289; published NMA: 303
+seeds present: gated_full [8, 9, 10]; gated_seqp [8, 9, 10]; free_full [8, 9, 10]; plain_full [8, 9, 10]; gated_rand_full [8, 9, 10]; base_full [8, 9, 10]; base_seqp [8, 9, 10]
+successes per seed: gated_full 324/319/326; gated_seqp 302/296/293; free_full 55/54/51; plain_full 197/193/200; gated_rand_full 281/286/292; base_full 450/444/432; base_seqp 347/348/362
+
+PASS: gated_full minus best single mode of the 3 softest
+  difference +34.0 proteins (+3.03 pp), 95% CI [+0.95, +5.14] pp
+  verdict: YES (interval excludes 0, above)
+
+RESTRICTION HELPS: gated_full minus free_full
+  difference +269.7 proteins (+24.06 pp), 95% CI [+21.68, +26.43] pp
+  verdict: YES (interval excludes 0, above)
+
+plain_full: compared over seeds [8, 9, 10]
+
+GATE IS WORTH IT: gated_full minus plain_full (gate off, projection on)
+  difference +126.3 proteins (+11.27 pp), 95% CI [+9.43, +13.14] pp
+  verdict: YES (interval excludes 0, above)
+
+gated_rand_full: compared over seeds [8, 9, 10]
+
+EMBEDDING INSIDE THE RESTRICTION: gated_full minus gated_rand_full (the same model on experiment 2's random matrices)
+  difference +36.7 proteins (+3.27 pp), 95% CI [+1.55, +5.06] pp
+  verdict: YES (interval excludes 0, above)
+
+gated_full/gated_seqp: drop over seeds [8, 9, 10]
+
+base_full/base_seqp: drop over seeds [8, 9, 10]
+
+drop full to pruned: gated 26.0 proteins, SeaMoon 89.7 proteins
+
+DEPENDENCE: SeaMoon's drop minus the gated model's drop (positive = gated depends less)
+  difference +63.7 proteins (+5.68 pp), 95% CI [+3.48, +7.88] pp
+  verdict: YES (interval excludes 0, above)
+
+successes by closest training TM-score (mean over the seeds each pair shares)
+group              n  gated_full  gated_seqp   base_full   base_seqp
+TM below 0.5     193        38.3        44.7        43.3        42.0
+0.5 to 0.7       371        89.7        91.0       127.7       116.3
+0.7 to 0.9       427       128.7       109.7       186.0       145.7
+0.9 and above    130        66.3        51.7        85.0        48.3

@@ -1,0 +1,7 @@
+name,value,what
+success_line,0.6,a test protein succeeds when its best error is below this
+cone_angle_deg,50.77,the same line as an angle: error = 1 - cos^2(angle)
+n_test,1121,test proteins
+one_pp_in_proteins,11.21,"one percentage point, in proteins"
+paper_range_low,6,"the paper's '6 to 15%' for a loss freedom turned off (saved text, line 157)"
+paper_range_high,15,the same

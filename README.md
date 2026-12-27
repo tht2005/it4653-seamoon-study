@@ -1,265 +1,161 @@
-# Does SeaMoon learn protein motion, or does it recognise the proteins it was trained on?
+# Which way does a protein move?
 
-A reproducibility study of **SeaMoon** (Lombard, Grudinin and Laine), done as the IT4653 course
-project. SeaMoon predicts how a protein moves from a protein-language-model embedding of its
-sequence alone. We reproduced it, then asked four questions its own paper leaves open, each with
-the control that makes the answer mean something.
+**A course project that tests a published AI model against simple physics.**
+IT4653, Deep Learning and Its Applications, Hanoi University of Science and Technology, 2026.
 
-Everything here is ours and MIT-licensed. No code, weights or data of anybody else's are
-bundled: `env/setup.sh` clones the SeaMoon repository at the commit we used, and `data/fetch.sh`
-downloads the public inputs from Zenodo. See `NOTICE` for attribution.
+<p align="center">
+  <img src="figures_slides/tex/anim_4C8VA_4C8WI_wide.gif" width="820" alt="A protein chain swinging along its real motion, with a model's prediction and a physics prediction drawn on top">
+</p>
 
-## The answers, in one table
+*A small protein swinging along its real motion (black). On top of it, the motion predicted by
+our model (blue, left) and by a physics method (orange, right). The closer the coloured chain
+stays to the black one, the better the prediction. The size of the swing is enlarged for the eye,
+and this protein is a picked example.*
 
-A test protein **succeeds** when the best of the 3 predicted motions has a normalised error
-below 0.6 — SeaMoon's own criterion, scored by SeaMoon's own `evaluate`. There are **1,121 test
-proteins**, so one percentage point is 11.21 of them. Every arm is **three seeds (8, 9, 10)**,
-every interval is a **95% percentile bootstrap over the proteins** (10,000 draws, paired, RNG
-seed 0), and an effect counts as real when its interval excludes 0.
+## The project in one minute
 
-| # | Question | Answer | Effect | The command |
-|---|---|---|---|---|
-| 0 | Do the released weights give the published 452? | **No: 449.** Within 3 proteins, but 7 cross the line | — | `src/eval_released.py` |
-| 1 | Does removing the test proteins' relatives from training cost more than removing as many rows at random? | **Yes, by both rules** — and the two rules cannot be told apart | sequence **−59.3 proteins** [−7.14, −3.45] pp · structure **−48.3** [−6.18, −2.47] pp | `src/score_exp1.py` |
-| 2 | What does the network reach when its input carries no information? | **A floor of 151.3 proteins** — half of what physics reaches. The paper's "over 100" is reproduced | the embedding is worth **−290.7 proteins** [−28.84, −22.96] pp | `src/score_exp2.py` |
-| 3 | Do the loss's three freedoms still matter once the relatives are gone? | **All three do** | permutation **−63.0**, sign flip **−67.3**, reflection **−21.7** proteins | `src/score_exp3.py` |
-| 4 | Does restricting the output to a protein's 20 softest elastic modes beat normal mode analysis? | **Yes on all three of its verdicts** | beats the best single soft mode by **+34.0**; the restriction is worth **+269.7**; it loses **+63.7** fewer proteins to pruning than SeaMoon | `src/score_exp4.py` |
+A protein is not a rigid object. To do its work it opens, closes, bends and twists. Programs such
+as AlphaFold predict one shape of a protein. The next question is how that shape moves.
 
-**What the four add up to.** SeaMoon's lead over physics lives almost entirely in test proteins
-that have a close relative in training: at TM ≥ 0.9 the full-list model scores 85.0 against
-normal mode analysis's 56, while below TM 0.5 every arm scores 42 to 44 against 41. A network of
-the same shape fed pure noise still reaches 151 proteins from length and coverage alone. And a
-model that may only mix 20 physical modes gives up 119 proteins against SeaMoon but loses far
-less when the relatives are removed — 26 proteins against 90.
+**SeaMoon** ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7618322/),
+[code](https://github.com/PhyloSofS-Team/seamoon)) is a small neural network that answers this
+question from the protein's sequence alone, the string of letters that spells the protein. Its
+paper reports that it predicts the motion correctly for 40% of 1,121 test proteins. A classic
+physics method, which treats the protein as a set of balls joined by springs, reaches 27%.
 
-**`results/FACTS.md` is the single source for every number**: each one with its interval, its
-seeds and the result file it is read from. Where this README and that file ever disagree, that
-file wins; where it and a result file disagree, the result file wins.
+We asked one question about that result:
 
-## What is here
+> **Has the network learned how proteins move, or does it mostly recognise proteins that
+> resemble the ones it was trained on?**
 
-```
-README.md              this file
-LICENSE  NOTICE        ours MIT; SeaMoon MIT; the data CC BY 4.0, with attribution
-check_scrub.sh         the scan that keeps server paths, host names and keys out of this tree
-env/     setup.sh, requirements.txt (+ requirements-figures.txt)
-data/    fetch.sh      Zenodo 13833309: the split lists, the embeddings, the released weights
-lists/                 the four published splits and the four pruning lists we built (text)
-src/                   every model, driver, scorer and check, plus src/tests/
-launchers/             the shell scripts that ran them: an H100 node, then an MI250 node
-results/               every per-protein CSV we publish, the scorer outputs, FACTS.md, figures
-```
+To find out, we trained the network 54 times under controlled changes and compared every result
+on the same 1,121 test proteins. This is what we found.
 
-`src/` in detail:
+1. **Most of the network's lead comes from "relatives".** A relative is a training protein that
+   is similar to a test protein. Take the relatives out of training and most of the lead is gone.
+2. **On equal terms, physics is ahead.** The paper scores the network more generously than the
+   physics method. Scored the same way, physics does better on unfamiliar proteins.
+3. **A network that works with physics depends far less on relatives.** We built a model that
+   may only combine the protein's own natural motions. It does a little better than physics
+   alone, and it loses much less when the relatives are removed.
 
-| File | What it is |
+## What "predicting a motion" means
+
+<p align="center">
+  <img src="figures_slides/tex/hires/s02_space.png" width="820" alt="Left: a protein with an arrow on each part showing its motion. Right: the same motion as one direction, with a cone of 50.8 degrees around it">
+</p>
+
+A motion is one small arrow for every part of the protein (left). Taken together, the arrows are
+a single direction, and a prediction is another direction (right). A prediction counts as a
+**success** when it lies within about 51° of the real one, the grey cone.
+
+That may sound generous. It is not: a protein has hundreds of parts, and with that many arrows a
+random guess lands almost at a right angle to the truth (89°) and never succeeds.
+
+## Finding 1: the lead depends on relatives
+
+<p align="center">
+  <img src="figures_slides/tex/hires/s03_published_lead.png" width="400" alt="The published success rate of SeaMoon and of physics, by how similar a test protein is to the training set">
+  <img src="figures_slides/tex/hires/s05_pruning_by_similarity.png" width="400" alt="SeaMoon's success rate with the full training list, after a random cut, and with the relatives removed">
+</p>
+
+**Left, the published results.** We sorted the test proteins by how similar each one is to the
+closest training protein. The network (green) leads physics (orange) by 6 points on unfamiliar
+proteins, and by 22 points on proteins that have a near-copy in training.
+
+**Right, our test.** We removed every relative from the training set and trained again (dashed
+line). On the most similar test proteins the success rate fell from 65% to 37%. On unfamiliar
+proteins nothing changed. Removing the same amount of training data at random (grey) did little
+harm, so the loss comes from the relatives and not from having less data.
+
+In numbers: without the relatives the network loses 90 of its 442 successes. A random cut of the
+same size loses 30.
+
+<p align="center">
+  <img src="figures_slides/tex/hires/s05_pruning_counts.png" width="430" alt="Successful test proteins with the full training list, after a random cut and after the relatives are removed">
+</p>
+
+## Finding 2: on equal terms, physics is ahead
+
+The network sees only the sequence, so it cannot know which way the protein points in space. Its
+score therefore turns each prediction to fit the right answer as well as possible before it is
+graded. The physics method in the paper got no such help.
+
+<p align="center">
+  <img src="figures_slides/tex/hires/s09_two_scorings.png" width="820" alt="Success rates by similarity group, with both methods scored the same way">
+</p>
+
+When physics gets the same help (left panel), it succeeds on 45% of the test proteins against
+the network's 40%. It is ahead on the proteins that are unlike the training set. The network is
+higher only where a near-copy was in training, and there the difference is uncertain.
+
+## Finding 3: what the network needs to work
+
+<p align="center">
+  <img src="figures_slides/tex/hires/s06_input_and_loss.png" width="760" alt="How much the success rate falls without the sequence information and without each of three features of the training rule">
+</p>
+
+We replaced the sequence information with random noise. The success rate fell by 26 points, so
+the network does use what the sequence tells it. It still "succeeded" on 151 proteins, which
+shows how forgiving the pass mark is.
+
+We also switched off, one at a time, three features of the rule the network is trained with.
+Each lets a prediction count when it is right except for its order, its sign or its mirror image.
+Each one is worth 3 to 5 points.
+
+## Our own model: let physics propose, let the network choose
+
+The spring picture of a protein gives a list of its natural motions, from the easiest to the
+hardest. The 20 easiest ones, mixed in the right amounts, could reproduce the real motion of 958
+of the 1,121 test proteins. Nobody knows the right amounts in advance. Our model is a network
+that learns to choose them.
+
+<p align="center">
+  <img src="figures_slides/tex/hires/s07_ceiling.png" width="760" alt="The number of test proteins that the best mix of the softest modes could reach, and what our model reaches">
+</p>
+
+<p align="center">
+  <img src="figures_slides/tex/hires/s08_restricted_counts.png" width="400" alt="Successful test proteins for our model, for physics and for three reduced versions of the model">
+  <img src="figures_slides/tex/hires/s08_dependence.png" width="400" alt="Test proteins lost without the relatives: 90 for SeaMoon and 26 for our model">
+</p>
+
+- It succeeds on **323** proteins. The best single natural motion, which is our physics
+  baseline, succeeds on 289.
+- The same network without the restriction to natural motions succeeds on only 53.
+- Without the relatives it loses **26** proteins, where SeaMoon loses **90**.
+
+<p align="center">
+  <img src="figures_slides/tex/anim_5SUPA_7LUVM_wide.gif" width="820" alt="A larger protein with two halves that swing: the real motion against our model and against physics">
+</p>
+
+*A larger protein with two halves that close like a hinge. Black is the real motion, blue our
+model, orange physics. Of ten example proteins, this is the one our model predicts best.*
+
+## What we do not claim
+
+- **The gain over physics is small**: 34 proteins of 1,121. It appears only on proteins that have
+  relatives in training, and 323 is far below the 958 that the same 20 motions could reach.
+- **We compare against our own rerun.** The published network gives 449 successes when we run it,
+  not the 452 in the paper.
+- **Each setting was trained three times.** That is a small number, and for two minor results
+  the three runs disagree.
+- **We changed our model once after seeing a test result.** One training run collapsed. We fixed
+  the cause and trained every run of that model again.
+- **The two animated proteins are picked examples.** They are not typical cases.
+
+## What is in this repository
+
+| Where | What |
 |---|---|
-| `enm.py` | the elastic network: springs between Cα atoms closer than a cutoff, its modes and the stiffness of a motion |
-| `elastic_loss.py` | SeaMoon's loss plus an elastic-energy penalty (a subclass; the upstream file is untouched) |
-| `modes_model.py` | experiment 4's model: the same trunk, but the output is a mix of the 20 softest modes, with an optional gate |
-| `train_modes.py` | trains and evaluates that model |
-| `run_train_ext.py` | the driver for every SeaMoon training here: a GPU memory cap, the penalty, the random input |
-| `eval_run.py` | evaluates a finished SeaMoon run on the 1,121 test proteins the way the released weights were evaluated |
-| `exp2_random_emb.py` | experiment 2's random input, and the rule behind it, in the docstring |
-| `exp2_precompute_rand.py` | writes those random matrices to disk once per seed |
-| `modes_precompute.py` | the 20 softest modes of all 17,177 samples |
-| `nma_ceiling.py` | the physics ceiling: the best mix of the k softest modes, fitted to the true motion |
-| `build_lists.py` | the pruned training lists and their size-matched random controls |
-| `score_exp1.py` … `score_exp4.py` | the four scorers; each prints its own rule, the per-seed counts, the intervals and the verdicts |
-| `make_figures.py` | the four result figures, read out of the scorer outputs so they cannot drift |
-| `make_space_figure.py` | the explanatory pair: a protein moving, and the same move with the whole protein as one point |
-| `make_motion_animation.py` | the demonstration: runs the trained model on proteins it never saw and animates its prediction beside the real movement |
-| `tests/` | the tests that gate all of it |
+| [REPRODUCE.md](REPRODUCE.md) | the technical guide: every result with the command that gives it |
+| [results/FACTS.md](results/FACTS.md) | every number of the study, with its uncertainty and its source file |
+| `src/`, `launchers/` | the models, the training and scoring programs, and the scripts that ran them |
+| `results/` | the outcome for every test protein in every training run |
+| `figures_r/`, `figures_slides/` | all figures and animations, for a page and for a slide |
 
-## Getting it running
+## Credits
 
-```bash
-export ROOT=<a folder with 60 GB free>     # never this repository: runs and inputs live there
-bash env/setup.sh cuda                     # or: rocm, or: cpu for the tests only
-bash data/fetch.sh all                     # lists + weights + 33.8 GB of embeddings
-cd "$ROOT" && venv/bin/python -I scripts/tests/test_enm.py scripts code/seamoon/data_test/training_data 10
-```
-
-`setup.sh` clones SeaMoon at **57ff0b5**, builds a virtual environment with the pinned versions
-(`env/requirements.txt`), and copies `src/` and `launchers/` into `$ROOT/scripts`. Everything
-afterwards runs from `$ROOT`.
-
-**On an AMD card this matters:** every launcher gives each run its own MIOpen database on local
-disk. On a shared network filesystem MIOpen cannot take its lock and every run dies in its first
-minute with `Db lock has failed to lock`.
-
-## Reproducing each number
-
-The cheap ones first. Times are for the machines named in `results/FACTS.md`.
-
-### Nothing but a CPU and the result files (seconds)
-
-```bash
-python3 -I src/score_exp1.py results <seamoon>/utils                      # experiment 1
-python3 -I src/score_exp2.py results <seamoon>/utils                      # experiment 2
-python3 -I src/score_exp3.py results <seamoon>/utils                      # experiment 3
-python3 -I src/score_exp4.py results <seamoon>/utils results/nma_ceiling_test_rc10.csv
-pip install -r env/requirements-figures.txt && python3 -I src/make_figures.py \
-    results <seamoon>/utils results/nma_ceiling_test_rc10.csv results/figures
-```
-
-The two illustrations need nothing downloaded — they run on the 10 proteins SeaMoon bundles:
-
-```bash
-python3 -I src/make_space_figure.py  $ROOT/code/seamoon/data_test/training_data auto results/figures
-python3 -I src/make_motion_animation.py <weights .pt> $ROOT/code/seamoon \
-    $ROOT/code/seamoon/data_test/training_data auto results/figures
-```
-
-The animation runs the trained experiment 4 model on the CPU, so it needs a checkpoint; any of
-the gated runs will do. It prints the error on each of the 10 proteins, the rule by which it
-picks the one it draws, and the display amplitude, before it writes anything.
-
-`<seamoon>` is `$ROOT/code/seamoon`, cloned by `setup.sh`; the scorers read two of its published
-files, the authors' per-protein normal-mode results and the test-to-train similarity table. Each
-scorer prints the rule it applies before it prints a number, and prints `PROVISIONAL` instead of
-a verdict until all three seeds of both arms are present. They are pure Python — no numpy.
-
-The outputs in `results/score_exp*_2026-12-22.txt` are exactly what these commands print.
-
-### The tests (two minutes on a CPU, one of them wants a GPU)
-
-```bash
-cd "$ROOT"
-D=code/seamoon/data_test/training_data          # the 10 proteins SeaMoon bundles
-venv/bin/python -I scripts/tests/test_enm.py          scripts "$D" 10
-venv/bin/python -I scripts/tests/test_modes_model.py  code/seamoon "$D" results/nma_ceiling_test_rc10.csv 10
-venv/bin/python -I scripts/tests/test_elastic_loss.py code/seamoon "$D" 4 10     # needs a GPU
-venv/bin/python -I scripts/tests/test_exp2_random_emb.py code/seamoon data/precomputed_emb \
-    lists/test_list.txt data/emb_channel_stats.pt data/modes_rc10
-# the scorer tests run from THIS repository (they read results/), and need the clone's utils
-export UTILS="$ROOT/code/seamoon/utils"
-python3 -I src/tests/test_score_exp2.py && python3 -I src/tests/test_score_exp3.py \
-  && python3 -I src/tests/test_score_exp4.py
-```
-
-### The ceiling and the cutoff (CPU, minutes)
-
-The number that sets experiment 4's ambition: **958 of 1,121 test proteins (85%)** can be
-reached by a mix of their own 20 softest modes with springs to 10 Å, against 0 for 20 random
-directions and 303 for published normal mode analysis.
-
-```bash
-cd "$ROOT" && bash scripts/nma_ceiling.sh          # test proteins, several cutoffs
-bash scripts/nma_ceiling_val.sh                     # the validation sweep that PICKED 10 A
-venv/bin/python -I scripts/cutoff_sweep_summary.py  # applies the selection rule
-# the tables, including the 958: <ceiling csv> <the clone's utils> <our 449 comparison>
-venv/bin/python -I scripts/nma_ceiling_summary.py results/nma_ceiling_test_rc10.csv \
-    code/seamoon/utils "$REPO/results/compare_5ref.csv"
-```
-
-The cutoff rule was written into the launcher before the sweep ran and no test protein was read
-while choosing: pick the cutoff with the highest 20-mode ceiling on the 1,099 validation
-proteins; among cutoffs within 11 proteins of it, prefer the fewest zero-energy-mode proteins.
-10 Å won by 19 proteins (`results/cutoff_sweep.out.txt`).
-
-### The training lists (CPU, seconds)
-
-```bash
-python3 -I src/build_lists.py <inputs> lists results/exp1_lists.json
-```
-
-Sequence rule: drop every protein with a detectable sequence match to a test protein — 1,687
-proteins, 5,076 of 14,957 rows. Structure rule, size-matched to it: drop every protein whose
-reference structure reaches TM ≥ 0.80 to a test protein — 1,556 proteins, 5,101 rows. Each
-control drops the same number of proteins at each reference count, at random, seed 0. The four
-lists are in `lists/` and need no rebuilding.
-
-### Training (a GPU, hours)
-
-One SeaMoon run is 500 epochs: about 2.3 GPU-hours on a quiet H100, about 4 on one MI250 GCD,
-and under 1 GB of GPU memory. A mode-model run is roughly half that. **A run is never bit-wise
-reproducible** — dropout is 0.8 and its masks come from the GPU's own generator — so a rerun
-lands within a protein or two, not exactly.
-
-```bash
-cd "$ROOT"
-# one SeaMoon run: name, seed, elastic-penalty weight, training list, optional loss ablation
-GPU=0 bash scripts/train_run.sh base_full_s8   8 0 lists/train_list_5ref.txt none
-GPU=0 bash scripts/train_run.sh noperm_seqp_s8 8 0 lists/train_5ref_seqpruned.txt noperm
-GPU=0 bash scripts/eval_run.sh  base_full_s8
-
-# the whole second tier on an 8-GCD MI250 node, under a supervisor that restarts a wiped pool
-bash scripts/mi250/supervise_tier2_mi250.sh
-```
-
-`launchers/mi250/` holds the pools that produced most of these results: `queue_mi250.sh` (the
-nine experiment 1 controls), `queue_abl_mi250.sh` (the loss ablations), `queue_exp2_mi250.sh`
-(the random-input runs, which need `precompute_rand_all.sh` first) and `queue_tier2_mi250.sh`
-(the 15 second-tier runs). Each claims a run with an atomic `mkdir`, trains it, evaluates it,
-skips what is finished, and can be restarted. `launchers/h100/` holds the earlier queues that
-ran on a single NVIDIA card, kept because the first-tier numbers came from them.
-
-### The random-input control (a GPU, hours; a CPU for the build)
-
-```bash
-cd "$ROOT"
-venv/bin/python -I scripts/mi250/exp2_emb_stats.py "$ROOT"            # per-channel mean and sd
-bash scripts/mi250/precompute_rand_all.sh                             # 10 GB a seed, ~3 minutes
-bash scripts/mi250/supervise_exp2_mi250.sh                            # the three runs
-```
-
-The rule, fixed before any of it ran and carried in `src/exp2_random_emb.py`'s docstring: only
-the embedding is replaced, never the labels; the matrix matches the real per-channel mean and
-standard deviation (**not** N(0, 1), which is about four times too large and would confound "no
-information" with "badly scaled"); it is fixed per protein from a seed derived from the protein's
-name and the run's seed; shape and dtype are preserved. Because the key lives in the run's own
-`cfg.json`, which the evaluator reads, a model trained on random matrices is never scored on
-real embeddings.
-
-## Two machines, checked against each other
-
-The first results ran on one NVIDIA H100; most of the rest ran on the eight GCDs of an AMD MI250
-node. Before any MI250 number was used, the same weights were evaluated on both and compared
-protein by protein, against thresholds written down first: the success count within 1 of 1,121,
-max per-protein |Δ| ≤ 1e-3, mean |Δ| ≤ 1e-5, training losses within 2% over 5 epochs.
-
-- SeaMoon's own path: **347 successes on both**, no protein's success flips
-  (`results/parity_mi250/parity_report.txt`).
-- The mode model: **324 on both**, no flips
-  (`results/parity_mi250/modes_parity_report.txt`).
-- Against the stored H100 numbers the mean |Δ| is about 2e-5, just over the line. The cause was
-  found rather than the threshold moved: the H100 runs cuDNN's **TF32** path for the
-  convolutions. Rerun with `NVIDIA_TF32_OVERRIDE=0`, the two machines agree to **1e-7**. So the
-  MI250 in plain fp32 is the exact one. Both reruns are in `results/parity_mi250/`.
-
-```bash
-python3 -I results/parity_mi250/compare_parity.py       <h100.csv> <mi250.csv>
-python3 -I results/parity_mi250/compare_parity_modes.py eval  <h100.csv> <mi250.csv>
-python3 -I results/parity_mi250/compare_parity_modes.py train <h100.jsonl> <mi250.jsonl> 5
-```
-
-## What we would want a reader to hold against us
-
-- **The released weights do not reproduce exactly** (449 against 452), so every comparison here
-  is against our own 449, not against the paper's number.
-- **Experiment 4's gated model was changed after one test number had been seen.** On one seed it
-  collapsed — every predicted motion exactly zero from epoch 3. We normalised the features the
-  gate reads, chose that fix from training logs only, passed a pilot whose rule was fixed before
-  it ran, and **retrained all six gated runs** under it. The superseded runs are kept in
-  `results/` under `*_oldgate_*`. It is still a change made after seeing a result.
-- **Three seeds is a small sample.** Every verdict rests on a bootstrap over proteins, which
-  carries the protein-to-protein variation, not on a test across seeds.
-- **The elastic-energy penalty was never a test.** Its gate was not passed, so it ran as a
-  three-seed description and it did not raise the success count.
-- **The paper's "6 to 15%" is read as percentage points**, because the sentence that carries it
-  also says "from 40 to 25%". Both readings are printed by `score_exp3.py`.
-- **The second tier is not in yet.** Nine full-list loss ablations and two more experiment 4 arms
-  are prepared, parity-checked and queued; until they land, `score_exp3.py` and `score_exp4.py`
-  print "not available" for those lines, and `results/FACTS.md` lists them as pending.
-- **Nothing here ranks or selects predicted structures.** That is a different project.
-
-## Keeping this repository clean
-
-```bash
-bash check_scrub.sh        # exit 0 = no absolute server path, host name, job tag or credential
-```
-
-The tree is assembled by a build script in the private working repository, which applies the
-scrub and runs this scan plus a second one with explicit names; this copy of the scan is
-structural so that the patterns themselves give nothing away. Run it before every commit.
+This study builds on SeaMoon by Valentin Lombard, Sergei Grudinin and Elodie Laine, and on their
+public data ([Zenodo record 13833309](https://doi.org/10.5281/zenodo.13833309), CC BY 4.0). None
+of their code or data is copied here; the setup scripts download it. Our own code is under the
+MIT licence. See [NOTICE](NOTICE).

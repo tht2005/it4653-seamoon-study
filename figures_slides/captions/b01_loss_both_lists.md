@@ -1,0 +1,3 @@
+**Say:** Turning off permutation costs about the same with and without the relatives; turning off sign flip costs more once the relatives are gone, although one of the three seeds shows almost no difference.
+
+**Read:** Each row compares with SeaMoon trained on the same list; dots are the 3 seeds (filled: full list, open: relatives found by sequence removed), the dark bar is the mean with its 95% bootstrap interval over the 1,121 test proteins. "Difference" is the lower row minus the upper row, with its own interval; for permutation and reflection it includes zero, and for reflection the seeds disagree even in direction.
