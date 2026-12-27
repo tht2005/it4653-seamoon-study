@@ -225,6 +225,9 @@ Scorer: `python3 -I exp34/scripts/score_exp4.py exp34/results external/seamoon/u
 → [score_exp4_2026-12-27.txt](score_exp4_2026-12-27.txt). The three tier-1 verdicts are
 unchanged from the 17 and 22 December runs; the two tier-2 verdicts are new.
 All five verdicts were fixed in PLAN before the runs they judge.
+On 27 December the scorer gained one **descriptive** block, printed last and drawn last from the
+bootstrap stream, so every earlier line of the file is byte-identical: the restricted model
+against the published normal mode analysis (below the verdict table).
 
 | Arm | Per-seed (8/9/10) | Mean | Kept epoch of 500 | Result file |
 |---|---|---|---|---|
@@ -242,6 +245,36 @@ All five verdicts were fixed in PLAN before the runs they judge.
 | **Gate is worth it** (tier 2) | `gated_full` − `plain_full` | **+126.3 proteins (+11.27 pp)** | [+9.43, +13.14] pp | **YES** |
 | **Embedding inside the restriction** (tier 2) | `gated_full` − `gated_rand_full` | **+36.7 proteins (+3.27 pp)** | [+1.55, +5.06] pp | **YES** |
 
+**Against the published normal mode analysis — descriptive, no verdict.** The pass rule above is
+against our own physics baseline, the best single mode of the 3 softest of our 10 Å network (289).
+The authors' published per-protein file gives 303 on the same 1,121 proteins under the same
+rule (best match of 3 predictions with the measured motions, no rotation fitted). No rule was
+fixed for this comparison before the runs, and it was computed after every result was known, so
+the scorer prints an interval and no verdict:
+
+| Comparison | Difference | 95% interval | Reading |
+|---|---|---|---|
+| `gated_full` − published NMA (303), all 1,121 | **+20.0 proteins (+1.78 pp)** | [−0.36, +3.90] pp | **includes 0: not shown** |
+| the same, closest training TM-score below 0.7 (564 proteins) | −7.0 proteins (−1.24 pp) | [−4.14, +1.71] pp | includes 0 |
+| the same, TM-score 0.7 and above (557 proteins) | +27.0 proteins (+4.85 pp) | [+1.74, +7.90] pp | excludes 0, above |
+
+Per seed the difference is +21, +16 and +23 proteins. The two physics calculations succeed on
+rather different proteins: 227 in common, 76 only for the published one and 62 only for ours
+(counted from the two per-protein files; no scorer prints this line).
+
+*Why the two physics counts differ.* The paper's baseline has the same atoms, the same cutoff
+and the same number of modes as ours: "We retained only the Cα atoms, as for the principal
+component analysis, and defined the edges in the elastic network using a distance cutoff of 10Å",
+and it takes "the first K = 3 normal modes" with the NOLB method. It adds one step that ours does
+not have: "We enhanced the elastic network dynamical potential by excluding edges corresponding to
+small contact areas between protein segments. We detected them as disconnected patches in the
+contact map using HOPMA" (saved text, line 355; the four quotes were checked against the saved
+text on 27 December). Our restricted model mixes the modes of the plain network, without that
+step. **Not verified:** from which structure of each test protein the paper computes its modes.
+It says only "from the test protein 3D conformations", so the two baselines may start from
+different structures. The paper scores its baseline without aligning the true motions onto it
+("we do not need to align the ground-truth components onto them"), as we score ours.
+
 **Successes by closest training TM-score** (mean over the seeds each pair shares):
 
 | Group | `gated_full` | `gated_seqp` | `base_full` | `base_seqp` |
@@ -255,8 +288,10 @@ All five verdicts were fixed in PLAN before the runs they judge.
 single soft mode (the physics baseline in the same frame), the restriction is worth 270
 proteins against the same network without it, and the restricted model loses far less than
 SeaMoon when the training relatives are removed — 26 proteins against 90. At 323.0 it sits
-20 proteins above the published NMA's 303, a comparison that no scorer tests and no verdict
-covers, and far below the 958-protein ceiling of its own 20 modes.
+20 proteins above the published NMA's 303, a lead that is **not separable from 0** (the
+descriptive block above: interval [−0.36, +3.90] pp), and far below the 958-protein ceiling of
+its own 20 modes. So the model beats the physics it is built on, and is not shown to beat the
+best physics baseline available.
 
 **What the two tier-2 runs add.** The gate carries 126.3 proteins of the result: with the
 projection kept but the gate removed, `plain_full` reaches only 196.7, so most of what the
@@ -334,7 +369,7 @@ therefore dropped as answered — it would explain the mechanism, not change the
 | **MI250 against H100, the mode model** | 324 successes on both, 0 flips, max \|Δ\| 1e-6, mean 1.1e-7 against exact fp32; training within 0.653% over 5 epochs | [parity_mi250/modes_parity_report.txt](parity_mi250/modes_parity_report.txt) |
 | Why the raw comparison reads 2e-5 | the H100 runs cuDNN's TF32 path; with `NVIDIA_TF32_OVERRIDE=0` the two machines agree to 1e-7 | both parity reports |
 | SeaMoon commit the work builds on | `57ff0b5` | PLAN.md Record |
-| Paper statements used | quote-checked against `weekone/sources/seamoon_PMC7618322.txt`, lines 97, 104, 114, 157, 161, 165, 308, 321, 355 | PLAN.md Record |
+| Paper statements used | quote-checked against `weekone/sources/seamoon_PMC7618322.txt`, lines 97, 104, 114, 157, 161, 165, 308, 321, 355; on 27 December four more quotes of line 355 (the NMA baseline: NOLB, 3 modes, Cα, 10 Å, the HOPMA step, no alignment) | PLAN.md Record; section 7 |
 
 ## 9. The 15 second-tier runs, and what they settled (27 December)
 

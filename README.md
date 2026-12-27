@@ -121,6 +121,8 @@ that learns to choose them.
 
 - It succeeds on **323** proteins. The best single natural motion, which is our physics
   baseline, succeeds on 289.
+- The physics method of the paper is a little stronger than our baseline and succeeds on 303.
+  Our model's lead of 20 proteins over it is too small to tell from chance.
 - The same network without the restriction to natural motions succeeds on only 53.
 - Without the relatives it loses **26** proteins, where SeaMoon loses **90**.
 
@@ -133,7 +135,8 @@ model, orange physics. Of ten example proteins, this is the one our model predic
 
 ## What we do not claim
 
-- **The gain over physics is small**: 34 proteins of 1,121. It appears only on proteins that have
+- **The gain over physics is small**: 34 proteins of 1,121 over our own physics baseline, and 20
+  over the paper's, which is within the noise. The gain appears only on proteins that have
   relatives in training, and 323 is far below the 958 that the same 20 motions could reach.
 - **We compare against our own rerun.** The published network gives 449 successes when we run it,
   not the 452 in the paper.

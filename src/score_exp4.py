@@ -16,6 +16,10 @@ Comparisons:
   embedding   gated_full against gated_rand_full (the same restricted model on experiment 2's
               random matrices): what the pLM embedding is worth inside the restricted model,
               the number to set beside experiment 2's -290.7 proteins for SeaMoon itself
+  published   gated_full against the PUBLISHED normal mode analysis (the authors' per-protein
+              file, 303 successes), not our own baseline. Added on 27 December 2026, after every
+              run was in: no rule was fixed for it before the runs, so it prints an interval and
+              NO verdict. It is drawn last from the bootstrap stream, so no line above it moves.
 
 A verdict is printed only when all 3 seeds of every arm used are present; otherwise PROVISIONAL.
 Pure Python (no numpy). Reads small CSV files only.
@@ -174,6 +178,25 @@ def main():
             print(f"(no TM value for {miss} proteins)")
     else:
         print(f"\nDEPENDENCE: not available (missing {[a for a in need if not arms[a]]})")
+
+    # Descriptive, and last in the stream (see the docstring): against the published NMA.
+    if arms["gated_full"]:
+        g = rate(arms["gated_full"], prots)
+        pub = [float(nma.get(p, 9.0) < LINE) for p in prots]
+        d = [a - b for a, b in zip(g, pub)]
+        print(f"\nDESCRIPTIVE (added after every run was in; no rule was fixed before the runs, "
+              f"so no verdict):\ngated_full minus the published NMA ({int(sum(pub))})")
+        m, lo, hi = boot(d, rng)
+        print(f"  difference {fmt_ci(m, lo, hi, n)}")
+        print(f"  the interval {'excludes' if lo > 0 or hi < 0 else 'includes'} 0")
+        print("  per seed: " + ", ".join(
+            f"seed {s} {sum(arms['gated_full'][s][p] < LINE for p in prots) - int(sum(pub)):+d}"
+            for s in sorted(arms["gated_full"])))
+        for lo_, hi_, lab in ((0, 0.7, "closest training TM-score below 0.7"),
+                              (0.7, 1.01, "closest training TM-score 0.7 and above")):
+            idx = [i for i, p in enumerate(prots) if p in tm and lo_ <= tm[p] < hi_]
+            m, lo, hi = boot([d[i] for i in idx], rng)
+            print(f"  {lab} ({len(idx)} proteins): difference {fmt_ci(m, lo, hi, len(idx))}")
 
 
 if __name__ == "__main__":

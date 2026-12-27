@@ -8,6 +8,7 @@ paired difference is the difference of the means, gated_full minus a synthetic a
 successes must read exactly 323.0 - k proteins, whatever the pairing.
 
 Checked: the stored verdicts do not move (pass +34.0, restriction +269.7, dependence +63.7);
+the descriptive line against the published NMA reads +20.0, prints no verdict and stands last;
 each new comparison reads its exact difference and a YES verdict; a synthetic arm that ties
 with gated_full reads NO; the PROVISIONAL path with 2 seeds, where the difference is taken
 over the shared seeds only; and a missing arm prints "not available" instead of crashing.
@@ -94,7 +95,7 @@ def diff_of(out, title_start):
 
 
 def verdict_of(out, title_start):
-    m = re.search(re.escape(title_start) + r".*?difference .*?\n\s+verdict: (.+)", out, re.S)
+    m = re.search(re.escape(title_start) + r".*?difference .*?\n\s+verdict: ([^\n]+)", out, re.S)
     return m.group(1).strip() if m else None
 
 
@@ -110,6 +111,17 @@ for title, want in (("PASS: gated_full minus best single mode", 34.0),
           got is not None and abs(got - want) < 0.05, f"got {got}")
 check("plain_full reported missing", "not available (missing ['plain_full'])" in out)
 check("gated_rand_full reported missing", "not available (missing ['gated_rand_full'])" in out)
+
+# --- the descriptive line against the published NMA (added 27 December) ------------------
+got = diff_of(out, "gated_full minus the published NMA (303)")
+check("the published-NMA line reads 323.0 - 303 = +20.0",
+      got is not None and abs(got - 20.0) < 0.05, f"got {got}")
+tail = out[out.index("DESCRIPTIVE"):] if "DESCRIPTIVE" in out else "verdict"
+check("the published-NMA line prints no verdict", "verdict" not in tail.replace("so no verdict", ""))
+check("the published-NMA line is the last block of the output",
+      out.rstrip().rsplit("\n\n", 1)[-1].startswith("DESCRIPTIVE"))
+check("it says whether its interval includes 0", "the interval includes 0" in tail
+      or "the interval excludes 0" in tail)
 
 # --- both new arms present: each difference is 323.0 - k --------------------------------
 r = run({("plain_full", s): 200 for s in SEEDS} | {("gated_rand_full", s): 150 for s in SEEDS})

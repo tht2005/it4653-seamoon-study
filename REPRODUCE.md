@@ -269,7 +269,11 @@ python3 -I results/parity_mi250/compare_parity_modes.py train <h100.jsonl> <mi25
   With the seeds resampled as well as the proteins, the first no longer excludes 0.
 - **The restricted model is ahead of physics only where relatives exist**: +46 proteins at TM ≥ 0.7
   and −12 below it. Its +34 is against our own baseline, the best single mode of the 3 softest
-  (289). The published normal mode analysis reaches 303, and no scorer tests the model against it.
+  (289). **Against the published normal mode analysis (303) the lead is +20 proteins, 95% interval
+  [−0.36, +3.90] points, which includes 0.** That comparison was added to `score_exp4.py` after
+  every run was in, so it is printed as a description with no verdict. The paper's baseline is
+  the same 10 Å Cα network with one more step, the removal of springs across small contact areas
+  (HOPMA); our model mixes the modes of the plain network (`results/FACTS.md`, section 7).
 - **SeaMoon and physics are scored on unequal terms in the paper**, and in our counts that follow
   it: SeaMoon after a rotation fitted to the true motion, physics without one. On equal terms the
   3 softest modes reach 510 against SeaMoon's 449.

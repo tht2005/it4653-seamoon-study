@@ -56,8 +56,9 @@ or "our model" for the model of experiment 4, "successful test proteins" for the
   step from one state to another. No picture says "goal state".
 - The two animated proteins are picked cases (`../figures_r/captions/anim_motion.md`), not typical ones.
 - `s08_restricted_counts` writes "+34 over physics": that is against the study's own baseline, the best
-  single mode of the 3 softest (289). The published physics count is 303, and no scorer tests the
-  restricted model against it. `s07_ceiling` shows the 303.
+  single mode of the 3 softest (289). The published physics count is 303. Against it the lead is +20
+  proteins, 95% interval [−0.36, +3.90] points, which includes 0 (`score_exp4`'s descriptive block,
+  added 27 December). `s07_ceiling` shows the 303.
 - `s08_dependence` gives SeaMoon's loss as 90 proteins against its full list. That includes the cost of a
   shorter training list; against a random cut of the same size the loss is 59 (`s05_pruning_counts`).
 - The drawing says "true motion" and the animations say "real move", as their paper-size versions do.
